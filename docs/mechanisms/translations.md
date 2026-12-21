@@ -65,10 +65,13 @@ Counted nouns use a plural, because Polish needs four forms:
 ## A missing key renders as the key
 
 Not a fallback. A fallback substitutes another language and the reader assumes the text is finished; a bare
-`Task.priorityMedium` on screen is visible, greppable and names exactly what has to be added.
+`Task.priorityMedium` on screen is visible, greppable and names exactly what has to be added. No fallback language is
+set, and `ReportingMissingTranslationHandler` returns the key and logs a warning naming the language and the key, once
+per pair.
 
-Every key referenced in code must exist in one of the two catalogs. Nothing enforces that at build time, so it is
-worth checking when adding a screen.
+The interface catalogs, `public/i18n/en.json` and `pl.json`, must hold the same keys: `catalogues.spec.ts` fails on a
+key one of them lacks. Every key referenced in code must exist in one of the two catalogs; nothing checks that at
+build time, so it is worth checking when adding a screen.
 
 > [!NOTE]
 >

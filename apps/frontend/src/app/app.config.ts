@@ -2,8 +2,14 @@ import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideNgIconsConfig, withContentSecurityPolicy } from '@ng-icons/core';
 import { ApplicationConfig, inject, provideAppInitializer, provideZonelessChangeDetection } from '@angular/core';
 import { provideRouter, TitleStrategy, withComponentInputBinding } from '@angular/router';
-import { provideTranslateCompiler, provideTranslateLoader, provideTranslateService } from '@ngx-translate/core';
+import {
+  provideMissingTranslationHandler,
+  provideTranslateCompiler,
+  provideTranslateLoader,
+  provideTranslateService,
+} from '@ngx-translate/core';
 import { IcuMessageCompiler } from './core/i18n/icu-message.compiler';
+import { ReportingMissingTranslationHandler } from './core/i18n/reporting-missing-translation.handler';
 import { provideStore } from '@ngxs/store';
 import { routes } from './app.routes';
 import { authInterceptor } from './core/interceptors/auth.interceptor';
@@ -35,6 +41,7 @@ export const appConfig: ApplicationConfig = {
     provideTranslateService(),
     provideTranslateLoader(BackendCatalogueLoader),
     provideTranslateCompiler(IcuMessageCompiler),
+    provideMissingTranslationHandler(ReportingMissingTranslationHandler),
     provideAppInitializer(() => {
       initializeLanguage();
       const session$ = inject(AuthService).loadSession();

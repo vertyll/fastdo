@@ -18,7 +18,6 @@ export function initializeLanguage(): void {
   const keycloak = inject(KeycloakPreferences);
 
   translate.addLangs(environment.availableLanguages);
-  translate.setFallbackLang(environment.defaultLanguage);
 
   inject(LanguageService).start(startingLanguage(translate, storage, keycloak));
 }
