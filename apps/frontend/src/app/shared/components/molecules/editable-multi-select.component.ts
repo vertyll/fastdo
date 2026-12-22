@@ -1,20 +1,19 @@
 import { Component, input, output } from '@angular/core';
-import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR, Validators } from '@angular/forms';
+import { ControlValueAccessor, FormControl, NG_VALUE_ACCESSOR, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule, MatSelectChange } from '@angular/material/select';
 import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-editable-multi-select',
-  imports: [FormsModule, MatFormFieldModule, MatSelectModule, TranslatePipe],
+  imports: [ReactiveFormsModule, MatFormFieldModule, MatSelectModule, TranslatePipe],
   template: `
     <mat-form-field appearance="fill" class="w-full" subscriptSizing="dynamic">
       <mat-label>{{ placeholder() }}</mat-label>
       <mat-select
         [id]="id()"
         [multiple]="multiple()"
-        [(ngModel)]="selectValue"
-        [ngModelOptions]="{ standalone: true }"
+        [formControl]="selectControl"
         (selectionChange)="onSelectChange($event)"
         (openedChange)="onOpenedChange($event)"
       >
@@ -47,7 +46,7 @@ export class EditableMultiSelectComponent implements ControlValueAccessor, Valid
 
   public readonly searched = output<{ term: string }>();
 
-  protected selectValue: any;
+  protected readonly selectControl = new FormControl<any>(null);
 
   private touched = false;
 
@@ -72,13 +71,20 @@ export class EditableMultiSelectComponent implements ControlValueAccessor, Valid
   }
 
   public writeValue(value: any): void {
-    this.selectValue = value;
+    this.selectControl.setValue(value, { emitEvent: false });
+  }
+
+  public setDisabledState(isDisabled: boolean): void {
+    if (isDisabled) {
+      this.selectControl.disable({ emitEvent: false });
+    } else {
+      this.selectControl.enable({ emitEvent: false });
+    }
   }
 
   protected onSelectChange(event: MatSelectChange): void {
     this.markAsTouched();
-    this.selectValue = event.value;
-    this.onChange(this.selectValue);
+    this.onChange(event.value);
   }
 
   protected onOpenedChange(opened: boolean): void {

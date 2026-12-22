@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnDestroy, OnInit, computed, inject, input, signal } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import {
@@ -51,7 +51,6 @@ import { BackButtonComponent } from '../shared/components/molecules/back-button.
     TranslatePipe,
     NgIcon,
     ReactiveFormsModule,
-    FormsModule,
     CustomDatePipe,
     FileUploadComponent,
     ButtonComponent,

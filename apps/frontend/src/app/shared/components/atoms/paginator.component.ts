@@ -1,6 +1,5 @@
 import { Component, DestroyRef, inject, input, output } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormsModule } from '@angular/forms';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
 import {
   heroChevronDoubleLeftSolid,
@@ -15,7 +14,7 @@ import { DEFAULT_PAGE_SIZE } from 'src/app/app.constants';
 
 @Component({
   selector: 'app-paginator',
-  imports: [FormsModule, NgIconComponent, TranslatePipe, DropdownComponent, DropdownMenuDirective],
+  imports: [NgIconComponent, TranslatePipe, DropdownComponent, DropdownMenuDirective],
   providers: [
     provideIcons({
       heroChevronDoubleLeftSolid,
