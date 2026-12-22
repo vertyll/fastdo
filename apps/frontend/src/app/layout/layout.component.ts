@@ -29,7 +29,9 @@ import { NavbarComponent } from './navbar.component';
       />
       <app-cookie-banner />
       <app-scroll-to-top />
-      <app-footer />
+      @if (!isLoggedIn()) {
+        <app-footer />
+      }
     </div>
   `,
 })

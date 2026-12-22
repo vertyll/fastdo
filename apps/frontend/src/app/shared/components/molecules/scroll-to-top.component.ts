@@ -12,7 +12,7 @@ import { SCROLL_TO_TOP_THRESHOLD } from 'src/app/app.constants';
     @if (isVisible) {
       <button
         (click)="scrollToTop()"
-        class="fixed bottom-12 right-8 px-3 py-2 bg-primary-500 border border-neutral-900 text-white rounded-lg shadow-lg hover:bg-primary-600 transition-all duration-300 animate-fade-in"
+        class="fixed bottom-12 right-2 md:right-8 px-3 py-2 bg-primary-500 border border-neutral-900 text-white rounded-lg shadow-lg hover:bg-primary-600 transition-all duration-300 animate-fade-in"
         [attr.aria-label]="'Basic.scrollToTop' | translate"
       >
         <ng-icon name="heroChevronUp" class="w-6 h-6" />

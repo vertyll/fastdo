@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnDestroy, OnInit, computed, inject, input, signal } from '@angular/core';
-import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
 import {
   heroBars4,
@@ -8,8 +8,10 @@ import {
   heroChevronDown,
   heroChevronUp,
   heroClipboardDocumentList,
+  heroDocumentText,
   heroExclamationCircle,
   heroListBullet,
+  heroLockClosed,
   heroSquares2x2,
   heroUserCircle,
   heroArrowRightOnRectangle,
@@ -40,6 +42,7 @@ import { KeycloakPages } from '../core/keycloak';
     NgIconComponent,
     TranslatePipe,
     CommonModule,
+    RouterLink,
     RouterOutlet,
     ThemeSwitcherComponent,
     ToastComponent,
@@ -51,7 +54,9 @@ import { KeycloakPages } from '../core/keycloak';
   viewProviders: [
     provideIcons({
       heroClipboardDocumentList,
+      heroDocumentText,
       heroListBullet,
+      heroLockClosed,
       heroExclamationCircle,
       heroSquares2x2,
       heroUserCircle,
@@ -189,7 +194,7 @@ import { KeycloakPages } from '../core/keycloak';
       }
 
       .content-wrapper {
-        @apply mx-auto p-6 pb-32 md:px-8 md:pb-28;
+        @apply mx-auto p-6 pb-16 md:px-8;
       }
 
       .public-nav {
@@ -329,6 +334,26 @@ import { KeycloakPages } from '../core/keycloak';
                     {{ 'Navbar.profile' | translate }}
                   </span>
                 </button>
+                <a
+                  class="auth-button text-left flex items-center gap-2 hover:bg-surface-secondary dark:hover:bg-dark-surface-secondary hover:text-link-hover dark:hover:text-link-dark-hover"
+                  routerLink="/terms"
+                  (click)="closeMenus()"
+                >
+                  <ng-icon name="heroDocumentText" size="16"></ng-icon>
+                  <span>
+                    {{ 'Footer.terms' | translate }}
+                  </span>
+                </a>
+                <a
+                  class="auth-button text-left flex items-center gap-2 hover:bg-surface-secondary dark:hover:bg-dark-surface-secondary hover:text-link-hover dark:hover:text-link-dark-hover"
+                  routerLink="/privacy-policy"
+                  (click)="closeMenus()"
+                >
+                  <ng-icon name="heroLockClosed" size="16"></ng-icon>
+                  <span>
+                    {{ 'Footer.privacyPolicy' | translate }}
+                  </span>
+                </a>
                 <button
                   class="auth-button text-left flex items-center gap-2 hover:bg-surface-secondary dark:hover:bg-dark-surface-secondary text-danger-500 hover:text-danger-600 dark:text-danger-400 dark:hover:text-danger-300"
                   (click)="logout()"
@@ -413,6 +438,22 @@ import { KeycloakPages } from '../core/keycloak';
                       }
                     </div>
                   </button>
+                  <a
+                    routerLink="/terms"
+                    (click)="closeMenus()"
+                    class="mobile-module-item text-text-primary dark:text-dark-text-primary hover:text-text-primary dark:hover:text-dark-text-primary w-full text-left flex items-center"
+                  >
+                    <ng-icon name="heroDocumentText" size="16"></ng-icon>
+                    <span>{{ 'Footer.terms' | translate }}</span>
+                  </a>
+                  <a
+                    routerLink="/privacy-policy"
+                    (click)="closeMenus()"
+                    class="mobile-module-item text-text-primary dark:text-dark-text-primary hover:text-text-primary dark:hover:text-dark-text-primary w-full text-left flex items-center"
+                  >
+                    <ng-icon name="heroLockClosed" size="16"></ng-icon>
+                    <span>{{ 'Footer.privacyPolicy' | translate }}</span>
+                  </a>
                   <button
                     (click)="logout()"
                     class="mobile-module-item text-danger-500 hover:text-danger-600 dark:text-danger-400 dark:hover:text-danger-300 w-full text-left flex items-center"
@@ -607,6 +648,10 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
   protected navigateToNotificationSettings(): void {
     void this.router.navigate(['/notification-settings']);
+    this.closeNotificationDropdown.set(Date.now());
+  }
+
+  protected closeMenus(): void {
     this.closeNotificationDropdown.set(Date.now());
   }
 
