@@ -77,7 +77,7 @@
   </button>
 </ui-filter-bar>
 @if (page(); as found) {
-  <ui-table-bar [found]="'Admin.found' | translate: { count: found.pagination.total }">
+  <ui-table-bar [countText]="'Admin.found' | translate: { count: found.pagination.total }">
     <button
       uiButton
       iconOnly

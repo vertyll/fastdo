@@ -3,7 +3,7 @@
   <p uiText size="lead" tone="muted">{{ 'Home.lead' | translate }}</p>
   <button uiButton type="button" (click)="signIn()">{{ 'Auth.signInWithKeycloak' | translate }}</button>
 </div>
-<ui-grid [columns]="4" least="14rem">
+<ui-grid [columns]="4" minColumnWidth="14rem">
   @for (feature of features; track feature.key) {
     <ui-card>
       <ng-icon size="24" [name]="feature.icon" />

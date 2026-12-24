@@ -77,7 +77,7 @@
             [label]="name"
             [uiSortable]="list.id"
             [disabled]="!space.plans()"
-            [placeText]="placeText"
+            [positionText]="positionText"
             (moved)="move($event)"
           >
             @for (task of list.seen; track task.id) {

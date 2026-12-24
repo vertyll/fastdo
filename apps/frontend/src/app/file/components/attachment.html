@@ -1,4 +1,4 @@
-<ui-file [name]="name()" [preview]="picture.value() ?? undefined">
+<ui-file [name]="name()" [thumbnail]="picture.value() ?? undefined">
   @if (file(); as known) {
     {{ known.size | uiBytes: language.current() }}
   }

@@ -20,7 +20,7 @@
   }
   @if (space.statuses().length) {
     <ui-loading [active]="board.isLoading()" [label]="'Basic.loading' | translate">
-      <ui-scroll-area lenient [label]="'Board.title' | translate">
+      <ui-scroll-area growToFit [label]="'Board.title' | translate">
         <div class="board" uiSortableGroup>
           @for (column of columns(); track column.id) {
             @let name = column.name || ('Project.noStatus' | translate);
@@ -36,7 +36,7 @@
                 [attr.aria-label]="name"
                 [uiSortable]="column.id"
                 [disabled]="!space.plans()"
-                [placeText]="placeText"
+                [positionText]="positionText"
                 (moved)="move($event)"
               >
                 @for (task of column.seen; track task.id) {

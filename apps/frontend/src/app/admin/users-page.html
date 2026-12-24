@@ -8,7 +8,7 @@
   />
 </ui-filter-bar>
 @if (users(); as found) {
-  <ui-table-bar [found]="'Admin.found' | translate: { count: total() }" />
+  <ui-table-bar [countText]="'Admin.found' | translate: { count: total() }" />
   @if (found.length) {
     <ui-loading [active]="resource.isLoading()" [label]="'Basic.loading' | translate">
       <ui-scroll-area framed [label]="'Admin.users' | translate">

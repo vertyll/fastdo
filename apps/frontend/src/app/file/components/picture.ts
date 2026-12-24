@@ -14,6 +14,7 @@ export class Picture {
   private readonly translate = inject(TranslateService);
 
   protected readonly files = [inject<UiPreviewFile>(DIALOG_DATA)];
-  protected readonly placeText = (place: number, count: number): string => `${place}/${count}`;
-  protected readonly spaceText = (held: boolean): string => this.translate.instant(held ? 'Image.drag' : 'Image.hold');
+  protected readonly positionText = (place: number, count: number): string => `${place}/${count}`;
+  protected readonly spaceKeyText = (held: boolean): string =>
+    this.translate.instant(held ? 'Image.drag' : 'Image.hold');
 }

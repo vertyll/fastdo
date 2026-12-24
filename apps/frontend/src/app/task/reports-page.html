@@ -1,11 +1,11 @@
 @if (summary(); as report) {
   <ui-loading [active]="resource.isLoading()" [label]="'Basic.loading' | translate">
-    <ui-grid [columns]="4" least="12rem">
+    <ui-grid [columns]="4" minColumnWidth="12rem">
       @for (stat of stats(); track stat.key) {
         <ui-stat [label]="stat.key | translate" [value]="stat.value" />
       }
     </ui-grid>
-    <ui-grid [columns]="2" least="22rem">
+    <ui-grid [columns]="2" minColumnWidth="22rem">
       <ui-card [heading]="'Reports.byStatus' | translate">
         <ui-share-chart
           type="donut"

@@ -39,7 +39,7 @@
       <a class="home" [class.guest]="!signedIn()" [routerLink]="signedIn() ? '/dashboard' : '/'"><app-logo /></a>
       @if (signedIn()) {
         @if (modules().length > 1) {
-          <nav uiNavBar mark="fill" [attr.aria-label]="'Navbar.modules' | translate">
+          <nav uiNavBar activeMark="fill" [attr.aria-label]="'Navbar.modules' | translate">
             @for (item of modules(); track item.label) {
               <a
                 uiNavBarItem
@@ -93,7 +93,7 @@
     @if (signedIn()) {
       <ui-tab-bar-levels>
         @if (modules().length > 1) {
-          <nav uiNavBar mark="fill" ngProjectAs="[uiNavBar]" [attr.aria-label]="'Navbar.modules' | translate">
+          <nav uiNavBar activeMark="fill" ngProjectAs="[uiNavBar]" [attr.aria-label]="'Navbar.modules' | translate">
             @for (item of modules(); track item.label) {
               <a
                 uiNavBarItem

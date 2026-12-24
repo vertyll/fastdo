@@ -20,7 +20,7 @@
             [loadingLabel]="'Basic.loading' | translate"
             [error]="tasks.failed() ? ('Errors.loadHeading' | translate) : undefined"
             [retryLabel]="'Errors.retry' | translate"
-            (more)="tasks.more()"
+            (loadMore)="tasks.more()"
           />
         </ui-combobox>
       </ui-field>

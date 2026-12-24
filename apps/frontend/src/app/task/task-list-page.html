@@ -22,7 +22,7 @@
   </button>
 </ui-filter-bar>
 @if (page(); as found) {
-  <ui-table-bar [found]="'Task.found' | translate: { count: found.pagination.total }">
+  <ui-table-bar [countText]="'Task.found' | translate: { count: found.pagination.total }">
     @if (space.plans()) {
       <button
         uiButton

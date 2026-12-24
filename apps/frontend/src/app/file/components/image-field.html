@@ -8,7 +8,7 @@
   [disabled]="disabled()"
   [loading]="uploading()"
   (fileSelected)="choose($event)"
-  (deleted)="remove()"
+  (deleteRequested)="remove()"
 />
 @if (url.value(); as url) {
   <button uiButton type="button" size="small" appearance="text" (click)="show(url)">

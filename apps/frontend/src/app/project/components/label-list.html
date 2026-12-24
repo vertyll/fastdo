@@ -6,7 +6,7 @@
   <ui-list
     [uiSortable]="kind()"
     [disabled]="kind() === 'category'"
-    [placeText]="placeText"
+    [positionText]="positionText"
     [label]="(kind() === 'status' ? 'Project.statuses' : 'Project.categories') | translate"
     (moved)="move($event)"
   >

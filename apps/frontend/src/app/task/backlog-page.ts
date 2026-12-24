@@ -129,7 +129,7 @@ export class BacklogPage {
     this.loaded()?.sprints.some(({ state }) => state === SprintStateEnum.ACTIVE),
   );
 
-  protected readonly placeText = ({ list, index }: UiSortPlace, count: number): string =>
+  protected readonly positionText = ({ list, index }: UiSortPlace, count: number): string =>
     this.translate.instant('Board.placed', { place: index + 1, count, column: this.nameOf(list) });
 
   constructor() {

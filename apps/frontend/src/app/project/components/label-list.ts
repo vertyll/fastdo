@@ -58,7 +58,7 @@ export class LabelList {
   protected readonly stages = computed(() =>
     translatedOptions(this.translate, 'Project.stages', Object.values(StatusStageEnum)),
   );
-  protected readonly placeText = ({ index }: UiSortPlace, count: number): string =>
+  protected readonly positionText = ({ index }: UiSortPlace, count: number): string =>
     this.translate.instant('Project.placed', { place: index + 1, count });
 
   protected readonly languages = environment.availableLanguages;

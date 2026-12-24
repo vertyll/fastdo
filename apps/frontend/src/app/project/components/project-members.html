@@ -46,7 +46,7 @@
       [loading]="false"
       [hasMore]="shown().length < found().length"
       [loadingLabel]="'Basic.loading' | translate"
-      (more)="showMore()"
+      (loadMore)="showMore()"
     />
   </ui-scroll-area>
   @if (invites()) {

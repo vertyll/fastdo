@@ -54,7 +54,7 @@
           [loadingLabel]="'Basic.loading' | translate"
           [error]="tasks.failed() ? ('Errors.loadHeading' | translate) : undefined"
           [retryLabel]="'Errors.retry' | translate"
-          (more)="tasks.more()"
+          (loadMore)="tasks.more()"
         />
       </ui-scroll-area>
     } @else if (tasks.failed()) {
@@ -89,7 +89,7 @@
           [loadingLabel]="'Basic.loading' | translate"
           [error]="projects.failed() ? ('Errors.loadHeading' | translate) : undefined"
           [retryLabel]="'Errors.retry' | translate"
-          (more)="projects.more()"
+          (loadMore)="projects.more()"
         />
       </ui-scroll-area>
     } @else if (projects.failed()) {

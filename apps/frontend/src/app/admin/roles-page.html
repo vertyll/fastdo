@@ -24,7 +24,7 @@
   </button>
 </ui-filter-bar>
 @if (loaded()) {
-  <ui-table-bar [found]="'Admin.found' | translate: { count: roles().length }" />
+  <ui-table-bar [countText]="'Admin.found' | translate: { count: roles().length }" />
   @if (roles().length) {
     <ui-loading [active]="resource.isLoading()" [label]="'Basic.loading' | translate">
       <ui-scroll-area framed [label]="'Admin.roles' | translate">

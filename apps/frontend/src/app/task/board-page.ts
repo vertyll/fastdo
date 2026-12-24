@@ -140,7 +140,7 @@ export class BoardPage {
     return [...withoutStatus, ...statuses.map(({ id, name, color }) => columnOf(id, name, color))];
   });
 
-  protected readonly placeText = ({ list, index }: UiSortPlace, count: number): string =>
+  protected readonly positionText = ({ list, index }: UiSortPlace, count: number): string =>
     this.translate.instant('Board.placed', {
       place: index + 1,
       count,

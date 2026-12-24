@@ -21,7 +21,7 @@
   />
 </ui-filter-bar>
 @if (loaded(); as report) {
-  <ui-table-bar [found]="'Time.total' | translate: { time: report.totalMinutes | duration }" />
+  <ui-table-bar [countText]="'Time.total' | translate: { time: report.totalMinutes | duration }" />
   @if (report.entries.items.length) {
     <ui-loading [active]="resource.isLoading()" [label]="'Basic.loading' | translate">
       <div class="charts">
