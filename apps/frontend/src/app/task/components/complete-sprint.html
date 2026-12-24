@@ -1,7 +1,4 @@
-<ui-dialog
-  [heading]="'Sprint.completeHeading' | translate: { name: data.sprint.name }"
-  [closeLabel]="'Basic.close' | translate"
->
+<ui-dialog [heading]="'Sprint.completeHeading' | translate: { name: data.sprint.name }">
   <p>
     {{ 'Sprint.outcome' | translate: { completed: data.completed, left: data.left } }}
     @if (data.leftEstimate) {

@@ -19,7 +19,7 @@
     <ui-alert tone="warning">{{ 'Board.cut' | translate: { count: page.items.length } }}</ui-alert>
   }
   @if (space.statuses().length) {
-    <ui-loading [active]="board.isLoading()" [label]="'Basic.loading' | translate">
+    <ui-loading [active]="board.isLoading()">
       <ui-scroll-area growToFit [label]="'Board.title' | translate">
         <div class="board" uiSortableGroup>
           @for (column of columns(); track column.id) {

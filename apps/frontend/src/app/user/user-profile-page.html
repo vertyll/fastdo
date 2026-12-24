@@ -63,5 +63,5 @@
 } @else if (users.failed()) {
   <app-load-failed (retry)="users.load()" />
 } @else {
-  <ui-loading active [label]="'Basic.loading' | translate" />
+  <ui-loading active />
 }

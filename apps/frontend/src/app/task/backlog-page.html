@@ -8,7 +8,7 @@
     }
   </ui-page-header>
   <app-task-filters [filters]="filters" [tasks]="tasks()" />
-  <ui-loading [active]="backlog.isLoading()" [label]="'Basic.loading' | translate">
+  <ui-loading [active]="backlog.isLoading()">
     <div class="lists" uiSortableGroup>
       @for (list of lists(); track list.id) {
         @let name = list.sprint?.name ?? ('Backlog.title' | translate);
@@ -109,5 +109,5 @@
 } @else if (backlog.error()) {
   <app-load-failed (retry)="backlog.reload()" />
 } @else {
-  <ui-loading active [label]="'Basic.loading' | translate" />
+  <ui-loading active />
 }

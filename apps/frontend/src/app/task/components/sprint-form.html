@@ -1,4 +1,4 @@
-<ui-dialog [heading]="words.heading | translate" [closeLabel]="'Basic.close' | translate">
+<ui-dialog [heading]="words.heading | translate">
   <form id="sprint-form" [formGroup]="form" (ngSubmit)="save()">
     <ui-form-grid>
       @if (data.starts) {
@@ -18,8 +18,6 @@
       >
         <ui-date-picker
           formControlName="startsOn"
-          [previousLabel]="'Calendar.previousMonth' | translate"
-          [nextLabel]="'Calendar.nextMonth' | translate"
           [clearLabel]="data.starts ? undefined : ('Calendar.clear' | translate)"
           [placeholder]="'Calendar.choose' | translate"
         />
@@ -31,8 +29,6 @@
       >
         <ui-date-picker
           formControlName="endsOn"
-          [previousLabel]="'Calendar.previousMonth' | translate"
-          [nextLabel]="'Calendar.nextMonth' | translate"
           [clearLabel]="data.starts ? undefined : ('Calendar.clear' | translate)"
           [placeholder]="'Calendar.choose' | translate"
         />

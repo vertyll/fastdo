@@ -1,7 +1,4 @@
-<ui-dialog
-  [heading]="(data.role ? 'Admin.editRoleTitle' : 'Admin.newRole') | translate"
-  [closeLabel]="'Basic.close' | translate"
->
+<ui-dialog [heading]="(data.role ? 'Admin.editRoleTitle' : 'Admin.newRole') | translate">
   <form id="role-form" [formGroup]="form" (ngSubmit)="save()">
     <ui-form-grid>
       <ui-field [label]="'Admin.roleName' | translate" [error]="form.controls.name | fieldError">

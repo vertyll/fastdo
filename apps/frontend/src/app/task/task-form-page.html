@@ -46,8 +46,6 @@
             formControlName="categoryIds"
             [options]="categories()"
             [placeholder]="'Task.chooseCategories' | translate"
-            [emptyText]="'Basic.noResults' | translate"
-            [removeLabel]="'Basic.remove' | translate"
             [chosenLabel]="'Task.categories' | translate"
             [clearLabel]="'Basic.clear' | translate"
           />
@@ -58,8 +56,6 @@
             formControlName="assigneeIds"
             [options]="people()"
             [placeholder]="'Task.chooseAssignees' | translate"
-            [emptyText]="'Basic.noResults' | translate"
-            [removeLabel]="'Basic.remove' | translate"
             [chosenLabel]="'Task.assignees' | translate"
             [clearLabel]="'Basic.clear' | translate"
           />
@@ -90,8 +86,6 @@
         <ui-field [label]="'Task.dueDate' | translate" [error]="form.controls.dueDate | fieldError">
           <ui-date-picker
             formControlName="dueDate"
-            [previousLabel]="'Calendar.previousMonth' | translate"
-            [nextLabel]="'Calendar.nextMonth' | translate"
             [clearLabel]="'Calendar.clear' | translate"
             [placeholder]="'Calendar.choose' | translate"
           />
@@ -127,5 +121,5 @@
 } @else if (resource.error()) {
   <app-load-failed (retry)="resource.reload()" />
 } @else {
-  <ui-loading active [label]="'Basic.loading' | translate" />
+  <ui-loading active />
 }

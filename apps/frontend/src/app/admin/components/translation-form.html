@@ -1,7 +1,4 @@
-<ui-dialog
-  [heading]="single ? ('Admin.editOf' | translate: { key: single }) : ('Admin.editSelectedTitle' | translate)"
-  [closeLabel]="'Basic.close' | translate"
->
+<ui-dialog [heading]="single ? ('Admin.editOf' | translate: { key: single }) : ('Admin.editSelectedTitle' | translate)">
   <form id="translation-form" (submit)="$event.preventDefault(); save()">
     @for (target of targets; track target.key + target.language; let index = $index) {
       <ui-field

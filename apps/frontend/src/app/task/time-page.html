@@ -4,8 +4,6 @@
     range
     class="range"
     [label]="'Time.range' | translate"
-    [previousLabel]="'Calendar.previousMonth' | translate"
-    [nextLabel]="'Calendar.nextMonth' | translate"
     [max]="today"
     [formControl]="days"
   />
@@ -14,7 +12,6 @@
     [label]="'Time.person' | translate"
     [clearLabel]="'Filters.anybody' | translate"
     [searchLabel]="'Filters.findPerson' | translate"
-    [emptyText]="'Basic.noResults' | translate"
     [options]="space.people()"
     [value]="author() ? [author()] : []"
     (valueChange)="chooseAuthor($event[0] ?? '')"
@@ -23,7 +20,7 @@
 @if (loaded(); as report) {
   <ui-table-bar [countText]="'Time.total' | translate: { time: report.totalMinutes | duration }" />
   @if (report.entries.items.length) {
-    <ui-loading [active]="resource.isLoading()" [label]="'Basic.loading' | translate">
+    <ui-loading [active]="resource.isLoading()">
       <div class="charts">
         <ui-card [heading]="'Time.byDay' | translate">
           <ui-chart
@@ -86,5 +83,5 @@
 } @else if (resource.error()) {
   <app-load-failed (retry)="resource.reload()" />
 } @else {
-  <ui-loading active [label]="'Basic.loading' | translate" />
+  <ui-loading active />
 }

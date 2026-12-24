@@ -51,9 +51,7 @@
         <ui-load-more
           [loading]="tasks.loading()"
           [hasMore]="tasks.hasMore()"
-          [loadingLabel]="'Basic.loading' | translate"
           [error]="tasks.failed() ? ('Errors.loadHeading' | translate) : undefined"
-          [retryLabel]="'Errors.retry' | translate"
           (loadMore)="tasks.more()"
         />
       </ui-scroll-area>
@@ -86,9 +84,7 @@
         <ui-load-more
           [loading]="projects.loading()"
           [hasMore]="projects.hasMore()"
-          [loadingLabel]="'Basic.loading' | translate"
           [error]="projects.failed() ? ('Errors.loadHeading' | translate) : undefined"
-          [retryLabel]="'Errors.retry' | translate"
           (loadMore)="projects.more()"
         />
       </ui-scroll-area>

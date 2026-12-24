@@ -1,4 +1,4 @@
-<ui-dialog [heading]="'Task.addLink' | translate" [closeLabel]="'Basic.close' | translate">
+<ui-dialog [heading]="'Task.addLink' | translate">
   <form id="link-form" [formGroup]="form" (ngSubmit)="save()">
     <ui-form-grid>
       <ui-field [label]="'Task.thisTask' | translate">
@@ -10,16 +10,13 @@
           formControlName="taskId"
           [options]="options()"
           [placeholder]="'Task.find' | translate"
-          [emptyText]="'Basic.noResults' | translate"
           [clearLabel]="'Basic.clear' | translate"
           (searchChange)="search.set($event)"
         >
           <ui-load-more
             [loading]="tasks.loading()"
             [hasMore]="tasks.hasMore()"
-            [loadingLabel]="'Basic.loading' | translate"
             [error]="tasks.failed() ? ('Errors.loadHeading' | translate) : undefined"
-            [retryLabel]="'Errors.retry' | translate"
             (loadMore)="tasks.more()"
           />
         </ui-combobox>

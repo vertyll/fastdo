@@ -207,5 +207,5 @@
 } @else if (resource.error()) {
   <app-load-failed (retry)="resource.reload()" />
 } @else {
-  <ui-loading active [label]="'Basic.loading' | translate" />
+  <ui-loading active />
 }

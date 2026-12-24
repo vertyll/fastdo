@@ -38,6 +38,7 @@ import { FileImageSource } from './file/data-access/file-image-source';
 import { NotificationWebSocket } from './notification/data-access/notification-websocket';
 import { ImageSource } from './shared/services/image-source';
 import { Language } from './shared/services/language';
+import { uiTexts } from './core/ui-texts';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -70,6 +71,7 @@ export const appConfig: ApplicationConfig = {
       return computed(() => language.current());
     }),
     { provide: ImageSource, useExisting: FileImageSource },
+    uiTexts,
     // Icons apply their SVG style through the DOM, as the Content Security Policy refuses style attributes.
     provideNgIconsConfig({}, withContentSecurityPolicy()),
   ],

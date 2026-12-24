@@ -1,14 +1,3 @@
-<ui-dialog [heading]="'Image.title' | translate" [closeLabel]="'Basic.close' | translate">
-  <ui-preview
-    wheelZoom
-    [files]="files"
-    [previousLabel]="'Image.previous' | translate"
-    [nextLabel]="'Image.next' | translate"
-    [zoomInLabel]="'Image.larger' | translate"
-    [zoomOutLabel]="'Image.smaller' | translate"
-    [spaceKeyLabel]="'Image.space' | translate"
-    [spaceKeyText]="spaceKeyText"
-    [positionText]="positionText"
-    [noPreviewText]="'Image.unavailable' | translate"
-  />
+<ui-dialog [heading]="'Image.title' | translate">
+  <ui-preview wheelZoom [files]="files" />
 </ui-dialog>

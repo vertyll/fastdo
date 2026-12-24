@@ -1,7 +1,4 @@
-<ui-dialog
-  [heading]="(data.entry ? 'WorkLog.edit' : 'WorkLog.log') | translate"
-  [closeLabel]="'Basic.close' | translate"
->
+<ui-dialog [heading]="(data.entry ? 'WorkLog.edit' : 'WorkLog.log') | translate">
   <form id="work-log-form" [formGroup]="form" (ngSubmit)="save()">
     <ui-form-grid>
       <ui-field
@@ -12,13 +9,7 @@
         <input uiInput required autocomplete="off" formControlName="minutes" />
       </ui-field>
       <ui-field required [label]="'WorkLog.workedOn' | translate" [error]="form.controls.workedOn | fieldError">
-        <ui-date-picker
-          formControlName="workedOn"
-          [max]="today"
-          [previousLabel]="'Calendar.previousMonth' | translate"
-          [nextLabel]="'Calendar.nextMonth' | translate"
-          [placeholder]="'Calendar.choose' | translate"
-        />
+        <ui-date-picker formControlName="workedOn" [max]="today" [placeholder]="'Calendar.choose' | translate" />
       </ui-field>
       <ui-field uiFormWide [label]="'WorkLog.description' | translate" [error]="form.controls.description | fieldError">
         <textarea

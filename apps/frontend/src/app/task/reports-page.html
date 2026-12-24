@@ -1,5 +1,5 @@
 @if (summary(); as report) {
-  <ui-loading [active]="resource.isLoading()" [label]="'Basic.loading' | translate">
+  <ui-loading [active]="resource.isLoading()">
     <ui-grid [columns]="4" minColumnWidth="12rem">
       @for (stat of stats(); track stat.key) {
         <ui-stat [label]="stat.key | translate" [value]="stat.value" />
@@ -117,5 +117,5 @@
 } @else if (resource.error()) {
   <app-load-failed (retry)="resource.reload()" />
 } @else {
-  <ui-loading active [label]="'Basic.loading' | translate" />
+  <ui-loading active />
 }

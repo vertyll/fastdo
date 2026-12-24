@@ -55,13 +55,7 @@
     }
   </ui-list>
   @if (pages() > 1) {
-    <ui-pagination
-      [(page)]="page"
-      [pageCount]="pages()"
-      [label]="'Paginator.paginatorAriaLabel' | translate"
-      [previousLabel]="'Paginator.previousPage' | translate"
-      [nextLabel]="'Paginator.nextPage' | translate"
-    />
+    <ui-pagination [(page)]="page" [pageCount]="pages()" [label]="'Paginator.paginatorAriaLabel' | translate" />
   }
 } @else if (resource.error()) {
   <app-load-failed (retry)="resource.reload()" />

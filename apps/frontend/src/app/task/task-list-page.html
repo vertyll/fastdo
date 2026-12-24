@@ -11,7 +11,6 @@
       [label]="filter.key | translate"
       [clearLabel]="'Filters.any' | translate"
       [searchLabel]="filter.options.length > 7 ? ('Filters.find' | translate) : undefined"
-      [emptyText]="'Basic.noResults' | translate"
       [options]="filter.options"
       [value]="filter.chosen() ? [filter.chosen()] : []"
       (valueChange)="choose(filter.chosen, $event[0] ?? '')"
@@ -47,7 +46,7 @@
     }
   </ui-table-bar>
   @if (found.items.length) {
-    <ui-loading [active]="resource.isLoading()" [label]="'Basic.loading' | translate">
+    <ui-loading [active]="resource.isLoading()">
       <ui-scroll-area framed [label]="'Task.title' | translate">
         <table uiTable striped>
           <thead>

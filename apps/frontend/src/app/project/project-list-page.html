@@ -34,7 +34,7 @@
 @if (page(); as found) {
   <ui-table-bar [countText]="'Project.found' | translate: { count: found.pagination.total }" />
   @if (found.items.length) {
-    <ui-loading [active]="resource.isLoading()" [label]="'Basic.loading' | translate">
+    <ui-loading [active]="resource.isLoading()">
       <ui-scroll-area framed [label]="'Project.title' | translate">
         <table uiTable striped>
           <thead>

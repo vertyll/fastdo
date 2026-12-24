@@ -42,12 +42,7 @@
         >
       }
     </ui-list>
-    <ui-load-more
-      [loading]="false"
-      [hasMore]="shown().length < found().length"
-      [loadingLabel]="'Basic.loading' | translate"
-      (loadMore)="showMore()"
-    />
+    <ui-load-more [loading]="false" [hasMore]="shown().length < found().length" (loadMore)="showMore()" />
   </ui-scroll-area>
   @if (invites()) {
     <form #invitation #directive="ngForm" [formGroup]="form" (ngSubmit)="invite(directive)">
