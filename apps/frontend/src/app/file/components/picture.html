@@ -1,0 +1,14 @@
+<ui-dialog [heading]="'Image.title' | translate" [closeLabel]="'Basic.close' | translate">
+  <ui-preview
+    wheelZoom
+    [files]="files"
+    [previousLabel]="'Image.previous' | translate"
+    [nextLabel]="'Image.next' | translate"
+    [zoomInLabel]="'Image.larger' | translate"
+    [zoomOutLabel]="'Image.smaller' | translate"
+    [spaceLabel]="'Image.space' | translate"
+    [spaceText]="spaceText"
+    [placeText]="placeText"
+    [nothingText]="'Image.unavailable' | translate"
+  />
+</ui-dialog>

@@ -1,0 +1,17 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--ui-color-surface);
+  color: var(--ui-color-text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+:where(a) {
+  color: var(--ui-color-primary);
+}

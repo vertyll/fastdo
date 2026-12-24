@@ -1,0 +1,17 @@
+<ui-page-header [heading]="'Project.addProject' | translate">
+  <ui-breadcrumb uiPageAbove [label]="'Basic.breadcrumb' | translate">
+    <ui-breadcrumb-item
+      ><a routerLink="/projects">{{ 'Project.title' | translate }}</a></ui-breadcrumb-item
+    >
+    <ui-breadcrumb-item
+      ><span aria-current="page">{{ 'Project.addProject' | translate }}</span></ui-breadcrumb-item
+    >
+  </ui-breadcrumb>
+</ui-page-header>
+<form [formGroup]="form" (ngSubmit)="save()">
+  <app-project-fields [form]="form" />
+  <ui-form-actions>
+    <a uiButton appearance="text" routerLink="/projects">{{ 'Basic.cancel' | translate }}</a>
+    <button uiButton type="submit" [loading]="saving()">{{ 'Basic.create' | translate }}</button>
+  </ui-form-actions>
+</form>

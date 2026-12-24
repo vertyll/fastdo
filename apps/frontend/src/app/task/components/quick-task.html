@@ -1,0 +1,11 @@
+<form (submit)="add($event)">
+  <input
+    uiInput
+    autocomplete="off"
+    maxlength="255"
+    [formControl]="name"
+    [placeholder]="'Backlog.quickTask' | translate"
+    [attr.aria-label]="'Backlog.quickTaskIn' | translate: { list: list() }"
+  />
+  <button uiButton type="submit" appearance="text">{{ 'Basic.add' | translate }}</button>
+</form>

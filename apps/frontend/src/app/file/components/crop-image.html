@@ -1,0 +1,16 @@
+<ui-dialog [heading]="'Image.crop' | translate" [closeLabel]="'Basic.close' | translate">
+  <ui-image-crop
+    shape="circle"
+    [label]="'Image.place' | translate"
+    [zoomLabel]="'Image.size' | translate"
+    [source]="file"
+    (failed)="giveUp()"
+    #crop
+  />
+  <button uiButton uiDialogActions type="button" appearance="text" (click)="dialog.close()">
+    {{ 'Basic.cancel' | translate }}
+  </button>
+  <button uiButton uiDialogActions type="button" [disabled]="!crop.ready()" [loading]="saving()" (click)="save(crop)">
+    {{ 'Basic.save' | translate }}
+  </button>
+</ui-dialog>

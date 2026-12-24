@@ -1,0 +1,24 @@
+@let item = task();
+<div class="name">
+  <app-task-type [type]="item.type" />
+  <span class="number">#{{ item.number }}</span>
+  <a [class.completed]="item.completedAt" [routerLink]="['/projects', item.projectId, 'tasks', item.id]">{{
+    item.name
+  }}</a>
+</div>
+<div class="facts">
+  @if (inEpic() ? null : item.epic; as epic) {
+    <ui-badge tone="primary">{{ epic.name }}</ui-badge>
+  }
+  @if (item.statusName) {
+    <app-color-label [color]="item.statusColor">{{ item.statusName }}</app-color-label>
+  }
+  <ui-badge [tone]="tones[item.priority]">{{ 'Task.priorities.' + item.priority | translate }}</ui-badge>
+  @if (item.dueDate) {
+    <span [class.overdue]="overdue()">{{ item.dueDate | appDate: 'shortDay' }}</span>
+  }
+  @if (estimate(); as amount) {
+    <ui-badge shape="pill">{{ amount | estimate: space.unit() }}</ui-badge>
+  }
+  <app-task-assignees [task]="item" (changed)="changed.emit($event)" />
+</div>

@@ -1,0 +1,8 @@
+form {
+  display: grid;
+  gap: 1rem;
+}
+
+strong {
+  font-weight: 500;
+}

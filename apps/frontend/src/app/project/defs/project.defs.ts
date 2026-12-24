@@ -1,8 +1,13 @@
+/** What a project estimates its tasks in. */
+export enum EstimationUnitEnum {
+  STORY_POINTS = 'STORY_POINTS',
+  TIME = 'TIME',
+}
+
 export type Project = {
   id: string;
   name: string;
   description: string | null;
-  isPublic: boolean;
   isActive: boolean;
   typeId: string | null;
   iconFileId: string | null;
@@ -11,16 +16,15 @@ export type Project = {
   updatedAt: string;
   version: number | null;
   permissions: string[];
-  isExpanded?: boolean;
-  editMode?: boolean;
   hiddenWorkLogEnabled: boolean;
+  workLogDescriptionRequired: boolean;
+  estimationUnit: EstimationUnitEnum;
 };
 
 export type ProjectListItem = {
   id: string;
   name: string;
   description: string | null;
-  isPublic: boolean;
   isActive: boolean;
   iconFileId: string | null;
   typeId: string | null;
@@ -71,6 +75,13 @@ export type ProjectCategory = {
   version: number | null;
 };
 
+/** How far along a task with a status is: a status in `DONE` completes it. */
+export enum StatusStageEnum {
+  TODO = 'TODO',
+  IN_PROGRESS = 'IN_PROGRESS',
+  DONE = 'DONE',
+}
+
 export type ProjectStatus = {
   id: string;
   projectId: string;
@@ -80,6 +91,8 @@ export type ProjectStatus = {
   isActive: boolean;
   translations: Translation[];
   version: number | null;
+  stage: StatusStageEnum;
+  position: number;
 };
 
 export type ProjectRole = {
@@ -130,10 +143,11 @@ export type ProjectInvitation = {
 export type CreateProjectPayload = {
   name: string;
   description?: string | null;
-  isPublic: boolean;
   typeId?: string | null;
   iconFileId?: string | null;
   hiddenWorkLogEnabled: boolean;
+  workLogDescriptionRequired: boolean;
+  estimationUnit: EstimationUnitEnum;
 };
 
 // Mirrors the back-end, which models UpdateProjectRequest separately from CreateProjectRequest.
@@ -149,9 +163,15 @@ export type GetAllProjectsSearchParams = {
   searchTerm?: string;
   typeId?: string;
   onlyActive?: boolean;
-  includePublic?: boolean;
+  ownedOnly?: boolean;
   sortBy?: ProjectSortFieldEnum;
   sortDescending?: boolean;
   page?: number;
   size?: number;
+};
+
+export type WorkLogRules = {
+  /** Whether time may be written down where only some see it. */
+  readonly hiddenEnabled: boolean;
+  readonly descriptionRequired: boolean;
 };

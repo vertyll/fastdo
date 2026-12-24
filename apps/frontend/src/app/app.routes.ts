@@ -1,15 +1,12 @@
 import { Routes } from '@angular/router';
-import { adminGuard } from './core/guards/admin.guard';
-import { authGuard } from './core/guards/auth.guard';
-import { guestGuard } from './core/guards/guest.guard';
-import { ProjectRolePermissionGuard } from './project/guards/project-role-permission.guard';
-import { ProjectRolePermissionEnum } from './shared/enums/project-role-permission.enum';
-import { TaskPermissionEnum } from './shared/enums/task-permission.enum';
+import { adminGuard } from './core/guards/admin-guard';
+import { authGuard } from './core/guards/auth-guard';
+import { guestGuard } from './core/guards/guest-guard';
 
 export const routes: Routes = [
   {
     path: '',
-    loadComponent: () => import('./home/home.component').then(m => m.HomeComponent),
+    loadComponent: () => import('./home/home-page').then(m => m.HomePage),
     title: 'PageTitles.home',
     pathMatch: 'full',
     canActivate: [guestGuard],
@@ -17,92 +14,54 @@ export const routes: Routes = [
   {
     path: 'terms',
     title: 'PageTitles.terms',
-    loadComponent: () => import('./terms-and-policies/terms.page.component').then(m => m.TermsPageComponent),
+    loadComponent: () => import('./terms-and-policies/terms-page').then(m => m.TermsPage),
   },
   {
     path: 'privacy-policy',
     title: 'PageTitles.privacyPolicy',
-    loadComponent: () =>
-      import('./terms-and-policies/privacy-policy.page.component').then(m => m.PrivacyPolicyPageComponent),
+    loadComponent: () => import('./terms-and-policies/privacy-policy-page').then(m => m.PrivacyPolicyPage),
   },
   {
     path: 'dashboard',
-    loadComponent: () => import('./dashboard/dashboard.component').then(m => m.DashboardComponent),
+    loadComponent: () => import('./dashboard/dashboard-page').then(m => m.DashboardPage),
     title: 'PageTitles.dashboard',
     canActivate: [authGuard],
   },
   {
     path: 'projects',
     title: 'PageTitles.projects',
-    children: [
-      {
-        path: '',
-        loadComponent: () => import('./project/project-list.page.component').then(m => m.ProjectListPageComponent),
-      },
-      {
-        path: 'new',
-        loadComponent: () => import('./project/project-form.page.component').then(m => m.ProjectFormPageComponent),
-        title: 'PageTitles.newProject',
-      },
-      {
-        path: 'edit/:id',
-        loadComponent: () => import('./project/project-form.page.component').then(m => m.ProjectFormPageComponent),
-        title: 'PageTitles.editProject',
-        canActivate: [ProjectRolePermissionGuard],
-        data: { requiredPermission: ProjectRolePermissionEnum.EDIT_PROJECT },
-      },
-      {
-        path: ':id/tasks',
-        loadComponent: () => import('./task/task-list.page.component').then(m => m.TaskListPageComponent),
-        title: 'PageTitles.projectTasks',
-        canActivate: [ProjectRolePermissionGuard],
-        data: { requiredPermission: TaskPermissionEnum.VIEW_TASKS },
-      },
-      {
-        path: ':id/tasks/new',
-        loadComponent: () => import('./task/task-form.page.component').then(m => m.TaskFormPageComponent),
-        title: 'PageTitles.newTask',
-      },
-      {
-        path: ':id/tasks/details/:taskId',
-        loadComponent: () => import('./task/task-details.page.component').then(m => m.TaskDetailsPageComponent),
-        title: 'PageTitles.taskDetails',
-      },
-      {
-        path: ':id/tasks/edit/:taskId',
-        loadComponent: () => import('./task/task-form.page.component').then(m => m.TaskFormPageComponent),
-        title: 'PageTitles.editTask',
-      },
-    ],
+    loadChildren: () => import('./project/project.routes').then(m => m.projectRoutes),
     canActivate: [authGuard],
   },
   {
     path: 'user-profile',
     title: 'PageTitles.userProfile',
-    loadComponent: () => import('./user/user-profile.component').then(m => m.UserProfileComponent),
+    loadComponent: () => import('./user/user-profile-page').then(m => m.UserProfilePage),
     canActivate: [authGuard],
   },
   {
     path: 'notification-settings',
     title: 'PageTitles.notificationSettings',
-    loadComponent: () =>
-      import('./notification/notification-settings.page.component').then(m => m.NotificationSettingsPageComponent),
+    loadComponent: () => import('./notification/notification-settings-page').then(m => m.NotificationSettingsPage),
     canActivate: [authGuard],
   },
   {
     path: 'admin/translations',
+    title: 'PageTitles.translations',
     canActivate: [authGuard, adminGuard],
-    loadComponent: () => import('./admin/translations.page.component').then(m => m.TranslationsPageComponent),
+    loadComponent: () => import('./admin/translations-page').then(m => m.TranslationsPage),
   },
   {
     path: 'admin/roles',
+    title: 'PageTitles.roles',
     canActivate: [authGuard, adminGuard],
-    loadComponent: () => import('./admin/roles.page.component').then(m => m.RolesPageComponent),
+    loadComponent: () => import('./admin/roles-page').then(m => m.RolesPage),
   },
   {
     path: 'admin/users',
+    title: 'PageTitles.users',
     canActivate: [authGuard, adminGuard],
-    loadComponent: () => import('./admin/users.page.component').then(m => m.UsersPageComponent),
+    loadComponent: () => import('./admin/users-page').then(m => m.UsersPage),
   },
   {
     path: '**',

@@ -1,0 +1,49 @@
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 1rem;
+  align-items: center;
+  min-width: 0;
+  font-size: 0.875rem;
+}
+
+.name,
+.facts {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  min-width: 0;
+}
+
+.name {
+  flex: 1 1 16rem;
+}
+
+.facts {
+  flex-wrap: wrap;
+  font-size: 0.8125rem;
+}
+
+.number {
+  flex: none;
+  color: var(--ui-color-text-muted);
+}
+
+a {
+  color: inherit;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.completed {
+  color: var(--ui-color-text-muted);
+  text-decoration: line-through;
+}
+
+.overdue {
+  color: var(--ui-color-danger);
+}

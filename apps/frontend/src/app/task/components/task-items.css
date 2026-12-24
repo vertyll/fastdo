@@ -1,0 +1,27 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+:host > [uiButton] {
+  justify-self: start;
+}
+
+p {
+  margin: 0;
+}
+
+.none {
+  color: var(--ui-color-text-muted);
+  font-size: 0.875rem;
+}
+
+.completed {
+  color: var(--ui-color-text-muted);
+  text-decoration: line-through;
+}
+
+a:not([uiButton]) {
+  color: inherit;
+}

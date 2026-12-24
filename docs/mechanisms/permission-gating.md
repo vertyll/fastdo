@@ -6,10 +6,10 @@ Every list row and detail payload carries the caller's effective permissions, re
 front end never derives them from a role name.
 
 ```typescript
-visible: (row) => row.permissions?.includes(ProjectRolePermissionEnum.EDIT_PROJECT)
+space.can(ProjectRolePermissionEnum.EDIT_PROJECT)
 ```
 
 > [!WARNING]
 >
-> A row mapping that rebuilds the object field by field must copy `permissions` through. Dropping it makes every
-> action silently disappear rather than fail — the guard reads as "no data" instead of "wrong shape".
+> An action shown without asking is offered to everybody, and VEDS answers it with 403. A page of its own, such as the
+> settings, is gated on its route as well, by `projectPermissionGuard`.

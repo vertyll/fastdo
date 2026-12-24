@@ -1,0 +1,9 @@
+@if (shown()) {
+  <section class="banner" [attr.aria-label]="'CookiesBanner.title' | translate">
+    <p>
+      {{ 'CookiesBanner.text' | translate }}
+      <a uiLink routerLink="/privacy-policy">{{ 'Footer.privacyPolicy' | translate }}</a>
+    </p>
+    <button uiButton type="button" (click)="accept()">{{ 'CookiesBanner.understood' | translate }}</button>
+  </section>
+}

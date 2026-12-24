@@ -25,6 +25,9 @@ export type DownloadTicket = {
   expiresAt: string;
 };
 
+/** How far a file on its way is: the percent sent, then the stored file. */
+export type UploadStep = { readonly percent: number } | { readonly stored: StoredFile };
+
 export type StoredFile = {
   id: string;
   originalName: string;

@@ -1,0 +1,48 @@
+<ui-dialog [heading]="words.heading | translate" [closeLabel]="'Basic.close' | translate">
+  <form id="sprint-form" [formGroup]="form" (ngSubmit)="save()">
+    <ui-form-grid>
+      @if (data.starts) {
+        <p uiFormWide>{{ 'Sprint.startHint' | translate: { name: data.sprint?.name } }}</p>
+      } @else {
+        <ui-field uiFormWide [label]="'Sprint.name' | translate" [error]="form.controls.name | fieldError">
+          <input uiInput required autocomplete="off" formControlName="name" />
+        </ui-field>
+        <ui-field uiFormWide [label]="'Sprint.goal' | translate" [hint]="'Sprint.goalHint' | translate">
+          <textarea uiInput formControlName="goal"></textarea>
+        </ui-field>
+      }
+      <ui-field
+        [label]="'Sprint.startsOn' | translate"
+        [required]="data.starts"
+        [error]="form.controls.startsOn | fieldError"
+      >
+        <ui-date-picker
+          formControlName="startsOn"
+          [previousLabel]="'Calendar.previousMonth' | translate"
+          [nextLabel]="'Calendar.nextMonth' | translate"
+          [clearLabel]="data.starts ? undefined : ('Calendar.clear' | translate)"
+          [placeholder]="'Calendar.choose' | translate"
+        />
+      </ui-field>
+      <ui-field
+        [label]="'Sprint.endsOn' | translate"
+        [required]="data.starts"
+        [error]="(form.controls.endsOn | fieldError) ?? (form | fieldError)"
+      >
+        <ui-date-picker
+          formControlName="endsOn"
+          [previousLabel]="'Calendar.previousMonth' | translate"
+          [nextLabel]="'Calendar.nextMonth' | translate"
+          [clearLabel]="data.starts ? undefined : ('Calendar.clear' | translate)"
+          [placeholder]="'Calendar.choose' | translate"
+        />
+      </ui-field>
+    </ui-form-grid>
+  </form>
+  <button uiButton uiDialogActions type="button" appearance="text" (click)="dialog.close(false)">
+    {{ 'Basic.cancel' | translate }}
+  </button>
+  <button uiButton uiDialogActions type="submit" form="sprint-form" [loading]="saving()">
+    {{ words.confirm | translate }}
+  </button>
+</ui-dialog>

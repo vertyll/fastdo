@@ -1,0 +1,28 @@
+:host {
+  display: block;
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+}
+
+.lead {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  max-width: 44rem;
+  padding-block: clamp(2rem, 8vw, 5rem);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+ng-icon {
+  color: var(--ui-color-primary);
+}
+
+h2 {
+  margin-block: 0.75rem 0.25rem;
+}

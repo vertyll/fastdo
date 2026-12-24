@@ -1,0 +1,70 @@
+:host,
+.columns,
+section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+section {
+  grid-template-rows: auto 1fr;
+  gap: 0.75rem;
+}
+
+/* Both lists are as high, however much is in them, and each scrolls on its own. */
+ui-scroll-area {
+  --ui-scroll-area-max-height: 30rem;
+
+  height: 100%;
+}
+
+@media (width >= 64rem) {
+  .columns {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+/* As large as the icon of a task's type. */
+.tasks {
+  --picture-size: 1.125rem;
+}
+
+.link {
+  color: inherit;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+/* No higher than the heading, so that both lists begin on one line. */
+.heading a {
+  font-size: 0.875rem;
+  line-height: 1;
+}
+
+.note {
+  color: var(--ui-color-text-muted);
+  font-weight: 400;
+  font-size: 0.875rem;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+}
+
+.overdue {
+  color: var(--ui-color-danger);
+}

@@ -1,0 +1,11 @@
+:host {
+  flex: 1 1 12rem;
+  max-width: 18rem;
+}
+
+/* On a phone it goes to the edge, as the filters under it do. */
+@media (width < 40rem) {
+  :host {
+    max-width: none;
+  }
+}

@@ -1,0 +1,85 @@
+:host,
+.files {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+:host {
+  gap: 1.25rem;
+}
+
+.files {
+  gap: 0.5rem;
+}
+
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+/* As many facts in a row as fit. */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 1rem 1.5rem;
+}
+
+dt {
+  color: var(--ui-color-text-muted);
+  font-size: 0.8125rem;
+}
+
+dd {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+dd ui-progress-bar {
+  margin-block-start: 0.5rem;
+}
+
+.description {
+  max-width: 60rem;
+  line-height: 1.6;
+}
+
+.muted {
+  color: var(--ui-color-text-muted);
+  font-weight: 400;
+}
+
+.people {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.labels,
+.history {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  align-items: center;
+}
+
+.labels {
+  gap: 0.5rem;
+  margin-block-start: 0.375rem;
+}
+
+.history {
+  color: var(--ui-color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.overdue {
+  color: var(--ui-color-danger);
+}
+
+.overdue .note {
+  display: block;
+  font-weight: 400;
+  font-size: 0.8125rem;
+}

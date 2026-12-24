@@ -1,0 +1,200 @@
+<ui-page-header [heading]="'Admin.translations' | translate">
+  {{ 'Admin.translationsHint' | translate }}
+  <button
+    uiButton
+    uiPageActions
+    type="button"
+    appearance="outlined"
+    [loading]="exporting()"
+    (click)="exportSpreadsheet()"
+  >
+    <ng-icon name="heroArrowDownTray" size="18" />{{ 'Admin.export' | translate }}
+  </button>
+  <button
+    uiButton
+    uiPageActions
+    type="button"
+    appearance="outlined"
+    [loading]="importing()"
+    (click)="spreadsheet.click()"
+  >
+    <ng-icon name="heroArrowUpTray" size="18" />{{ 'Admin.import' | translate }}
+  </button>
+</ui-page-header>
+<input #spreadsheet hidden type="file" accept=".xlsx" (change)="importSpreadsheet($event)" />
+@if (report(); as result) {
+  <ui-alert
+    [tone]="result.rejectedPatterns.length ? 'warning' : 'success'"
+    [heading]="'Admin.importApplied' | translate: { count: result.applied }"
+    [dismissLabel]="'Basic.close' | translate"
+    (dismissed)="report.set(null)"
+  >
+    @if (result.skippedUnknownKeys.length) {
+      <p>
+        {{ 'Admin.importUnknownKeys' | translate }}:
+        {{ result.skippedUnknownKeys | uiList: 'conjunction' : language.current() }}
+      </p>
+    }
+    @if (result.skippedUnknownLanguages.length) {
+      <p>
+        {{ 'Admin.importUnknownLanguages' | translate }}:
+        {{ result.skippedUnknownLanguages | uiList: 'conjunction' : language.current() }}
+      </p>
+    }
+    @for (rejected of result.rejectedPatterns; track rejected.key + rejected.language) {
+      <p>{{ rejected.key }} [{{ rejected.language }}]: {{ rejected.reason }}</p>
+    }
+    @if (result.missingAfterImport.length) {
+      <p>
+        {{ 'Admin.importMissing' | translate: { count: result.missingAfterImport.length } }}:
+        {{ missingNamed() | uiList: 'conjunction' : language.current() }}
+      </p>
+    }
+  </ui-alert>
+}
+<ui-filter-bar>
+  <app-search-field
+    uiFilterSearch
+    [label]="'Admin.searchKeys' | translate"
+    [query]="find()"
+    (queryChange)="choose(find, $event)"
+  />
+  <app-search-field
+    [label]="'Admin.sourceService' | translate"
+    [query]="service()"
+    (queryChange)="choose(service, $event)"
+  />
+  <ui-filter
+    single
+    [label]="'Admin.show' | translate"
+    [clearLabel]="'Admin.allKeys' | translate"
+    [options]="showOptions()"
+    [value]="show() ? [show()] : []"
+    (valueChange)="choose(show, $event[0] ?? '')"
+  />
+  <button uiButton type="button" appearance="text" [disabled]="!narrowed()" (click)="clear()">
+    {{ 'Filters.clearFilters' | translate }}
+  </button>
+</ui-filter-bar>
+@if (page(); as found) {
+  <ui-table-bar [found]="'Admin.found' | translate: { count: found.pagination.total }">
+    <button
+      uiButton
+      iconOnly
+      type="button"
+      size="small"
+      appearance="text"
+      [disabled]="!selection.ids().size"
+      [attr.aria-label]="'Basic.actionsForChosen' | translate: { count: selection.ids().size }"
+      [uiTooltip]="'Basic.actionsForChosen' | translate: { count: selection.ids().size }"
+      [uiMenuTrigger]="forChosen"
+    >
+      <ng-icon name="heroEllipsisVertical" size="18" />
+    </button>
+    <ng-template #forChosen>
+      <ui-menu>
+        <button uiMenuItem type="button" (activated)="editSelected()">
+          {{ 'Admin.editSelected' | translate: { count: selection.ids().size } }}
+        </button>
+      </ui-menu>
+    </ng-template>
+  </ui-table-bar>
+  @if (found.items.length) {
+    <ui-loading [active]="resource.isLoading()" [label]="'Basic.loading' | translate">
+      <ui-scroll-area framed [label]="'Admin.translations' | translate">
+        <table uiTable striped>
+          <thead>
+            <tr>
+              <th scope="col" class="select">
+                <input
+                  type="checkbox"
+                  uiCheckbox
+                  [checked]="selection.all()"
+                  [indeterminate]="selection.some()"
+                  [attr.aria-label]="'Admin.selectAll' | translate"
+                  (change)="selection.toggleAll()"
+                />
+              </th>
+              <th scope="col">{{ 'Admin.key' | translate }}</th>
+              @for (code of languages(); track code) {
+                <th scope="col">{{ 'Preferences.languages.' + code | translate }}</th>
+              }
+              <th scope="col" uiTableCell="actions" uiTableSticky="end">{{ 'Basic.actions' | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (entry of found.items; track entry.key) {
+              <tr uiTableRow [selected]="selection.ids().has(entry.key)">
+                <td class="select">
+                  <input
+                    type="checkbox"
+                    uiCheckbox
+                    [checked]="selection.ids().has(entry.key)"
+                    [attr.aria-label]="'Admin.select' | translate: { key: entry.key }"
+                    (change)="selection.toggle(entry.key)"
+                  />
+                </td>
+                <th scope="row">
+                  {{ entry.key }}
+                  <span class="note">{{ entry.sourceService }} · {{ entry.updatedAt | appDate: 'moment' }}</span>
+                </th>
+                @for (code of languages(); track code) {
+                  <td uiTableCell="text">
+                    @if (valueIn(entry, code); as value) {
+                      <div class="value">
+                        <span [class.missing]="!value.effectiveValue">{{
+                          value.effectiveValue || ('Admin.missing' | translate)
+                        }}</span>
+                        @if (value.isOverridden) {
+                          <ui-badge tone="primary">{{ 'Admin.overridden' | translate }}</ui-badge>
+                        }
+                      </div>
+                    }
+                  </td>
+                }
+                <td uiTableCell="actions" uiTableSticky="end">
+                  <ui-table-actions>
+                    <button
+                      uiButton
+                      iconOnly
+                      type="button"
+                      appearance="text"
+                      [attr.aria-label]="'Admin.actionsOf' | translate: { key: entry.key }"
+                      [uiMenuTrigger]="actions"
+                    >
+                      <ng-icon name="heroEllipsisVertical" size="18" />
+                    </button>
+                  </ui-table-actions>
+                  <ng-template #actions>
+                    <ui-menu>
+                      <button uiMenuItem type="button" (activated)="editOne(entry)">
+                        {{ 'Basic.edit' | translate }}
+                      </button>
+                      @for (value of entry.values; track value.language) {
+                        @if (value.isOverridden) {
+                          <button uiMenuItem type="button" (activated)="restoreDefault(entry.key, value.language)">
+                            {{
+                              'Admin.restoreDefaultIn'
+                                | translate: { language: ('Preferences.languages.' + value.language | translate) }
+                            }}
+                          </button>
+                        }
+                      }
+                    </ui-menu>
+                  </ng-template>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </ui-scroll-area>
+    </ui-loading>
+    <app-paginator [total]="found.pagination.total" [paging]="paging" />
+  } @else {
+    <ui-empty-state [heading]="'Admin.noKeys' | translate">{{ 'Filters.changeHint' | translate }}</ui-empty-state>
+  }
+} @else if (resource.error()) {
+  <app-load-failed (retry)="resource.reload()" />
+} @else {
+  <app-rows-skeleton />
+}

@@ -1,0 +1,20 @@
+<ui-dialog [heading]="'SessionInfo.title' | translate" [closeLabel]="'Basic.close' | translate">
+  <dl uiDetails>
+    <dt>{{ 'Auth.email' | translate }}</dt>
+    <dd>{{ auth.session()?.email }}</dd>
+    <dt>{{ 'SessionInfo.roles' | translate }}</dt>
+    <dd>{{ auth.userRoles() | uiList: 'conjunction' : language.current() }}</dd>
+    <dt>{{ 'SessionInfo.browser' | translate }}</dt>
+    <dd>
+      <ui-expandable-text
+        beside
+        [lines]="1"
+        [text]="browser"
+        [moreLabel]="'Basic.showMore' | translate"
+        [lessLabel]="'Basic.showLess' | translate"
+      />
+    </dd>
+    <dt>{{ 'SessionInfo.browserLanguage' | translate }}</dt>
+    <dd>{{ browserLanguage }}</dd>
+  </dl>
+</ui-dialog>

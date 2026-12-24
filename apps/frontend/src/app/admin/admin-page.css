@@ -1,0 +1,55 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+td .badges {
+  flex-wrap: nowrap;
+}
+
+p {
+  margin: 0;
+  color: var(--ui-color-text-muted);
+  font-size: 0.875rem;
+}
+
+.note {
+  display: block;
+  color: var(--ui-color-text-muted);
+  font-weight: 400;
+  font-size: 0.8125rem;
+}
+
+.value {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.value > span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.missing {
+  color: var(--ui-color-danger);
+}
+
+.select {
+  width: 1px;
+}
+
+/* No taller than the badges beside it. */
+.more {
+  --ui-control-height: 1.5rem;
+
+  padding-block: 0;
+}

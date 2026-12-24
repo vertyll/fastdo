@@ -1,0 +1,67 @@
+<ui-scroll-area
+  framed
+  [class.tall]="kind() === 'category'"
+  [label]="(kind() === 'status' ? 'Project.statuses' : 'Project.categories') | translate"
+>
+  <ui-list
+    [uiSortable]="kind()"
+    [disabled]="kind() === 'category'"
+    [placeText]="placeText"
+    [label]="(kind() === 'status' ? 'Project.statuses' : 'Project.categories') | translate"
+    (moved)="move($event)"
+  >
+    @for (row of rows(); track row; let index = $index) {
+      @let name = nameOf(row);
+      <ui-list-item uiSortableItem [formGroup]="row">
+        @if (kind() === 'status') {
+          <button
+            uiListStart
+            uiSortableHandle
+            [attr.aria-label]="'Project.moveLabel' | translate: { name: name }"
+          ></button>
+        }
+        <div class="controls">
+          @for (code of languages; track code) {
+            <ui-field
+              class="name"
+              [label]="'Project.labelNameIn' | translate: { language: ('Preferences.languages.' + code | translate) }"
+              [error]="row.controls.names.controls[code] | fieldError"
+            >
+              <input uiInput required autocomplete="off" [formControl]="row.controls.names.controls[code]" />
+            </ui-field>
+          }
+          <ui-field [label]="'Project.labelColor' | translate">
+            <ui-color-picker formControlName="color" [colors]="colors()" [codeLabel]="'Colors.code' | translate" />
+          </ui-field>
+          @if (kind() === 'status') {
+            <ui-field [label]="'Project.stage' | translate">
+              <ui-select formControlName="stage" [options]="stages()" />
+            </ui-field>
+          }
+        </div>
+        <button
+          uiButton
+          uiListEnd
+          iconOnly
+          type="button"
+          appearance="text"
+          [attr.aria-label]="'Project.removeLabel' | translate: { name: name }"
+          (click)="remove(index)"
+        >
+          <ng-icon name="heroTrash" size="18" />
+        </button>
+      </ui-list-item>
+    } @empty {
+      <ui-list-item
+        ><span uiListNote>{{
+          (kind() === 'status' ? 'Project.noStatuses' : 'Project.noCategories') | translate
+        }}</span></ui-list-item
+      >
+    }
+  </ui-list>
+</ui-scroll-area>
+<button uiButton type="button" appearance="outlined" (click)="add()">
+  <ng-icon name="heroPlus" size="18" />{{
+    (kind() === 'status' ? 'Project.addStatus' : 'Project.addCategory') | translate
+  }}
+</button>

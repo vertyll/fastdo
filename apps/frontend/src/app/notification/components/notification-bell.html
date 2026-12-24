@@ -1,0 +1,98 @@
+<ui-popover size="large" [label]="'Notifications.title' | translate" [open]="open()" (openChange)="handleOpen($event)">
+  <button
+    uiTopBarAction
+    uiPopoverTrigger
+    type="button"
+    [attr.aria-label]="'Notifications.bell' | translate: { unread: unread() }"
+    [count]="unread() ? count() : undefined"
+  >
+    <ng-icon name="heroBell" size="20" />
+  </button>
+  <div class="panel">
+    <div class="heading">
+      <div>
+        <strong>{{ 'Notifications.title' | translate }}</strong>
+        <ui-status [tone]="live() ? 'success' : 'neutral'">
+          {{ (live() ? 'Notifications.live' : 'Notifications.offline') | translate }}
+        </ui-status>
+      </div>
+      <div class="actions">
+        <button
+          uiButton
+          iconOnly
+          type="button"
+          appearance="text"
+          [attr.aria-label]="'Notifications.markAllRead' | translate"
+          [uiTooltip]="'Notifications.markAllRead' | translate"
+          [disabled]="!unread()"
+          (click)="markAllAsRead()"
+        >
+          <ng-icon name="heroEnvelopeOpen" size="20" />
+        </button>
+        <button
+          uiButton
+          iconOnly
+          type="button"
+          appearance="text"
+          [attr.aria-label]="'Notifications.clearAll' | translate"
+          [uiTooltip]="'Notifications.clearAll' | translate"
+          [disabled]="!notifications().length"
+          (click)="clearAll()"
+        >
+          <ng-icon name="heroTrash" size="20" />
+        </button>
+      </div>
+    </div>
+    <ul class="list">
+      @for (notification of notifications(); track notification.id) {
+        <li>
+          <ui-notification
+            [unreadLabel]="'Notifications.unread' | translate"
+            [time]="notification.createdAt | uiRelativeTime: now() : language.current()"
+            [unread]="!notification.isRead"
+          >
+            <button class="text" type="button" (click)="show(notification)">
+              {{ notification.messageKey | translate: notification.params }}
+            </button>
+            @if (answerable().has(notification.id)) {
+              <app-answer
+                uiNotificationAction
+                [busy]="answering() === notification.subjectId"
+                (answered)="answer(notification, $event)"
+              />
+            }
+            <button
+              uiButton
+              uiNotificationAction
+              iconOnly
+              type="button"
+              appearance="text"
+              [attr.aria-label]="'Notifications.actions' | translate"
+              [uiMenuTrigger]="more"
+            >
+              <ng-icon name="heroEllipsisVertical" size="18" />
+            </button>
+          </ui-notification>
+          <ng-template #more>
+            <ui-menu>
+              <button uiMenuItem type="button" (activated)="showDetails(notification)">
+                {{ 'Notifications.details' | translate }}
+              </button>
+              <button uiMenuItem type="button" [disabled]="notification.isRead" (activated)="markAsRead(notification)">
+                {{ 'Notifications.markAsRead' | translate }}
+              </button>
+              <button uiMenuItem type="button" tone="danger" (activated)="dismiss(notification)">
+                {{ 'Notifications.dismiss' | translate }}
+              </button>
+            </ui-menu>
+          </ng-template>
+        </li>
+      } @empty {
+        <li class="none">{{ 'Notifications.noNotifications' | translate }}</li>
+      }
+    </ul>
+    <a uiButton appearance="text" routerLink="/notification-settings" (click)="open.set(false)">
+      {{ 'Notifications.settings' | translate }}
+    </a>
+  </div>
+</ui-popover>

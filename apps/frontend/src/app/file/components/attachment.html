@@ -1,0 +1,17 @@
+<ui-file [name]="name()" [preview]="picture.value() ?? undefined">
+  @if (file(); as known) {
+    {{ known.size | uiBytes: language.current() }}
+  }
+  <button
+    uiButton
+    uiFileAction
+    iconOnly
+    type="button"
+    appearance="text"
+    [attr.aria-label]="'File.open' | translate: { name: name() }"
+    (click)="files.open(fileId())"
+  >
+    <ng-icon name="heroArrowDownTray" size="18" />
+  </button>
+  <ng-content select="[uiFileAction]" ngProjectAs="[uiFileAction]" />
+</ui-file>

@@ -1,0 +1,68 @@
+@if (rules().hiddenEnabled) {
+  <ui-segmented [attr.aria-label]="'WorkLog.show' | translate">
+    @for (kind of visibilities; track kind) {
+      <input
+        type="radio"
+        uiSegment
+        name="work-log-visibility"
+        [value]="kind"
+        [checked]="kind === visibility()"
+        [attr.aria-label]="'WorkLog.visibilities.' + kind | translate"
+        (change)="visibility.set(kind)"
+      />
+    }
+  </ui-segmented>
+}
+@if (log(); as found) {
+  <ui-list framed [label]="'WorkLog.title' | translate">
+    @for (entry of found.content; track entry.id) {
+      <ui-list-item>
+        <strong uiListStart>{{ entry.minutes | duration }}</strong>
+        {{ entry.author.displayName }} · {{ entry.workedOn | appDate }}
+        @if (entry.hidden) {
+          <ui-badge>{{ 'WorkLog.hidden' | translate }}</ui-badge>
+        }
+        @if (entry.description) {
+          <span uiListNote>{{ entry.description }}</span>
+        }
+        @if (entry.author.id === userId()) {
+          <ng-container ngProjectAs="[uiListEnd]">
+            <button
+              uiButton
+              iconOnly
+              type="button"
+              appearance="text"
+              [attr.aria-label]="'WorkLog.entryActions' | translate"
+              [uiMenuTrigger]="actions"
+            >
+              <ng-icon name="heroEllipsisVertical" size="18" />
+            </button>
+            <ng-template #actions>
+              <ui-menu>
+                <button uiMenuItem type="button" (activated)="edit(entry)">{{ 'Basic.edit' | translate }}</button>
+                <button uiMenuItem type="button" tone="danger" (activated)="remove(entry)">
+                  {{ 'Basic.delete' | translate }}
+                </button>
+              </ui-menu>
+            </ng-template>
+          </ng-container>
+        }
+      </ui-list-item>
+    } @empty {
+      <ui-list-item
+        ><span uiListNote>{{ 'WorkLog.empty' | translate }}</span></ui-list-item
+      >
+    }
+  </ui-list>
+  @if (pages() > 1) {
+    <ui-pagination
+      [(page)]="page"
+      [pageCount]="pages()"
+      [label]="'Paginator.paginatorAriaLabel' | translate"
+      [previousLabel]="'Paginator.previousPage' | translate"
+      [nextLabel]="'Paginator.nextPage' | translate"
+    />
+  }
+} @else if (resource.error()) {
+  <app-load-failed (retry)="resource.reload()" />
+}

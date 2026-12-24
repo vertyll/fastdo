@@ -2,11 +2,21 @@
 
 ## Install
 
+The interface is built on `@vertyll/ui`, a private package on GitHub Packages. [`.npmrc`](../.npmrc) points its scope
+there; the token that opens it stays outside the repository. Create a classic GitHub token with the `read:packages`
+scope, then sign in once on the machine and paste the token as the password:
+
+```bash
+npm login --scope=@vertyll --registry=https://npm.pkg.github.com
+```
+
+Then install:
+
 ```bash
 pnpm install
 ```
 
-There is nothing to configure and no `.env` to create. The only setting is the gateway address in
+There is nothing else to configure and no `.env` to create. The only setting is the gateway address in
 `apps/frontend/src/environments/environment.ts`, which already points at a local VEDS.
 
 ## Run against a local VEDS
@@ -43,6 +53,17 @@ which the production bundle calls, and `STORAGE_URL`, the object storage that se
 addresses. Both go into the `Content-Security-Policy` nginx sends with every response
 (`apps/frontend/security-headers.conf`).
 No secret is baked in — the browser holds no credential of its own.
+
+The build also needs the token of [Install](#install), to fetch `@vertyll/ui`. It is mounted as a build secret named
+`npmrc` for the installation only, so no layer of the image keeps it:
+
+```bash
+podman build --file apps/frontend/Dockerfile --secret id=npmrc,src="$HOME/.npmrc" \
+  --build-arg API_URL=<gateway> --build-arg STORAGE_URL=<storage> .
+```
+
+In GitHub Actions the workflow's own `GITHUB_TOKEN` takes its place, once the package's settings give this repository
+read access.
 
 The policy has no `'unsafe-eval'`, `'unsafe-inline'` or `'unsafe-hashes'`. The `<style>` elements Angular and its
 components insert at run time are allowed by a nonce: `src/index.html` carries `ngCspNonce="CSP_NONCE"` on

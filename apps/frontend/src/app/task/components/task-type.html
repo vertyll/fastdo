@@ -1,0 +1,6 @@
+@let name = 'Task.types.' + type() | translate;
+@if (named()) {
+  <ng-icon size="18" aria-hidden="true" [name]="icon()" />{{ name }}
+} @else {
+  <ng-icon size="18" role="img" [name]="icon()" [attr.aria-label]="name" />
+}

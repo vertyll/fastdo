@@ -1,0 +1,6 @@
+:host {
+  --ui-control-height: 2rem;
+
+  display: flex;
+  gap: 0.25rem;
+}

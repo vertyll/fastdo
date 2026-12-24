@@ -1,0 +1,8 @@
+:host {
+  flex: none;
+  fill: none;
+  stroke: var(--ui-color-primary);
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

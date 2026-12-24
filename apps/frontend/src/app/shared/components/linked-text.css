@@ -1,0 +1,8 @@
+:host {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.words {
+  white-space: pre-wrap;
+}

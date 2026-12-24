@@ -1,0 +1,22 @@
+<p class="none">{{ 'Task.epicProgress' | translate: { completed: completed(), total: tasks().length } }}</p>
+@if (tasks().length) {
+  <ui-progress-bar [label]="'Task.epicTasks' | translate" [value]="(completed() / tasks().length) * 100" />
+}
+<ui-list framed [label]="'Task.epicTasks' | translate">
+  @for (task of tasks(); track task.id) {
+    <ui-list-item><app-task-row inEpic [task]="task" (changed)="resource.reload()" /></ui-list-item>
+  } @empty {
+    <ui-list-item
+      ><span uiListNote>{{ 'Task.epicEmpty' | translate }}</span></ui-list-item
+    >
+  }
+</ui-list>
+@if (plans()) {
+  <a
+    uiButton
+    appearance="outlined"
+    [routerLink]="['/projects', epic().projectId, 'tasks', 'new']"
+    [queryParams]="{ epic: epic().id }"
+    >{{ 'Task.addTask' | translate }}</a
+  >
+}

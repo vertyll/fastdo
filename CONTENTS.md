@@ -16,7 +16,7 @@ Every document in this repository, the module it belongs to, and what it covers.
 | Document                                       | Module | Kind     | Covers                                                                                   |
 |------------------------------------------------|--------|----------|------------------------------------------------------------------------------------------|
 | [Development Setup](docs/development-setup.md) | —      | overview | Installing, running against a local VEDS, and building.                                  |
-| [Architecture](docs/architecture.md)           | —      | overview | The one address, and how features are laid out.                                          |
+| [Architecture](docs/architecture.md)           | —      | overview | The one address, how features are laid out, and the space of a project.                  |
 | [Authentication](docs/authentication.md)       | —      | overview | The BFF token handler.                                                                   |
 | [Calling the VEDS API](docs/veds-api.md)       | —      | overview | What a successful call returns, and where each other convention of the API is described. |
 
@@ -25,7 +25,7 @@ Every document in this repository, the module it belongs to, and what it covers.
 | Document                                                            | Module | Kind      | Covers                                                                                               |
 |---------------------------------------------------------------------|--------|-----------|------------------------------------------------------------------------------------------------------|
 | [Translations](docs/mechanisms/translations.md)                     | —      | mechanism | The two catalogs and ICU plurals.                                                                    |
-| [The shared table](docs/mechanisms/shared-table.md)                 | —      | mechanism | The rules in `TableComponent` and how actions are gated.                                             |
+| [The interface](docs/mechanisms/interface.md)                       | —      | mechanism | What the pages are made of: the library, tables, lists and forms.                                    |
 | [Error handling](docs/mechanisms/error-handling.md)                 | —      | mechanism | What the VEDS API answers when it refuses a call, and where the front-end turns that into a message. |
 | [File references](docs/mechanisms/file-references.md)               | —      | mechanism | How files are uploaded, stored and shown when the front-end holds only an id.                        |
 | [Optimistic concurrency](docs/mechanisms/optimistic-concurrency.md) | —      | mechanism | How an edit made on stale data is refused instead of silently overwriting someone else's change.     |

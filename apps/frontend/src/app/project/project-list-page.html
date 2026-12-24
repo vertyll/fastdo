@@ -1,0 +1,118 @@
+<ui-page-header [heading]="'Project.title' | translate">
+  {{ 'Project.listHint' | translate }}
+  <a uiButton uiPageActions routerLink="/projects/new">
+    <ng-icon name="heroPlus" size="18" />{{ 'Project.addProject' | translate }}
+  </a>
+</ui-page-header>
+<ui-filter-bar>
+  <app-search-field
+    uiFilterSearch
+    [label]="'Project.find' | translate"
+    [query]="find()"
+    (queryChange)="choose(find, $event)"
+  />
+  <ui-filter
+    single
+    [label]="'Project.type' | translate"
+    [clearLabel]="'Filters.any' | translate"
+    [options]="typeOptions()"
+    [value]="type() ? [type()] : []"
+    (valueChange)="choose(type, $event[0] ?? '')"
+  />
+  <ui-filter
+    single
+    [label]="'Project.ownership' | translate"
+    [clearLabel]="'Filters.any' | translate"
+    [options]="ownerships()"
+    [value]="owner() ? [owner()] : []"
+    (valueChange)="choose(owner, $event[0] ?? '')"
+  />
+  <button uiButton type="button" appearance="text" [disabled]="!narrowed()" (click)="clear()">
+    {{ 'Filters.clearFilters' | translate }}
+  </button>
+</ui-filter-bar>
+@if (page(); as found) {
+  <ui-table-bar [found]="'Project.found' | translate: { count: found.pagination.total }" />
+  @if (found.items.length) {
+    <ui-loading [active]="resource.isLoading()" [label]="'Basic.loading' | translate">
+      <ui-scroll-area framed [label]="'Project.title' | translate">
+        <table uiTable striped>
+          <thead>
+            <tr>
+              <th scope="col" uiTableSort="name" [sort]="sorting.sort()" (sortChange)="sorting.set($event)">
+                {{ 'Project.name' | translate }}
+              </th>
+              <th scope="col">{{ 'Project.type' | translate }}</th>
+              <th scope="col">{{ 'Project.members' | translate }}</th>
+              <th scope="col" uiTableSort="created" [sort]="sorting.sort()" (sortChange)="sorting.set($event)">
+                {{ 'Project.dateCreation' | translate }}
+              </th>
+              <th scope="col" uiTableCell="actions" uiTableSticky="end">{{ 'Basic.actions' | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (project of found.items; track project.id) {
+              <tr>
+                <th scope="row">
+                  <span class="name">
+                    <app-avatar [name]="project.name" [fileId]="project.iconFileId" />
+                    <span>
+                      <a class="link" [routerLink]="['/projects', project.id, 'backlog']">{{ project.name }}</a>
+                      <span class="description">{{ project.description }}</span>
+                    </span>
+                  </span>
+                </th>
+                <td>{{ project.typeId ? typeNames().get(project.typeId) : '' }}</td>
+                <td>{{ project.memberCount }}</td>
+                <td>{{ project.createdAt | appDate }}</td>
+                <td uiTableCell="actions" uiTableSticky="end">
+                  <ui-table-actions>
+                    <button
+                      uiButton
+                      iconOnly
+                      type="button"
+                      appearance="text"
+                      [attr.aria-label]="'Project.actionsOf' | translate: { name: project.name }"
+                      [uiMenuTrigger]="actions"
+                    >
+                      <ng-icon name="heroEllipsisVertical" size="18" />
+                    </button>
+                  </ui-table-actions>
+                  <ng-template #actions>
+                    <ui-menu>
+                      <a uiMenuItem [routerLink]="['/projects', project.id, 'backlog']">
+                        {{ 'Project.tabs.backlog' | translate }}
+                      </a>
+                      <a uiMenuItem [routerLink]="['/projects', project.id, 'board']">
+                        {{ 'Project.tabs.board' | translate }}
+                      </a>
+                      @if (edits(project)) {
+                        <a uiMenuItem [routerLink]="['/projects', project.id, 'settings']">
+                          {{ 'Project.tabs.settings' | translate }}
+                        </a>
+                      }
+                      @if (deletes(project)) {
+                        <button uiMenuItem type="button" tone="danger" (activated)="delete(project)">
+                          {{ 'Basic.delete' | translate }}
+                        </button>
+                      }
+                    </ui-menu>
+                  </ng-template>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </ui-scroll-area>
+    </ui-loading>
+    <app-paginator [total]="found.pagination.total" [paging]="paging" />
+  } @else {
+    <ui-empty-state [heading]="(narrowed() ? 'Project.noneFits' : 'Project.none') | translate">
+      {{ (narrowed() ? 'Filters.changeHint' : 'Project.noneHint') | translate }}
+    </ui-empty-state>
+  }
+} @else if (resource.error()) {
+  <app-load-failed (retry)="resource.reload()" />
+} @else {
+  <app-rows-skeleton />
+}

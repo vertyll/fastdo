@@ -1,0 +1,27 @@
+<form #directive="ngForm" [formGroup]="form" (ngSubmit)="save(directive)">
+  <ui-field
+    [label]="(comment() ? 'Task.editComment' : 'Task.addComment') | translate"
+    [error]="(form.controls.content | fieldError) ?? (form.controls.attachmentIds | fieldError)"
+  >
+    <textarea uiInput required rows="3" formControlName="content"></textarea>
+  </ui-field>
+  <app-attachments-field formControlName="attachmentIds" [taskId]="taskId()" [mostMegabytes]="5" />
+  <div class="actions">
+    @if (forTeam()) {
+      <ui-select
+        class="visibility"
+        formControlName="visibility"
+        [label]="'Task.commentVisibility' | translate"
+        [options]="visibilities()"
+      />
+    }
+    @if (comment()) {
+      <button uiButton type="button" appearance="text" (click)="cancelled.emit()">
+        {{ 'Basic.cancel' | translate }}
+      </button>
+    }
+    <button uiButton type="submit" [loading]="saving()">
+      {{ (comment() ? 'Basic.save' : 'Task.addComment') | translate }}
+    </button>
+  </div>
+</form>

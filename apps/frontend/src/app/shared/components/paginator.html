@@ -1,0 +1,16 @@
+<ui-paginator
+  [label]="'Paginator.paginatorAriaLabel' | translate"
+  [firstLabel]="'Paginator.firstPage' | translate"
+  [previousLabel]="'Paginator.previousPage' | translate"
+  [nextLabel]="'Paginator.nextPage' | translate"
+  [lastLabel]="'Paginator.lastPage' | translate"
+  [pageSizeLabel]="'Paginator.itemsPerPage' | translate"
+  [pageText]="pageText"
+  [totalText]="totalText"
+  [pageSizes]="sizes"
+  [total]="total()"
+  [page]="paging().page()"
+  [pageSize]="paging().size()"
+  (pageChange)="paging().set($event)"
+  (pageSizeChange)="paging().size.set($event)"
+/>

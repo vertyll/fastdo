@@ -1,0 +1,45 @@
+<ui-dialog
+  [heading]="(data.entry ? 'WorkLog.edit' : 'WorkLog.log') | translate"
+  [closeLabel]="'Basic.close' | translate"
+>
+  <form id="work-log-form" [formGroup]="form" (ngSubmit)="save()">
+    <ui-form-grid>
+      <ui-field
+        [label]="'WorkLog.duration' | translate"
+        [hint]="'WorkLog.durationHint' | translate"
+        [error]="form.controls.minutes | fieldError"
+      >
+        <input uiInput required autocomplete="off" formControlName="minutes" />
+      </ui-field>
+      <ui-field required [label]="'WorkLog.workedOn' | translate" [error]="form.controls.workedOn | fieldError">
+        <ui-date-picker
+          formControlName="workedOn"
+          [max]="today"
+          [previousLabel]="'Calendar.previousMonth' | translate"
+          [nextLabel]="'Calendar.nextMonth' | translate"
+          [placeholder]="'Calendar.choose' | translate"
+        />
+      </ui-field>
+      <ui-field uiFormWide [label]="'WorkLog.description' | translate" [error]="form.controls.description | fieldError">
+        <textarea
+          uiInput
+          resize="vertical"
+          [required]="data.rules.descriptionRequired"
+          formControlName="description"
+        ></textarea>
+      </ui-field>
+      @if (data.rules.hiddenEnabled) {
+        <label uiChoice uiFormWide [description]="'WorkLog.hiddenHint' | translate">
+          <input type="checkbox" uiSwitch formControlName="hidden" />
+          {{ 'WorkLog.hiddenEntry' | translate }}
+        </label>
+      }
+    </ui-form-grid>
+  </form>
+  <button uiButton uiDialogActions type="button" appearance="text" (click)="dialog.close(false)">
+    {{ 'Basic.cancel' | translate }}
+  </button>
+  <button uiButton uiDialogActions type="submit" form="work-log-form" [loading]="saving()">
+    {{ 'Basic.save' | translate }}
+  </button>
+</ui-dialog>

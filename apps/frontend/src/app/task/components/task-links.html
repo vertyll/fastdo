@@ -1,0 +1,33 @@
+<ui-list framed [label]="'Task.links' | translate">
+  @for (link of links(); track link.id) {
+    <ui-list-item>
+      <app-task-type uiListStart [type]="link.task.type" />
+      <a [class.completed]="link.task.completed" [routerLink]="['/projects', space.projectId(), 'tasks', link.task.id]"
+        >#{{ link.task.number }} {{ link.task.name }}</a
+      >
+      <span uiListNote>{{ 'Task.linkTypes.' + link.type + (link.outward ? '.outward' : '.inward') | translate }}</span>
+      @if (plans()) {
+        <button
+          uiButton
+          uiListEnd
+          iconOnly
+          type="button"
+          appearance="text"
+          [attr.aria-label]="'Task.removeLink' | translate: { name: link.task.name }"
+          (click)="remove(link)"
+        >
+          <ng-icon name="heroXMark" size="18" />
+        </button>
+      }
+    </ui-list-item>
+  } @empty {
+    <ui-list-item
+      ><span uiListNote>{{ 'Task.noLinks' | translate }}</span></ui-list-item
+    >
+  }
+</ui-list>
+@if (plans()) {
+  <button uiButton type="button" appearance="outlined" (click)="add()">
+    {{ 'Task.addLink' | translate }}
+  </button>
+}

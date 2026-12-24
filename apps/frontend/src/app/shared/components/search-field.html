@@ -1,0 +1,11 @@
+<ui-input-group [clearLabel]="'Filters.clearSearch' | translate">
+  <input
+    uiInput
+    type="search"
+    autocomplete="off"
+    [placeholder]="label()"
+    [attr.aria-label]="label()"
+    [value]="typed()"
+    (input)="type($event)"
+  />
+</ui-input-group>

@@ -1,0 +1,77 @@
+@if (retypes()) {
+  <button
+    class="change"
+    type="button"
+    [attr.aria-label]="('Task.type' | translate) + ': ' + ('Task.types.' + type() | translate)"
+    [uiMenuTrigger]="typeMenu"
+  >
+    <app-task-type named [type]="type()" />
+    <ng-icon name="heroChevronDown" size="14" />
+  </button>
+  <ng-template #typeMenu>
+    <ui-menu>
+      @for (choice of types; track choice) {
+        <button uiMenuItem type="button" [checked]="choice === type()" (activated)="changeType(choice)">
+          <app-task-type named [type]="choice" />
+        </button>
+      }
+    </ui-menu>
+  </ng-template>
+} @else {
+  <app-task-type named [type]="type()" />
+}
+@if (plans()) {
+  <button
+    class="change"
+    type="button"
+    [attr.aria-label]="('Task.priority' | translate) + ': ' + ('Task.priorities.' + priority() | translate)"
+    [uiMenuTrigger]="priorityMenu"
+  >
+    <ui-badge [tone]="tones[priority()]">{{ 'Task.priorities.' + priority() | translate }}</ui-badge>
+    <ng-icon name="heroChevronDown" size="14" />
+  </button>
+  <ng-template #priorityMenu>
+    <ui-menu>
+      @for (choice of priorities; track choice) {
+        <button uiMenuItem type="button" [checked]="choice === priority()" (activated)="changePriority(choice)">
+          <ui-badge [tone]="tones[choice]">{{ 'Task.priorities.' + choice | translate }}</ui-badge>
+        </button>
+      }
+    </ui-menu>
+  </ng-template>
+} @else {
+  <ui-badge [tone]="tones[priority()]">{{ 'Task.priorities.' + priority() | translate }}</ui-badge>
+}
+@if (plans() && everything().length) {
+  <ui-popover [label]="'Task.categories' | translate" [open]="open()" (openChange)="handleOpen($event)">
+    <button uiPopoverTrigger class="change" type="button">
+      @for (category of shown(); track category.id) {
+        <app-color-label [color]="category.color">{{ category.name }}</app-color-label>
+      } @empty {
+        <span class="none">{{ 'Task.addCategory' | translate }}</span>
+      }
+      <ng-icon name="heroChevronDown" size="14" />
+    </button>
+    @if (searches()) {
+      <app-search-field [label]="'Filters.find' | translate" [query]="find()" (queryChange)="find.set($event)" />
+    }
+    <ui-scroll-area [label]="'Task.categories' | translate">
+      <ul>
+        @for (category of listed(); track category.id) {
+          <li>
+            <label uiChoice controlAtEnd>
+              <input type="checkbox" uiCheckbox [checked]="chosen().has(category.id)" (change)="toggle(category.id)" />
+              <app-color-label [color]="category.color">{{ category.name }}</app-color-label>
+            </label>
+          </li>
+        } @empty {
+          <li class="none">{{ 'Basic.noResults' | translate }}</li>
+        }
+      </ul>
+    </ui-scroll-area>
+  </ui-popover>
+} @else {
+  @for (category of shown(); track category.id) {
+    <app-color-label [color]="category.color">{{ category.name }}</app-color-label>
+  }
+}

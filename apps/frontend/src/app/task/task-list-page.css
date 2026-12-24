@@ -1,0 +1,37 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.select {
+  width: 1px;
+}
+
+.name {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* A very long name is cut, so the other columns stay near; the whole one is in its tooltip. */
+.name a {
+  overflow: hidden;
+  max-width: 26rem;
+  text-overflow: ellipsis;
+  color: inherit;
+  text-decoration: none;
+}
+
+.name a:hover {
+  text-decoration: underline;
+}
+
+.muted {
+  color: var(--ui-color-text-muted);
+  font-weight: 400;
+}
+
+.overdue {
+  color: var(--ui-color-danger);
+}

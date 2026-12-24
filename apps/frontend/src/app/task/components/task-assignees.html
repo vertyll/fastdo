@@ -1,0 +1,42 @@
+@if (space.plans() || task().assignees.length) {
+  <ui-popover
+    [label]="'Task.assigneesOf' | translate: { name: task().name }"
+    [open]="open()"
+    (openChange)="handleOpen($event)"
+  >
+    <button uiPopoverTrigger type="button" [attr.aria-label]="'Task.assigneesOf' | translate: { name: task().name }">
+      @if (shown().length) {
+        <app-people [people]="shown()" />
+      } @else {
+        <span class="nobody"><ng-icon name="heroUserPlus" size="16" /></span>
+      }
+    </button>
+    @if (space.plans()) {
+      <app-search-field [label]="'Filters.findPerson' | translate" [query]="find()" (queryChange)="find.set($event)" />
+    }
+    <ui-scroll-area [label]="'Task.assignees' | translate">
+      <ul>
+        @for (person of listed(); track person.id) {
+          <li>
+            @if (space.plans()) {
+              <label uiChoice controlAtEnd>
+                <input type="checkbox" uiCheckbox [checked]="has(person.id)" (change)="toggle(person.id)" />
+                <span class="person"
+                  ><app-avatar [name]="person.displayName" [fileId]="person.avatarFileId" />{{
+                    person.displayName
+                  }}</span
+                >
+              </label>
+            } @else {
+              <span class="person"
+                ><app-avatar [name]="person.displayName" [fileId]="person.avatarFileId" />{{ person.displayName }}</span
+              >
+            }
+          </li>
+        } @empty {
+          <li class="muted">{{ 'Basic.noResults' | translate }}</li>
+        }
+      </ul>
+    </ui-scroll-area>
+  </ui-popover>
+}

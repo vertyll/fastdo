@@ -21,6 +21,12 @@ reports it once: [Error handling](mechanisms/error-handling.md).
 An edit carries the version it was based on, and a stale one is refused: [Optimistic
 concurrency](mechanisms/optimistic-concurrency.md).
 
+## What a client of a project does not see
+
+A comment is for everyone in the project or only for its team. The API leaves the team's comments out of the list and of
+the count of whoever may not read them, so the front end hides nothing itself: it shows the choice to those with the
+`VIEW_TEAM_COMMENTS` permission.
+
 ## Files are references
 
 A file is a stored id exchanged for a signed link when it is needed: [File references](mechanisms/file-references.md).

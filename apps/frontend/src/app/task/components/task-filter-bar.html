@@ -1,0 +1,55 @@
+@let chosen = filters();
+<ui-filter-bar>
+  <app-search-field
+    uiFilterSearch
+    [label]="'Task.find' | translate"
+    [query]="chosen.query()"
+    (queryChange)="chosen.query.set($event)"
+  />
+  @if (faces().length > 1) {
+    <div uiFilterSearch class="faces" role="group" [attr.aria-label]="'Task.assignees' | translate">
+      @for (person of faces(); track person.id) {
+        <button
+          type="button"
+          [attr.aria-label]="person.displayName"
+          [attr.aria-pressed]="chosen.assignees().includes(person.id)"
+          [uiTooltip]="person.displayName"
+          (click)="toggle(person.id)"
+        >
+          <app-avatar [name]="person.displayName" [fileId]="person.avatarFileId" />
+        </button>
+      }
+    </div>
+  }
+  <ui-filter
+    [label]="'Task.assignees' | translate"
+    [clearLabel]="'Filters.anybody' | translate"
+    [searchLabel]="'Filters.findPerson' | translate"
+    [emptyText]="'Basic.noResults' | translate"
+    [options]="people()"
+    [value]="chosen.assignees()"
+    (valueChange)="chosen.assignees.set($event)"
+  />
+  @for (filter of lists(); track filter.label) {
+    <ui-filter
+      [label]="filter.label | translate"
+      [clearLabel]="'Filters.any' | translate"
+      [searchLabel]="filter.options.length > 7 ? ('Filters.find' | translate) : undefined"
+      [emptyText]="'Basic.noResults' | translate"
+      [options]="filter.options"
+      [value]="filter.chosen()"
+      (valueChange)="filter.chosen.set($event)"
+    />
+  }
+  <ui-filter
+    single
+    [label]="'Task.dueDate' | translate"
+    [clearLabel]="'Filters.any' | translate"
+    [options]="due()"
+    [value]="chosen.overdue() ? [chosen.overdue()] : []"
+    (valueChange)="chosen.overdue.set($event[0] ?? '')"
+  />
+  <button uiButton type="button" appearance="text" [disabled]="!chosen.narrowed()" (click)="chosen.clear()">
+    {{ 'Filters.clearFilters' | translate }}
+  </button>
+</ui-filter-bar>

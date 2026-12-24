@@ -1,0 +1,30 @@
+<button
+  uiTopBarAction
+  type="button"
+  [attr.aria-label]="'Navbar.account' | translate: { name: name() }"
+  [uiMenuTrigger]="account"
+>
+  <app-avatar [name]="name()" [fileId]="user()?.avatarFileId ?? null" />
+</button>
+<ng-template #account>
+  <ui-menu>
+    <a uiMenuItem routerLink="/user-profile">
+      <ng-icon uiMenuIcon name="heroUserCircle" size="18" />{{ 'Navbar.profile' | translate }}
+    </a>
+    <a uiMenuItem routerLink="/notification-settings">
+      <ng-icon uiMenuIcon name="heroBell" size="18" />{{ 'Notifications.settings' | translate }}
+    </a>
+    <button uiMenuItem type="button" (activated)="showSession()">
+      <ng-icon uiMenuIcon name="heroInformationCircle" size="18" />{{ 'SessionInfo.title' | translate }}
+    </button>
+    <a uiMenuItem routerLink="/terms">
+      <ng-icon uiMenuIcon name="heroDocumentText" size="18" />{{ 'Footer.terms' | translate }}
+    </a>
+    <a uiMenuItem routerLink="/privacy-policy">
+      <ng-icon uiMenuIcon name="heroLockClosed" size="18" />{{ 'Footer.privacyPolicy' | translate }}
+    </a>
+    <button uiMenuItem type="button" (activated)="signOut()">
+      <ng-icon uiMenuIcon name="heroArrowRightOnRectangle" size="18" />{{ 'Basic.logout' | translate }}
+    </button>
+  </ui-menu>
+</ng-template>

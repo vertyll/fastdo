@@ -1,0 +1,14 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+app-avatar {
+  --ui-avatar-size: 3rem;
+}
+
+/* It is empty, and would take a gap of the grid. */
+router-outlet {
+  display: none;
+}

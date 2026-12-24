@@ -1,0 +1,65 @@
+<ui-dialog
+  [heading]="(data.role ? 'Admin.editRoleTitle' : 'Admin.newRole') | translate"
+  [closeLabel]="'Basic.close' | translate"
+>
+  <form id="role-form" [formGroup]="form" (ngSubmit)="save()">
+    <ui-form-grid>
+      <ui-field [label]="'Admin.roleName' | translate" [error]="form.controls.name | fieldError">
+        <input uiInput required autocomplete="off" formControlName="name" />
+      </ui-field>
+      <ui-field [label]="'Admin.roleScope' | translate">
+        <ui-select
+          formControlName="scope"
+          [options]="[
+            { value: scopes[0].value, label: scopes[0].label | translate },
+            { value: scopes[1].value, label: scopes[1].label | translate },
+          ]"
+        />
+      </ui-field>
+      @if (!data.role?.system) {
+        <ui-field
+          uiFormWide
+          [label]="'Admin.roleDescription' | translate"
+          [error]="form.controls.description | fieldError"
+        >
+          <input uiInput autocomplete="off" formControlName="description" />
+        </ui-field>
+      }
+    </ui-form-grid>
+    @if (data.role?.unrestricted) {
+      <ui-alert tone="primary">{{ 'Admin.roleUnrestrictedHint' | translate }}</ui-alert>
+    } @else {
+      @for (module of modules(); track module.module) {
+        <fieldset uiFieldset [label]="module.module">
+          <label uiChoice>
+            <input
+              type="checkbox"
+              uiCheckbox
+              [checked]="all(module)"
+              [indeterminate]="some(module) && !all(module)"
+              (change)="toggleAll(module)"
+            />
+            <strong>{{ 'Admin.selectAll' | translate }}</strong>
+          </label>
+          @for (permission of module.permissions; track permission.name) {
+            <label uiChoice [description]="permission.description ? (permission.description | translate) : undefined">
+              <input
+                type="checkbox"
+                uiCheckbox
+                [checked]="permissions().has(permission.name)"
+                (change)="toggle(permission.name)"
+              />
+              {{ permission.name }}
+            </label>
+          }
+        </fieldset>
+      }
+    }
+  </form>
+  <button uiButton uiDialogActions type="button" appearance="text" (click)="dialog.close(false)">
+    {{ 'Basic.cancel' | translate }}
+  </button>
+  <button uiButton uiDialogActions type="submit" form="role-form" [loading]="saving()">
+    {{ 'Basic.save' | translate }}
+  </button>
+</ui-dialog>

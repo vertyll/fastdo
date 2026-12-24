@@ -1,0 +1,23 @@
+:host {
+  display: block;
+}
+
+/* A form of its own stands in the middle of the page; the settings take the whole width, as the other pages of a project. */
+:host(app-project-create-page) {
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+}
+
+ui-page-header {
+  margin-block-end: 1.5rem;
+}
+
+app-project-members {
+  display: block;
+  margin-block-start: 1.5rem;
+}
+
+.delete {
+  justify-self: start;
+}

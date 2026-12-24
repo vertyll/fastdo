@@ -1,0 +1,67 @@
+<ul>
+  @for (comment of comments(); track comment.id) {
+    @let own = comment.author.id === userId();
+    <li>
+      <app-avatar [name]="comment.author.displayName" [fileId]="comment.author.avatarFileId" />
+      <div class="body">
+        <div class="head">
+          <span class="who"
+            ><strong>{{ comment.author.displayName }}</strong>
+            <span class="muted">
+              {{ comment.createdAt | appDate: 'moment' }}
+              @if (comment.updatedAt !== comment.createdAt) {
+                · {{ 'Task.edited' | translate }}
+              }
+            </span>
+            @if (comment.visibility === team) {
+              <ui-badge>{{ 'Task.commentVisibilities.TEAM' | translate }}</ui-badge>
+            }
+          </span>
+          @if ((own && writes()) || plans()) {
+            <button
+              uiButton
+              iconOnly
+              type="button"
+              appearance="text"
+              [attr.aria-label]="'Task.commentActions' | translate"
+              [uiMenuTrigger]="actions"
+            >
+              <ng-icon name="heroEllipsisVertical" size="18" />
+            </button>
+            <ng-template #actions>
+              <ui-menu>
+                @if (own) {
+                  <button uiMenuItem type="button" (activated)="editing.set(comment.id)">
+                    {{ 'Basic.edit' | translate }}
+                  </button>
+                }
+                <button uiMenuItem type="button" tone="danger" (activated)="delete(comment)">
+                  {{ 'Basic.delete' | translate }}
+                </button>
+              </ui-menu>
+            </ng-template>
+          }
+        </div>
+        @if (editing() === comment.id) {
+          <app-comment-form
+            [taskId]="taskId()"
+            [forTeam]="forTeam()"
+            [comment]="comment"
+            (saved)="saved()"
+            (cancelled)="editing.set(null)"
+          />
+        } @else {
+          <app-linked-text [text]="comment.content" />
+          @for (id of comment.attachmentIds; track id) {
+            <app-attachment [fileId]="id" />
+          }
+        }
+      </div>
+    </li>
+  } @empty {
+    <li class="muted">{{ 'Task.noComments' | translate }}</li>
+  }
+</ul>
+@if (writes()) {
+  <app-comment-form [taskId]="taskId()" [forTeam]="forTeam()" (saved)="saved()" />
+}

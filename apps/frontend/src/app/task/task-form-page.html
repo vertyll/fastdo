@@ -1,0 +1,131 @@
+@let project = ['/projects', space.projectId()];
+<ui-page-header [heading]="(taskId() ? 'Task.editTask' : 'Task.addTask') | translate">
+  <ui-breadcrumb uiPageAbove [label]="'Basic.breadcrumb' | translate">
+    <ui-breadcrumb-item
+      ><a routerLink="/projects">{{ 'Project.title' | translate }}</a></ui-breadcrumb-item
+    >
+    <ui-breadcrumb-item
+      ><a [routerLink]="project">{{ space.project()?.name }}</a></ui-breadcrumb-item
+    >
+    @if (loaded()?.details; as details) {
+      <ui-breadcrumb-item
+        ><a [routerLink]="[project[0], project[1], 'tasks', details.task.id]"
+          >#{{ details.task.number }}</a
+        ></ui-breadcrumb-item
+      >
+    }
+    <ui-breadcrumb-item
+      ><span aria-current="page">{{
+        (taskId() ? 'Task.editTask' : 'Task.addTask') | translate
+      }}</span></ui-breadcrumb-item
+    >
+  </ui-breadcrumb>
+</ui-page-header>
+@if (loaded(); as page) {
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <ui-form-section [heading]="'Task.whatSection' | translate">
+      <ui-form-grid>
+        <ui-field uiFormWide [label]="'Task.name' | translate" [error]="form.controls.name | fieldError">
+          <input uiInput required autocomplete="off" formControlName="name" />
+        </ui-field>
+        <ui-field uiFormWide [label]="'Task.description' | translate" [error]="form.controls.description | fieldError">
+          <textarea uiInput resize="vertical" rows="6" formControlName="description"></textarea>
+        </ui-field>
+        <ui-field [label]="'Task.type' | translate" [error]="form.controls.type | fieldError">
+          <ui-select formControlName="type" [options]="types()" />
+        </ui-field>
+        <ui-field [label]="'Task.priority' | translate" [error]="form.controls.priority | fieldError">
+          <ui-select formControlName="priority" [options]="priorities()" />
+        </ui-field>
+        <ui-field [label]="'Task.status' | translate" [error]="form.controls.statusId | fieldError">
+          <ui-select formControlName="statusId" [options]="statuses()" />
+        </ui-field>
+        <ui-field [label]="'Task.categories' | translate" [error]="form.controls.categoryIds | fieldError">
+          <ui-combobox
+            multiple
+            formControlName="categoryIds"
+            [options]="categories()"
+            [placeholder]="'Task.chooseCategories' | translate"
+            [emptyText]="'Basic.noResults' | translate"
+            [removeLabel]="'Basic.remove' | translate"
+            [chosenLabel]="'Task.categories' | translate"
+            [clearLabel]="'Basic.clear' | translate"
+          />
+        </ui-field>
+        <ui-field uiFormWide [label]="'Task.assignees' | translate" [error]="form.controls.assigneeIds | fieldError">
+          <ui-combobox
+            multiple
+            formControlName="assigneeIds"
+            [options]="people()"
+            [placeholder]="'Task.chooseAssignees' | translate"
+            [emptyText]="'Basic.noResults' | translate"
+            [removeLabel]="'Basic.remove' | translate"
+            [chosenLabel]="'Task.assignees' | translate"
+            [clearLabel]="'Basic.clear' | translate"
+          />
+        </ui-field>
+      </ui-form-grid>
+    </ui-form-section>
+    <ui-form-section [heading]="'Task.planSection' | translate" [hint]="'Task.planHint' | translate">
+      <ui-form-grid>
+        <ui-field [label]="'Task.epic' | translate" [error]="form.controls.epicId | fieldError">
+          <ui-select formControlName="epicId" [options]="epics()" />
+        </ui-field>
+        <ui-field [label]="'Task.sprint' | translate" [error]="form.controls.sprintId | fieldError">
+          <ui-select formControlName="sprintId" [options]="sprints()" />
+        </ui-field>
+        @if (space.inPoints()) {
+          <ui-field [label]="'Task.storyPoints' | translate" [error]="form.controls.storyPoints | fieldError">
+            <input uiInput type="number" min="0" inputmode="numeric" formControlName="storyPoints" />
+          </ui-field>
+        } @else {
+          <ui-field
+            [label]="'Task.estimate' | translate"
+            [hint]="'WorkLog.durationHint' | translate"
+            [error]="form.controls.estimateMinutes | fieldError"
+          >
+            <input uiInput autocomplete="off" formControlName="estimateMinutes" />
+          </ui-field>
+        }
+        <ui-field [label]="'Task.dueDate' | translate" [error]="form.controls.dueDate | fieldError">
+          <ui-date-picker
+            formControlName="dueDate"
+            [previousLabel]="'Calendar.previousMonth' | translate"
+            [nextLabel]="'Calendar.nextMonth' | translate"
+            [clearLabel]="'Calendar.clear' | translate"
+            [placeholder]="'Calendar.choose' | translate"
+          />
+        </ui-field>
+      </ui-form-grid>
+    </ui-form-section>
+    <ui-form-section [heading]="'Task.moreSection' | translate">
+      <ui-form-grid>
+        <ui-field
+          [label]="'Task.accessRole' | translate"
+          [hint]="'Task.accessRoleHint' | translate"
+          [error]="form.controls.accessRoleId | fieldError"
+        >
+          <ui-select formControlName="accessRoleId" [options]="accessRoles()" />
+        </ui-field>
+        <div uiFormWide role="group" aria-labelledby="attachments-label" class="attachments">
+          <span id="attachments-label">{{ 'Task.attachments' | translate }}</span>
+          <app-attachments-field formControlName="attachmentIds" [taskId]="page.details?.task?.id" />
+          <p role="alert">{{ form.controls.attachmentIds | fieldError }}</p>
+        </div>
+      </ui-form-grid>
+    </ui-form-section>
+    <ui-form-actions>
+      <a
+        uiButton
+        appearance="text"
+        [routerLink]="page.details ? [project[0], project[1], 'tasks', page.details.task.id] : project"
+        >{{ 'Basic.cancel' | translate }}</a
+      >
+      <button uiButton type="submit" [loading]="saving()">{{ 'Basic.save' | translate }}</button>
+    </ui-form-actions>
+  </form>
+} @else if (resource.error()) {
+  <app-load-failed (retry)="resource.reload()" />
+} @else {
+  <ui-loading active [label]="'Basic.loading' | translate" />
+}

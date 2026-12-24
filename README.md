@@ -2,7 +2,6 @@
     <img alt="" src="https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white">
     <img alt="" src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white">
     <img alt="" src="https://img.shields.io/badge/RxJS-B7178C?style=for-the-badge&logo=reactivex&logoColor=white">
-    <img alt="" src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white">
     <img alt="" src="https://img.shields.io/badge/Turborepo-EF4444?style=for-the-badge&logo=turborepo&logoColor=white">
 </p>
 
@@ -22,9 +21,8 @@ Web application for managing projects and their tasks. The repository holds the 
 - Angular (standalone components and signals).
 - TypeScript.
 - RxJS.
-- NGXS.
-- Angular Material.
-- Tailwind CSS.
+- Vertyll UI.
+- Plain CSS.
 - ngx-translate with ICU MessageFormat, interpreted by FormatJS `intl-messageformat`.
 - STOMP over WebSocket for notifications.
 - Vitest.
@@ -39,7 +37,8 @@ Web application for managing projects and their tasks. The repository holds the 
 
 ### Core front-end
 
-- Components organized by Atomic Design.
+- Projects with a board, a backlog with sprints, a task list, reports, time and settings.
+- Epics, stories, bugs and tasks, linked to each other, with story points, estimates and logged time.
 - Light and dark theme.
 - Polish and English; reference data arrives already translated from the back-end.
 - Permissions decide what renders.

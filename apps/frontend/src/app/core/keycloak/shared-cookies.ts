@@ -1,4 +1,4 @@
-import { ThemeEnum } from '../../shared/enums/theme.enum';
+import { UiScheme } from '@vertyll/ui/utilities';
 import { getCookie } from '../../shared/utils/cookies';
 
 /**
@@ -30,8 +30,8 @@ export function sharedCookieDomain(hostname: string): string | null {
  * @param value - the value of {@link SHARED_THEME_COOKIE}, or `null` when it is absent
  * @returns the theme, or `null` when the value names none FastDo has
  */
-export function sharedTheme(value: string | null): ThemeEnum | null {
-  return Object.values(ThemeEnum).find(theme => theme === value) ?? null;
+export function sharedTheme(value: string | null): UiScheme | null {
+  return value === 'system' || value === 'light' || value === 'dark' ? value : null;
 }
 
 export function readShared(name: string): string | null {

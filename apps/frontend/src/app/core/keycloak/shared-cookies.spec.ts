@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { ThemeEnum } from '../../shared/enums/theme.enum';
 import { sharedCookieDomain, sharedTheme } from './shared-cookies';
 
 describe('sharedCookieDomain', () => {
@@ -18,11 +17,12 @@ describe('sharedCookieDomain', () => {
 
 describe('sharedTheme', () => {
   it('reads a theme FastDo has', () => {
-    expect(sharedTheme('dark')).toBe(ThemeEnum.Dark);
+    expect(sharedTheme('dark')).toBe('dark');
+    expect(sharedTheme('system')).toBe('system');
   });
 
   it('ignores a theme FastDo does not have', () => {
-    expect(sharedTheme('system')).toBeNull();
+    expect(sharedTheme('sepia')).toBeNull();
   });
 
   it('is none without the cookie', () => {

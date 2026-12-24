@@ -1,0 +1,65 @@
+:host {
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.top,
+.bottom,
+.labels,
+.end,
+.fact {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.labels,
+.bottom {
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+}
+
+.bottom .end,
+.bottom .fact {
+  gap: 0.25rem;
+}
+
+.end {
+  margin-inline-start: auto;
+}
+
+.number,
+.fact {
+  color: var(--ui-color-text-muted);
+  font-size: 0.75rem;
+}
+
+.fact {
+  gap: 0.25rem;
+}
+
+.overdue {
+  color: var(--ui-color-danger);
+}
+
+.name {
+  color: inherit;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.name:hover {
+  text-decoration: underline;
+}
+
+.hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}

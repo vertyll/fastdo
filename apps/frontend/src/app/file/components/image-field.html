@@ -1,0 +1,17 @@
+<ui-avatar-picker
+  accept="image/png, image/jpeg, image/webp, image/gif"
+  [name]="name()"
+  [src]="url.value() ?? undefined"
+  [uploadLabel]="'Image.add' | translate"
+  [replaceLabel]="'Image.change' | translate"
+  [deleteLabel]="'Image.remove' | translate"
+  [disabled]="disabled()"
+  [loading]="uploading()"
+  (fileSelected)="choose($event)"
+  (deleted)="remove()"
+/>
+@if (url.value(); as url) {
+  <button uiButton type="button" size="small" appearance="text" (click)="show(url)">
+    {{ 'Image.show' | translate }}
+  </button>
+}

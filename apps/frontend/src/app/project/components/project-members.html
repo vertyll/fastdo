@@ -1,0 +1,69 @@
+<ui-form-section [heading]="'Project.members' | translate" [hint]="'Project.membersHint' | translate">
+  @if (space.members().length > few) {
+    <div class="find">
+      <app-search-field [label]="'Filters.findPerson' | translate" [query]="query()" (queryChange)="search($event)" />
+      <span role="status">{{ 'Project.membersCount' | translate: { count: found().length } }}</span>
+    </div>
+  }
+  <ui-scroll-area framed [label]="'Project.members' | translate">
+    <ui-list [label]="'Project.members' | translate">
+      @for (member of shown(); track member.id) {
+        @let name = member.displayName || member.email;
+        <ui-list-item>
+          <app-avatar uiListStart [name]="name" [fileId]="member.avatarFileId" />
+          {{ name }}
+          <span uiListNote>{{ member.email }}</span>
+          @if (changes(member)) {
+            <ng-container ngProjectAs="[uiListEnd]">
+              <ui-select
+                class="role"
+                [label]="'Project.roleOf' | translate: { name }"
+                [options]="roleOptions()"
+                [formControl]="roleOf(member)"
+              />
+              <button
+                uiButton
+                iconOnly
+                type="button"
+                appearance="text"
+                [attr.aria-label]="'Project.removeMemberOf' | translate: { name }"
+                (click)="remove(member)"
+              >
+                <ng-icon name="heroTrash" size="18" />
+              </button>
+            </ng-container>
+          } @else {
+            <span uiListEnd>{{ member.roleName }}</span>
+          }
+        </ui-list-item>
+      } @empty {
+        <ui-list-item
+          ><span uiListNote>{{ 'Basic.noResults' | translate }}</span></ui-list-item
+        >
+      }
+    </ui-list>
+    <ui-load-more
+      [loading]="false"
+      [hasMore]="shown().length < found().length"
+      [loadingLabel]="'Basic.loading' | translate"
+      (more)="showMore()"
+    />
+  </ui-scroll-area>
+  @if (invites()) {
+    <form #invitation #directive="ngForm" [formGroup]="form" (ngSubmit)="invite(directive)">
+      <ui-field class="email" [label]="'Project.inviteEmail' | translate" [error]="form.controls.email | fieldError">
+        <input uiInput required type="email" autocomplete="off" formControlName="email" />
+      </ui-field>
+      <ui-field required [label]="'Project.role' | translate" [error]="form.controls.roleId | fieldError">
+        <ui-select
+          formControlName="roleId"
+          [options]="roleOptions()"
+          [placeholder]="'Project.chooseRole' | translate"
+        />
+      </ui-field>
+      <button uiButton type="submit" appearance="outlined" [loading]="sending()">
+        {{ 'Project.invite' | translate }}
+      </button>
+    </form>
+  }
+</ui-form-section>

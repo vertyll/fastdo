@@ -1,0 +1,39 @@
+:host {
+  display: block;
+}
+
+ui-grid + ui-grid {
+  margin-block-start: 1rem;
+}
+
+.sprint {
+  width: 12rem;
+}
+
+p {
+  margin: 0;
+}
+
+p,
+li span {
+  color: var(--ui-color-text-muted);
+  font-size: 0.875rem;
+}
+
+ul {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  gap: 0.25rem;
+}
+
+a {
+  color: inherit;
+  overflow-wrap: anywhere;
+}

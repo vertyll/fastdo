@@ -58,11 +58,11 @@ export default defineConfig(
       ],
       '@angular-eslint/component-selector': [
         'error',
-        {
-          type: 'element',
-          prefix: 'app',
-          style: 'kebab-case',
-        },
+        [
+          { type: 'element', prefix: 'app', style: 'kebab-case' },
+          // A component on an element that has to stay what it is, such as an `svg`.
+          { type: 'attribute', prefix: 'app', style: 'camelCase' },
+        ],
       ],
       '@angular-eslint/prefer-inject': 'off',
       '@angular-eslint/no-output-on-prefix': 'warn',

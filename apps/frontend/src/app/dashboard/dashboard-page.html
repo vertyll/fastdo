@@ -1,0 +1,101 @@
+<ui-page-header [heading]="'Dashboard.title' | translate">{{ 'Dashboard.hint' | translate }}</ui-page-header>
+@if (invitations().length) {
+  <ui-card
+    foldable
+    [open]="invitations().length <= 2"
+    [heading]="'Dashboard.invitationsCount' | translate: { count: invitations().length }"
+  >
+    <span uiCardSummary class="note">{{ 'Dashboard.invitationsHint' | translate }}</span>
+    <ui-list [label]="'Dashboard.invitations' | translate">
+      @for (invitation of invitations(); track invitation.id) {
+        <ui-list-item>
+          {{ invitation.projectName ?? ('Dashboard.someProject' | translate) }}
+          <span uiListNote>{{ 'Dashboard.expires' | translate: { day: invitation.expiresAt | appDate } }}</span>
+          <app-answer uiListEnd [busy]="answering() === invitation.id" (answered)="answer(invitation, $event)" />
+        </ui-list-item>
+      }
+    </ui-list>
+  </ui-card>
+}
+<div class="columns">
+  <section>
+    <ui-page-header [level]="2" [heading]="'Dashboard.myTasks' | translate" />
+    @if (tasks.items(); as shown) {
+      <ui-scroll-area framed [label]="'Dashboard.myTasks' | translate">
+        <ui-list [label]="'Dashboard.myTasks' | translate">
+          @for (item of shown; track item.task.id) {
+            <ui-list-item>
+              <app-task-type uiListStart [type]="item.task.type" />
+              <a class="link" [routerLink]="['/projects', item.projectId, 'tasks', item.task.id]">{{
+                item.task.name
+              }}</a>
+              <span uiListNote class="facts">
+                <span>{{ item.projectName }} · #{{ item.task.number }}</span>
+                @if (item.statusName) {
+                  <app-color-label [color]="item.statusColor">{{ item.statusName }}</app-color-label>
+                }
+                @if (item.dueDate) {
+                  <span [class.overdue]="overdue(item)">{{ item.dueDate | appDate }}</span>
+                }
+              </span>
+              <ui-badge uiListEnd [tone]="tones[item.priority]">{{
+                'Task.priorities.' + item.priority | translate
+              }}</ui-badge>
+            </ui-list-item>
+          } @empty {
+            <ui-list-item
+              ><span uiListNote>{{ 'Dashboard.noTasks' | translate }}</span></ui-list-item
+            >
+          }
+        </ui-list>
+        <ui-load-more
+          [loading]="tasks.loading()"
+          [hasMore]="tasks.hasMore()"
+          [loadingLabel]="'Basic.loading' | translate"
+          [error]="tasks.failed() ? ('Errors.loadHeading' | translate) : undefined"
+          [retryLabel]="'Errors.retry' | translate"
+          (more)="tasks.more()"
+        />
+      </ui-scroll-area>
+    } @else if (tasks.failed()) {
+      <app-load-failed (retry)="tasks.more()" />
+    } @else {
+      <app-rows-skeleton list class="tasks" />
+    }
+  </section>
+  <section>
+    <div class="heading">
+      <h2 uiHeading>{{ 'Dashboard.projects' | translate }}</h2>
+      <a uiLink routerLink="/projects">{{ 'Dashboard.allProjects' | translate }}</a>
+    </div>
+    @if (projects.items(); as shown) {
+      <ui-scroll-area framed [label]="'Dashboard.projects' | translate">
+        <ui-list [label]="'Dashboard.projects' | translate">
+          @for (project of shown; track project.id) {
+            <ui-list-item>
+              <app-avatar uiListStart [name]="project.name" [fileId]="project.iconFileId" />
+              <a class="link" [routerLink]="['/projects', project.id, 'backlog']">{{ project.name }}</a>
+              <span uiListNote>{{ 'Dashboard.members' | translate: { count: project.memberCount } }}</span>
+            </ui-list-item>
+          } @empty {
+            <ui-list-item
+              ><span uiListNote>{{ 'Project.noneHint' | translate }}</span></ui-list-item
+            >
+          }
+        </ui-list>
+        <ui-load-more
+          [loading]="projects.loading()"
+          [hasMore]="projects.hasMore()"
+          [loadingLabel]="'Basic.loading' | translate"
+          [error]="projects.failed() ? ('Errors.loadHeading' | translate) : undefined"
+          [retryLabel]="'Errors.retry' | translate"
+          (more)="projects.more()"
+        />
+      </ui-scroll-area>
+    } @else if (projects.failed()) {
+      <app-load-failed (retry)="projects.more()" />
+    } @else {
+      <app-rows-skeleton list />
+    }
+  </section>
+</div>

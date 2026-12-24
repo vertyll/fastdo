@@ -1,0 +1,44 @@
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { HttpApi } from '../../shared/services/http-api';
+import { ProjectStatus, StatusStageEnum, Translation } from '../defs/project.defs';
+
+export type StatusPayload = {
+  color: string;
+  stage: StatusStageEnum;
+  translations: Translation[];
+  isActive?: boolean;
+};
+
+@Injectable({
+  providedIn: 'root',
+})
+export class ProjectStatusApi extends HttpApi {
+  private path(projectId: string): string {
+    return `${this.baseUrl}/projects/${projectId}/statuses`;
+  }
+
+  public create(projectId: string, payload: StatusPayload): Observable<ProjectStatus> {
+    return this.http.post<ProjectStatus>(this.path(projectId), payload);
+  }
+
+  public update(
+    projectId: string,
+    statusId: string,
+    payload: StatusPayload,
+    version: number | null,
+  ): Observable<ProjectStatus> {
+    return this.http.put<ProjectStatus>(`${this.path(projectId)}/${statusId}`, payload, {
+      headers: this.ifMatch(version),
+    });
+  }
+
+  public delete(projectId: string, statusId: string): Observable<void> {
+    return this.http.delete<void>(`${this.path(projectId)}/${statusId}`);
+  }
+
+  /** Puts all the statuses of the project in an order, which is that of the columns of its board. */
+  public reorder(projectId: string, statusIds: string[]): Observable<void> {
+    return this.http.put<void>(`${this.path(projectId)}/order`, { statusIds });
+  }
+}

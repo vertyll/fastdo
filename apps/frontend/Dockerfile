@@ -6,9 +6,10 @@ ARG API_URL
 RUN test -n "$API_URL" || (echo "Pass --build-arg API_URL=<the gateway's address>" >&2 && exit 1)
 WORKDIR /workspace
 RUN npm install --global corepack@0.36.0 && corepack enable
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json .npmrc ./
 COPY apps/frontend/package.json apps/frontend/
 RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
+    --mount=type=secret,id=npmrc,target=/root/.npmrc,required=true \
     pnpm install --frozen-lockfile
 COPY apps/frontend/ apps/frontend/
 RUN printf "export const environment = {\n  production: true,\n  apiUrl: '%s',\n  defaultLanguage: 'pl',\n  availableLanguages: ['pl', 'en'],\n};\n" \

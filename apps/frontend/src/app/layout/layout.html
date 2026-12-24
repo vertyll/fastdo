@@ -1,0 +1,122 @@
+<a class="skip" href="#content" (click)="$event.preventDefault(); content.focus()">
+  {{ 'Navbar.skipToContent' | translate }}
+</a>
+<div class="app">
+  @if (signedIn()) {
+    <nav
+      uiSideBar
+      [attr.aria-label]="'Navbar.places' | translate"
+      [collapseLabel]="'Navbar.collapse' | translate"
+      [expandLabel]="'Navbar.expand' | translate"
+      [resizeLabel]="'Navbar.resize' | translate"
+      [(collapsed)]="collapsed"
+      [(width)]="width"
+    >
+      <a uiSideBarHead routerLink="/dashboard"><svg appLogoSymbol></svg>{{ 'Basic.appName' | translate }}</a>
+      @for (place of module()?.places; track place.path) {
+        <a
+          uiSideBarItem
+          routerLinkActive
+          ariaCurrentWhenActive="page"
+          [routerLink]="place.path"
+          [label]="place.label | translate"
+        >
+          <ng-icon size="20" [name]="place.icon" />
+        </a>
+      }
+      @if (module()?.actions?.length) {
+        <hr uiDivider />
+        @for (action of module()?.actions; track action.path) {
+          <a uiSideBarItem [routerLink]="action.path" [label]="action.label | translate">
+            <ng-icon size="20" [name]="action.icon" />
+          </a>
+        }
+      }
+    </nav>
+  }
+  <div class="rest">
+    <header uiTopBar>
+      <a class="home" [class.guest]="!signedIn()" [routerLink]="signedIn() ? '/dashboard' : '/'"><app-logo /></a>
+      @if (signedIn()) {
+        @if (modules().length > 1) {
+          <nav uiNavBar mark="fill" [attr.aria-label]="'Navbar.modules' | translate">
+            @for (item of modules(); track item.label) {
+              <a
+                uiNavBarItem
+                [routerLink]="item.places[0]?.path"
+                [attr.aria-current]="item.label === module()?.label ? 'true' : null"
+              >
+                <ng-icon size="18" [name]="item.icon" />{{ item.label | translate }}
+              </a>
+            }
+          </nav>
+        }
+      }
+      @if (refresh.page(); as page) {
+        <button
+          uiTopBarAction
+          uiTopBarEnd
+          type="button"
+          [attr.aria-label]="'Basic.refresh' | translate"
+          [attr.aria-disabled]="page.isLoading() || null"
+          [uiTooltip]="'Basic.refresh' | translate"
+          (click)="refresh.refresh()"
+        >
+          <ng-icon name="heroArrowPath" size="20" />
+        </button>
+      }
+      <app-theme-menu uiTopBarEnd />
+      <app-language-menu uiTopBarEnd />
+      @if (signedIn()) {
+        <ng-container ngProjectAs="[uiTopBarEnd]">
+          <app-notification-bell />
+          <app-account-menu />
+        </ng-container>
+      } @else {
+        <button uiButton uiTopBarEnd type="button" (click)="signIn()">
+          {{ 'Auth.signInWithKeycloak' | translate }}
+        </button>
+      }
+    </header>
+    <main #content id="content" tabindex="-1">
+      <div
+        uiPullToRefresh
+        class="page"
+        [disabled]="!refresh.page()"
+        [refreshing]="refresh.refreshing()"
+        [refreshingLabel]="'Basic.refreshing' | translate"
+        (refresh)="refresh.refresh()"
+      >
+        <router-outlet />
+      </div>
+    </main>
+    @if (signedIn()) {
+      <ui-tab-bar-levels>
+        @if (modules().length > 1) {
+          <nav uiNavBar mark="fill" ngProjectAs="[uiNavBar]" [attr.aria-label]="'Navbar.modules' | translate">
+            @for (item of modules(); track item.label) {
+              <a
+                uiNavBarItem
+                [routerLink]="item.places[0]?.path"
+                [attr.aria-current]="item.label === module()?.label ? 'true' : null"
+              >
+                <ng-icon size="18" [name]="item.icon" />{{ item.label | translate }}
+              </a>
+            }
+          </nav>
+        }
+        <nav uiTabBar [attr.aria-label]="'Navbar.places' | translate">
+          @for (place of module()?.places; track place.path) {
+            <a uiTabBarItem routerLinkActive ariaCurrentWhenActive="page" [routerLink]="place.path">
+              <ng-icon uiTabBarIcon size="20" [name]="place.icon" />
+              {{ place.label | translate }}
+            </a>
+          }
+        </nav>
+      </ui-tab-bar-levels>
+    } @else {
+      <app-footer />
+    }
+  </div>
+</div>
+<app-cookie-banner />

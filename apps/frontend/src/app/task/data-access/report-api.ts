@@ -1,0 +1,17 @@
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { HttpApi } from '../../shared/services/http-api';
+import { ProjectSummary, ProjectWorkLog, ProjectWorkLogParams } from '../defs/report.defs';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class ReportApi extends HttpApi {
+  public getSummary(projectId: string): Observable<ProjectSummary> {
+    return this.http.get<ProjectSummary>(`${this.baseUrl}/tasks/project/${projectId}/summary`);
+  }
+
+  public getWorkLog(projectId: string, params: ProjectWorkLogParams): Observable<ProjectWorkLog> {
+    return this.http.get<ProjectWorkLog>(`${this.baseUrl}/tasks/project/${projectId}/worklog`, { params });
+  }
+}

@@ -1,0 +1,11 @@
+:host,
+form {
+  display: grid;
+  gap: 1.5rem;
+}
+
+:host {
+  width: 100%;
+  max-width: 48rem;
+  margin-inline: auto;
+}

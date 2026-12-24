@@ -1,0 +1,22 @@
+:host {
+  display: inline-flex;
+  flex: none;
+  gap: 0.375rem;
+  align-items: center;
+}
+
+ng-icon {
+  color: var(--ui-color-primary);
+}
+
+:host([data-type='BUG']) ng-icon {
+  color: var(--ui-color-danger);
+}
+
+:host([data-type='STORY']) ng-icon {
+  color: var(--ui-color-success);
+}
+
+:host([data-type='EPIC']) ng-icon {
+  color: var(--ui-color-warning);
+}

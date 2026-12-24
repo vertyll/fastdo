@@ -1,0 +1,59 @@
+<ui-page-header [heading]="'Admin.users' | translate">{{ 'Admin.usersHint' | translate }}</ui-page-header>
+<ui-filter-bar>
+  <app-search-field
+    uiFilterSearch
+    [label]="'Admin.searchUsers' | translate"
+    [query]="find()"
+    (queryChange)="search($event)"
+  />
+</ui-filter-bar>
+@if (users(); as found) {
+  <ui-table-bar [found]="'Admin.found' | translate: { count: total() }" />
+  @if (found.length) {
+    <ui-loading [active]="resource.isLoading()" [label]="'Basic.loading' | translate">
+      <ui-scroll-area framed [label]="'Admin.users' | translate">
+        <table uiTable striped>
+          <thead>
+            <tr>
+              <th scope="col">{{ 'Admin.user' | translate }}</th>
+              <th scope="col">{{ 'Auth.email' | translate }}</th>
+              <th scope="col">{{ 'SessionInfo.roles' | translate }}</th>
+              <th scope="col" uiTableCell="actions">{{ 'Basic.actions' | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (user of found; track user.id) {
+              <tr>
+                <th scope="row">{{ nameOf(user) }}</th>
+                <td>{{ user.email }}</td>
+                <td>
+                  <span class="badges">
+                    @for (role of user.roles; track role) {
+                      <ui-badge>{{ role }}</ui-badge>
+                    } @empty {
+                      {{ 'Admin.userHoldsNoRole' | translate }}
+                    }
+                  </span>
+                </td>
+                <td uiTableCell="actions">
+                  <ui-table-actions>
+                    <button uiButton type="button" appearance="text" (click)="editRoles(user)">
+                      {{ 'Admin.manageRoles' | translate }}
+                    </button>
+                  </ui-table-actions>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </ui-scroll-area>
+    </ui-loading>
+    <app-paginator [total]="total()" [paging]="paging" />
+  } @else {
+    <ui-empty-state [heading]="'Admin.noUsers' | translate">{{ 'Filters.changeHint' | translate }}</ui-empty-state>
+  }
+} @else if (resource.error()) {
+  <app-load-failed (retry)="resource.reload()" />
+} @else {
+  <app-rows-skeleton />
+}

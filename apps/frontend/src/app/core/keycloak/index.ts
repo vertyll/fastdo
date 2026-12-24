@@ -1,11 +1,11 @@
 // The way into Keycloak's pages and what FastDo shares with them. Only what this file exports is meant for use
 // elsewhere; the files beside it are this module's own.
 import { EnvironmentProviders, Signal, inject, makeEnvironmentProviders, provideAppInitializer } from '@angular/core';
-import { KEYCLOAK_SIGNED_IN, KeycloakPreferences } from './keycloak-preferences.service';
+import { KEYCLOAK_SIGNED_IN, KeycloakPreferences } from './keycloak-preferences';
 
-export { KeycloakAccount } from './keycloak-account.service';
-export { KeycloakPages } from './keycloak-pages.service';
-export { KeycloakPreferences } from './keycloak-preferences.service';
+export { KeycloakAccount } from './keycloak-account';
+export { KeycloakPages } from './keycloak-pages';
+export { KeycloakPreferences } from './keycloak-preferences';
 export type { SecuritySettings } from './security-settings';
 
 /**

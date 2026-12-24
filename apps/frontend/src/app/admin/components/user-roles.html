@@ -1,0 +1,34 @@
+<ui-dialog [heading]="'Admin.rolesOf' | translate: { name }" [closeLabel]="'Basic.close' | translate">
+  @if (resource.hasValue()) {
+    <fieldset uiFieldset [label]="'Admin.roles' | translate" [hint]="'Admin.rolesOfHint' | translate">
+      @for (role of resource.value(); track role.id) {
+        <label
+          uiChoice
+          [description]="
+            role.description ? (role.system ? (role.description | translate) : role.description) : undefined
+          "
+        >
+          <input type="checkbox" uiCheckbox [checked]="chosen().has(role.name)" (change)="toggle(role.name)" />
+          {{ role.name }}
+        </label>
+      }
+    </fieldset>
+  } @else if (resource.error()) {
+    <app-load-failed (retry)="resource.reload()" />
+  } @else {
+    <ui-loading active [label]="'Basic.loading' | translate" />
+  }
+  <button uiButton uiDialogActions type="button" appearance="text" (click)="dialog.close(false)">
+    {{ 'Basic.cancel' | translate }}
+  </button>
+  <button
+    uiButton
+    uiDialogActions
+    type="button"
+    [loading]="saving()"
+    [disabled]="!resource.hasValue()"
+    (click)="save(resource.hasValue() ? resource.value() : [])"
+  >
+    {{ 'Basic.save' | translate }}
+  </button>
+</ui-dialog>

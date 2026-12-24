@@ -1,0 +1,90 @@
+<ui-filter-bar>
+  <ui-date-picker
+    uiFilterSearch
+    range
+    class="range"
+    [label]="'Time.range' | translate"
+    [previousLabel]="'Calendar.previousMonth' | translate"
+    [nextLabel]="'Calendar.nextMonth' | translate"
+    [max]="today"
+    [formControl]="days"
+  />
+  <ui-filter
+    single
+    [label]="'Time.person' | translate"
+    [clearLabel]="'Filters.anybody' | translate"
+    [searchLabel]="'Filters.findPerson' | translate"
+    [emptyText]="'Basic.noResults' | translate"
+    [options]="space.people()"
+    [value]="author() ? [author()] : []"
+    (valueChange)="chooseAuthor($event[0] ?? '')"
+  />
+</ui-filter-bar>
+@if (loaded(); as report) {
+  <ui-table-bar [found]="'Time.total' | translate: { time: report.totalMinutes | duration }" />
+  @if (report.entries.items.length) {
+    <ui-loading [active]="resource.isLoading()" [label]="'Basic.loading' | translate">
+      <div class="charts">
+        <ui-card [heading]="'Time.byDay' | translate">
+          <ui-chart
+            type="bar"
+            [label]="'Time.byDay' | translate"
+            [tableLabel]="'Reports.table' | translate"
+            [categories]="byDay().names"
+            [series]="byDay().series"
+            [format]="hours"
+          />
+        </ui-card>
+        <ui-card [heading]="'Time.byPerson' | translate">
+          <ul>
+            @for (item of byPerson(); track item.person.id) {
+              <li>
+                <span>{{ item.person.displayName }}</span><strong>{{ item.minutes | duration }}</strong>
+              </li>
+            }
+          </ul>
+        </ui-card>
+      </div>
+      <ui-scroll-area framed [label]="'Time.entries' | translate">
+        <table uiTable striped>
+          <thead>
+            <tr>
+              <th scope="col">{{ 'WorkLog.workedOn' | translate }}</th>
+              <th scope="col">{{ 'Time.person' | translate }}</th>
+              <th scope="col">{{ 'Time.task' | translate }}</th>
+              <th scope="col">{{ 'WorkLog.description' | translate }}</th>
+              <th scope="col">{{ 'WorkLog.duration' | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of report.entries.items; track item.entry.id) {
+              <tr>
+                <td class="day">{{ item.entry.workedOn | appDate }}</td>
+                <td>{{ item.entry.author.displayName }}</td>
+                <td>
+                  <a [routerLink]="['/projects', space.projectId(), 'tasks', item.task.id]"
+                    >#{{ item.task.number }} {{ item.task.name }}</a
+                  >
+                </td>
+                <td uiTableCell="text">
+                  {{ item.entry.description }}
+                  @if (item.entry.hidden) {
+                    <ui-badge>{{ 'WorkLog.hidden' | translate }}</ui-badge>
+                  }
+                </td>
+                <td class="day">{{ item.entry.minutes | duration }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </ui-scroll-area>
+    </ui-loading>
+    <app-paginator [total]="report.entries.pagination.total" [paging]="paging" />
+  } @else {
+    <ui-empty-state [heading]="'Time.none' | translate">{{ 'Time.noneHint' | translate }}</ui-empty-state>
+  }
+} @else if (resource.error()) {
+  <app-load-failed (retry)="resource.reload()" />
+} @else {
+  <ui-loading active [label]="'Basic.loading' | translate" />
+}

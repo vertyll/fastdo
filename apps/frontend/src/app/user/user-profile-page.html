@@ -1,0 +1,67 @@
+<ui-page-header [heading]="'Profile.title' | translate" />
+@if (users.user(); as user) {
+  @if (form(); as current) {
+    <form [formGroup]="current" (ngSubmit)="save(current)">
+      <ui-form-section [heading]="'Profile.details' | translate">
+        <ui-form-grid>
+          <app-image-field
+            uiFormWide
+            formControlName="avatarFileId"
+            [name]="user.firstName + ' ' + user.lastName"
+            [scope]="scopes.USER_AVATAR"
+          />
+          <ui-field [label]="'Profile.firstName' | translate" [error]="current.controls.firstName | fieldError">
+            <input uiInput required autocomplete="given-name" formControlName="firstName" />
+          </ui-field>
+          <ui-field [label]="'Profile.lastName' | translate" [error]="current.controls.lastName | fieldError">
+            <input uiInput required autocomplete="family-name" formControlName="lastName" />
+          </ui-field>
+          <ui-field [label]="'Profile.phoneNumber' | translate" [error]="current.controls.phoneNumber | fieldError">
+            <input uiInput type="tel" autocomplete="tel" formControlName="phoneNumber" />
+          </ui-field>
+          <ui-field [label]="'Profile.address' | translate" [error]="current.controls.address | fieldError">
+            <input uiInput autocomplete="address-line1" formControlName="address" />
+          </ui-field>
+        </ui-form-grid>
+      </ui-form-section>
+      <ui-form-actions>
+        <button uiButton type="submit" [loading]="saving()">{{ 'Basic.save' | translate }}</button>
+      </ui-form-actions>
+    </form>
+  }
+  <ui-form-section [heading]="'Profile.account' | translate">
+    <dl uiDetails>
+      <dt>{{ 'Auth.email' | translate }}</dt>
+      <dd>{{ user.email }}</dd>
+      <dt>{{ 'SessionInfo.roles' | translate }}</dt>
+      <dd>{{ user.roles | uiList: 'conjunction' : language.current() }}</dd>
+      @if (user.createdAt) {
+        <dt>{{ 'Profile.memberSince' | translate }}</dt>
+        <dd>{{ user.createdAt | appDate }}</dd>
+      }
+    </dl>
+  </ui-form-section>
+  <ui-form-section
+    [heading]="'Profile.security' | translate"
+    [hint]="'Profile.securityHint' | translate"
+    [hintLabel]="'Profile.aboutSecurity' | translate"
+  >
+    <div class="actions">
+      <button uiButton type="button" appearance="outlined" (click)="account.changePassword()">
+        {{ 'Auth.changePassword' | translate }}
+      </button>
+      @if (security.hasValue() && security.value(); as settings) {
+        <button uiButton type="button" appearance="outlined" (click)="account.toggleSecondFactor(settings)">
+          {{ (settings.twoFactorCredentialId ? 'Auth.turnOffTwoFactor' : 'Auth.turnOnTwoFactor') | translate }}
+        </button>
+        <ui-badge [tone]="settings.twoFactorEnabled ? 'success' : 'neutral'">{{
+          (settings.twoFactorEnabled ? 'Profile.twoFactorOn' : 'Profile.twoFactorOff') | translate
+        }}</ui-badge>
+      }
+    </div>
+  </ui-form-section>
+} @else if (users.failed()) {
+  <app-load-failed (retry)="users.load()" />
+} @else {
+  <ui-loading active [label]="'Basic.loading' | translate" />
+}

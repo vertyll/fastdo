@@ -1,0 +1,14 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+ui-segmented {
+  justify-self: start;
+}
+
+/* So that the names stand in line under each other. */
+strong {
+  min-width: 4rem;
+}

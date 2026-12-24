@@ -1,0 +1,53 @@
+<ng-container [formGroup]="form()">
+  <ui-form-section [heading]="'Project.general' | translate">
+    <ui-form-grid>
+      <app-image-field
+        uiFormWide
+        formControlName="iconFileId"
+        [name]="form().controls.name.value"
+        [scope]="scopes.PROJECT_ICON"
+        [scopeId]="projectId()"
+      />
+      <ui-field [label]="'Project.name' | translate" [error]="form().controls.name | fieldError">
+        <input uiInput required autocomplete="off" formControlName="name" />
+      </ui-field>
+      <ui-field [label]="'Project.type' | translate" [error]="form().controls.typeId | fieldError">
+        <ui-select
+          formControlName="typeId"
+          [options]="typeOptions()"
+          [placeholder]="'Project.chooseType' | translate"
+        />
+      </ui-field>
+      <ui-field
+        uiFormWide
+        [label]="'Project.description' | translate"
+        [error]="form().controls.description | fieldError"
+      >
+        <textarea uiInput resize="vertical" rows="4" formControlName="description"></textarea>
+      </ui-field>
+      <ui-field
+        [label]="'Project.estimationUnit' | translate"
+        [hint]="'Project.estimationUnitHint' | translate"
+        [error]="form().controls.estimationUnit | fieldError"
+      >
+        <ui-select formControlName="estimationUnit" [options]="units()" />
+      </ui-field>
+      <label uiChoice uiFormWide [description]="'Project.hiddenWorkLogHint' | translate">
+        <input type="checkbox" uiSwitch formControlName="hiddenWorkLogEnabled" />{{
+          'Project.hiddenWorkLog' | translate
+        }}
+      </label>
+      <label uiChoice uiFormWide [description]="'Project.workLogDescriptionHint' | translate">
+        <input type="checkbox" uiSwitch formControlName="workLogDescriptionRequired" />{{
+          'Project.workLogDescription' | translate
+        }}
+      </label>
+    </ui-form-grid>
+  </ui-form-section>
+  <ui-form-section [heading]="'Project.statuses' | translate" [hint]="'Project.statusesHint' | translate">
+    <app-label-list [statuses]="form().controls.statuses" />
+  </ui-form-section>
+  <ui-form-section [heading]="'Project.categories' | translate" [hint]="'Project.categoriesHint' | translate">
+    <app-label-list [categories]="form().controls.categories" />
+  </ui-form-section>
+</ng-container>

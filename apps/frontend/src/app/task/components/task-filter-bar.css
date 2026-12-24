@@ -1,0 +1,42 @@
+:host {
+  display: block;
+}
+
+/* Gives way, so that the filters stay in one line where they can. */
+app-search-field {
+  flex: 1 1 10rem;
+  min-width: 10rem;
+  max-width: 18rem;
+}
+
+/* A press on a face narrows to what that person has. */
+.faces {
+  --ui-avatar-size: 1.75rem;
+
+  display: flex;
+}
+
+.faces button {
+  padding: 0;
+  border: 2px solid var(--ui-color-surface);
+  border-radius: var(--ui-radius-full);
+  background: none;
+  cursor: pointer;
+}
+
+.faces button + button {
+  margin-inline-start: -0.375rem;
+}
+
+.faces button:is(:hover, :focus-visible, [aria-pressed='true']) {
+  position: relative;
+  z-index: 1;
+}
+
+.faces button[aria-pressed='true'] {
+  border-color: var(--ui-color-primary);
+}
+
+.faces button:focus-visible {
+  outline: 2px solid var(--ui-color-primary);
+}

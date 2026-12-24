@@ -1,0 +1,31 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+:host > [uiButton] {
+  justify-self: start;
+}
+
+/* The columns of a board are few; the categories may be many. */
+.tall {
+  --ui-scroll-area-max-height: 30rem;
+}
+
+.controls {
+  --ui-field-message-height: 0;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+}
+
+.controls > * {
+  flex: 1 1 7.5rem;
+  width: auto;
+}
+
+.controls > .name {
+  flex-grow: 2;
+}

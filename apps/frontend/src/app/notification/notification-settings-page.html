@@ -1,0 +1,62 @@
+<ui-page-header [heading]="'Notifications.settings' | translate">
+  {{ 'Notifications.settingsHint' | translate }}
+</ui-page-header>
+@if (state.settings(); as settings) {
+  <form [formGroup]="form()" (ngSubmit)="save()">
+    <ui-scroll-area framed [label]="'Notifications.settings' | translate">
+      <table uiTable striped>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Notifications.type' | translate }}</th>
+            @for (channel of channels; track channel.key) {
+              @let chosen = share(channel.key);
+              <th scope="col">
+                <label uiChoice>
+                  <input
+                    type="checkbox"
+                    uiCheckbox
+                    [checked]="chosen === 'all'"
+                    [indeterminate]="chosen === 'some'"
+                    [disabled]="channel.key === 'email' && share('app') === 'none'"
+                    (change)="chooseAll(channel.key)"
+                  />{{ channel.label | translate }}
+                </label>
+              </th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (type of settings.availableTypes; track type) {
+            @let name = 'Notifications.types.' + type | translate;
+            <tr [formGroupName]="type">
+              <th scope="row">{{ name }}</th>
+              <td>
+                <input
+                  type="checkbox"
+                  uiCheckbox
+                  formControlName="app"
+                  [attr.aria-label]="name + ', ' + ('Notifications.inApp' | translate)"
+                />
+              </td>
+              <td>
+                <input
+                  type="checkbox"
+                  uiCheckbox
+                  formControlName="email"
+                  [attr.aria-label]="name + ', ' + ('Notifications.byEmail' | translate)"
+                />
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ui-scroll-area>
+    <ui-form-actions>
+      <button uiButton type="submit" [loading]="saving()">{{ 'Basic.save' | translate }}</button>
+    </ui-form-actions>
+  </form>
+} @else if (state.settingsFailed()) {
+  <app-load-failed (retry)="state.reloadSettings()" />
+} @else {
+  <ui-loading active [label]="'Basic.loading' | translate" />
+}

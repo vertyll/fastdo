@@ -1,0 +1,23 @@
+<button
+  uiButton
+  iconOnly
+  type="button"
+  [loading]="busy()"
+  [attr.aria-label]="'Basic.accept' | translate"
+  [uiTooltip]="'Basic.accept' | translate"
+  (click)="answered.emit(true)"
+>
+  <ng-icon name="heroCheck" size="18" />
+</button>
+<button
+  uiButton
+  iconOnly
+  type="button"
+  appearance="outlined"
+  [disabled]="busy()"
+  [attr.aria-label]="'Basic.reject' | translate"
+  [uiTooltip]="'Basic.reject' | translate"
+  (click)="answered.emit(false)"
+>
+  <ng-icon name="heroXMark" size="18" />
+</button>

@@ -1,0 +1,20 @@
+<div class="whole" role="status" [attr.aria-label]="'Basic.loading' | translate">
+  @if (!list()) {
+    <ui-skeleton class="count" />
+  }
+  <div class="frame">
+    @for (row of rows; track row) {
+      @if (list()) {
+        <div class="item">
+          <ui-skeleton shape="circle" />
+          <div class="lines">
+            <ui-skeleton />
+            <ui-skeleton />
+          </div>
+        </div>
+      } @else {
+        <div class="row"><ui-skeleton /><ui-skeleton /><ui-skeleton /><ui-skeleton /></div>
+      }
+    }
+  </div>
+</div>

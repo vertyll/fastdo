@@ -1,0 +1,52 @@
+:host {
+  display: block;
+}
+
+/* Framed as the lists of the other tabs are. */
+ul {
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--ui-color-border);
+  border-radius: var(--ui-radius-surface);
+  list-style: none;
+}
+
+li {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+}
+
+li + li {
+  border-block-start: 1px solid var(--ui-color-border);
+}
+
+.body {
+  display: grid;
+  flex: 1;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.head {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.who {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+  align-items: baseline;
+}
+
+.muted {
+  color: var(--ui-color-text-muted);
+  font-size: 0.875rem;
+}
+
+ul + app-comment-form {
+  margin-block-start: 1.25rem;
+}

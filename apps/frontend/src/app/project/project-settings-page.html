@@ -1,0 +1,15 @@
+@let current = form();
+<form [formGroup]="current" (ngSubmit)="save(current)">
+  <app-project-fields [form]="current" [projectId]="space.projectId()" />
+  <ui-form-actions>
+    <button uiButton type="submit" [loading]="saving()">{{ 'Basic.save' | translate }}</button>
+  </ui-form-actions>
+</form>
+<app-project-members />
+@if (deletes()) {
+  <ui-form-section [heading]="'Project.delete' | translate" [hint]="'Project.deleteHint' | translate">
+    <button uiButton class="delete" type="button" appearance="outlined" tone="danger" (click)="delete()">
+      {{ 'Project.delete' | translate }}
+    </button>
+  </ui-form-section>
+}

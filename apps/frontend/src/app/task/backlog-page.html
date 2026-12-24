@@ -1,0 +1,113 @@
+@if (loaded()) {
+  <ui-page-header [level]="2" [heading]="'Backlog.title' | translate">
+    {{ 'Backlog.hint' | translate }}
+    @if (space.plans()) {
+      <button uiButton uiPageActions type="button" appearance="outlined" (click)="createSprint()">
+        {{ 'Sprint.create' | translate }}
+      </button>
+    }
+  </ui-page-header>
+  <app-task-filters [filters]="filters" [tasks]="tasks()" />
+  <ui-loading [active]="backlog.isLoading()" [label]="'Basic.loading' | translate">
+    <div class="lists" uiSortableGroup>
+      @for (list of lists(); track list.id) {
+        @let name = list.sprint?.name ?? ('Backlog.title' | translate);
+        <section>
+          <ui-page-header [level]="3" [heading]="name">
+            <span class="summary">
+              @if (list.sprint?.state === states.ACTIVE) {
+                <ui-badge tone="success">{{ 'Sprint.active' | translate }}</ui-badge>
+              }
+              <span
+                >{{ 'Backlog.count' | translate: { count: list.seen.length } }}
+                @if (list.estimate) {
+                  · {{ list.estimate | estimate: space.unit() }}
+                }
+              </span>
+              @if (list.sprint?.startsOn; as startsOn) {
+                <span>{{ startsOn | appDate }} – {{ list.sprint?.endsOn | appDate }}</span>
+              }
+              @if (list.sprint?.goal; as goal) {
+                <span>{{ goal }}</span>
+              }
+            </span>
+            @if (space.plans() && list.sprint; as sprint) {
+              <ng-container ngProjectAs="[uiPageActions]">
+                @if (sprint.state === states.ACTIVE) {
+                  <button uiButton type="button" appearance="outlined" (click)="complete(sprint, list.all)">
+                    {{ 'Sprint.complete' | translate }}
+                  </button>
+                } @else {
+                  <button
+                    uiButton
+                    type="button"
+                    appearance="outlined"
+                    [disabled]="running() || !list.all.length"
+                    (click)="start(sprint)"
+                  >
+                    {{ 'Sprint.start' | translate }}
+                  </button>
+                }
+                <button
+                  uiButton
+                  iconOnly
+                  type="button"
+                  appearance="text"
+                  [attr.aria-label]="'Sprint.actions' | translate: { name: sprint.name }"
+                  [uiMenuTrigger]="actions"
+                >
+                  <ng-icon name="heroEllipsisVertical" size="18" />
+                </button>
+                <ng-template #actions>
+                  <ui-menu>
+                    <button uiMenuItem type="button" (activated)="edit(sprint)">{{ 'Sprint.edit' | translate }}</button>
+                    @if (sprint.state === states.PLANNED) {
+                      <button uiMenuItem type="button" tone="danger" (activated)="remove(sprint)">
+                        {{ 'Sprint.delete' | translate }}
+                      </button>
+                    }
+                  </ui-menu>
+                </ng-template>
+              </ng-container>
+            }
+          </ui-page-header>
+          <ui-list
+            framed
+            size="small"
+            [label]="name"
+            [uiSortable]="list.id"
+            [disabled]="!space.plans()"
+            [placeText]="placeText"
+            (moved)="move($event)"
+          >
+            @for (task of list.seen; track task.id) {
+              <ui-list-item uiSortableItem>
+                @if (space.plans()) {
+                  <button
+                    uiListStart
+                    uiSortableHandle
+                    [attr.aria-label]="'Board.move' | translate: { name: task.name }"
+                  ></button>
+                }
+                <app-task-row [task]="task" (changed)="patch(task.id, $event)" />
+              </ui-list-item>
+            } @empty {
+              <ui-list-item>
+                <span uiListNote>{{
+                  (filters.narrowed() ? 'Task.noneFits' : list.sprint ? 'Sprint.empty' : 'Backlog.empty') | translate
+                }}</span>
+              </ui-list-item>
+            }
+          </ui-list>
+          @if (space.plans()) {
+            <app-quick-task [list]="name" (added)="add($event, list.sprint)" />
+          }
+        </section>
+      }
+    </div>
+  </ui-loading>
+} @else if (backlog.error()) {
+  <app-load-failed (retry)="backlog.reload()" />
+} @else {
+  <ui-loading active [label]="'Basic.loading' | translate" />
+}

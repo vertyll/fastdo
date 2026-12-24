@@ -1,0 +1,51 @@
+:host {
+  display: contents;
+}
+
+.change {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--ui-color-border);
+  border-radius: var(--ui-radius-full);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.change:hover {
+  border-color: var(--ui-color-primary);
+}
+
+.change:focus-visible {
+  outline: 2px solid var(--ui-color-primary);
+  outline-offset: 2px;
+}
+
+.change ng-icon,
+.none {
+  color: var(--ui-color-text-muted);
+}
+
+app-search-field {
+  display: block;
+  margin-block-end: 0.5rem;
+}
+
+ui-scroll-area {
+  --ui-scroll-area-max-height: 16rem;
+
+  width: min(16rem, 80vw);
+}
+
+ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.25rem;
+  list-style: none;
+}

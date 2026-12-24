@@ -1,0 +1,21 @@
+<div class="whole" role="status" [attr.aria-label]="'Basic.loading' | translate">
+  <div class="heading">
+    <ui-skeleton />
+    <ui-skeleton />
+  </div>
+  <ui-skeleton class="filters" />
+  <div class="board">
+    @for (cards of columns; track $index) {
+      <div class="column">
+        <ui-skeleton />
+        @for (card of cards; track card) {
+          <div class="card">
+            <ui-skeleton />
+            <ui-skeleton />
+            <ui-skeleton />
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

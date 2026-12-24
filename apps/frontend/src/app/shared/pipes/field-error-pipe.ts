@@ -1,0 +1,40 @@
+import { inject, Pipe, PipeTransform } from '@angular/core';
+import { AbstractControl, ValidationErrors } from '@angular/forms';
+import { TranslateService } from '@ngx-translate/core';
+import { showsErrors } from '../utils/form-errors';
+
+/** The messages of Angular's own validators: the last part of their keys, and what they are filled in with. */
+const MESSAGES: Record<
+  string,
+  { readonly key: string; readonly params?: (details: Readonly<Record<string, unknown>>) => Record<string, unknown> }
+> = {
+  required: { key: 'required' },
+  email: { key: 'email' },
+  min: { key: 'min', params: details => ({ minValue: details['min'] }) },
+  max: { key: 'max', params: details => ({ maxValue: details['max'] }) },
+  minlength: { key: 'minLength', params: details => ({ minLength: details['requiredLength'] }) },
+  maxlength: { key: 'maxLength', params: details => ({ maxLength: details['requiredLength'] }) },
+};
+
+/**
+ * What is wrong with a field, for the `error` of its `ui-field`; nothing while it was only passed through.
+ *
+ * It is impure, as a control changes without a new reference. A validator of the application's own gives the key of its
+ * message as the error's value, such as `{ duration: 'WorkLog.durationInvalid' }`.
+ */
+@Pipe({ name: 'fieldError', pure: false })
+export class FieldErrorPipe implements PipeTransform {
+  private readonly translate = inject(TranslateService);
+
+  public transform(control: AbstractControl | null): string | undefined {
+    return control?.errors && showsErrors(control) ? this.messageOf(control.errors) : undefined;
+  }
+
+  private messageOf(errors: ValidationErrors): string {
+    const [name, details] = Object.entries(errors)[0];
+    const message = MESSAGES[name];
+    return message
+      ? this.translate.instant(`FormValidationMessage.${message.key}`, message.params?.(details))
+      : this.translate.instant(String(details));
+  }
+}

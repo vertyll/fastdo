@@ -1,0 +1,24 @@
+<ui-dialog
+  [heading]="single ? ('Admin.editOf' | translate: { key: single }) : ('Admin.editSelectedTitle' | translate)"
+  [closeLabel]="'Basic.close' | translate"
+>
+  <form id="translation-form" (submit)="$event.preventDefault(); save()">
+    @for (target of targets; track target.key + target.language; let index = $index) {
+      <ui-field
+        [label]="
+          single ? ('Preferences.languages.' + target.language | translate) : target.key + ' [' + target.language + ']'
+        "
+        [hint]="target.defaultValue ? ('Admin.defaultIs' | translate: { text: target.defaultValue }) : undefined"
+        [error]="form.at(index) | fieldError"
+      >
+        <textarea uiInput required rows="2" [formControl]="form.at(index)"></textarea>
+      </ui-field>
+    }
+  </form>
+  <button uiButton uiDialogActions type="button" appearance="text" (click)="dialog.close(false)">
+    {{ 'Basic.cancel' | translate }}
+  </button>
+  <button uiButton uiDialogActions type="submit" form="translation-form" [loading]="saving()">
+    {{ 'Basic.save' | translate }}
+  </button>
+</ui-dialog>

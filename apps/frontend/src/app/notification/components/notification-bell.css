@@ -1,0 +1,59 @@
+.panel {
+  display: grid;
+  gap: 0.5rem;
+  width: 28rem;
+  max-width: 100%;
+}
+
+.heading {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+/* The state stands under the title. */
+.heading > div:first-child {
+  display: grid;
+}
+
+/* As high as the buttons of the notifications, so the last icon stands over their menus. */
+.actions {
+  --ui-control-height: 2rem;
+
+  display: flex;
+  gap: 0.25rem;
+  margin-inline-start: auto;
+}
+
+.list {
+  max-height: 24rem;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+li {
+  padding-block: 0.5rem;
+  border-block-start: 1px solid var(--ui-color-border);
+}
+
+.text {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.text:hover {
+  text-decoration: underline;
+}
+
+.none {
+  padding-block: 1.5rem;
+  color: var(--ui-color-text-muted);
+  text-align: center;
+}

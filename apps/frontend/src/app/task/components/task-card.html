@@ -1,0 +1,40 @@
+@let item = task();
+<div class="top">
+  <app-task-type [type]="item.type" />
+  <span class="number">#{{ item.number }}</span>
+  <span class="end"><ng-content /></span>
+</div>
+<a class="name" [routerLink]="['/projects', item.projectId, 'tasks', item.id]">{{ item.name }}</a>
+@if (item.epic || item.categories.length) {
+  <div class="labels">
+    @if (item.epic; as epic) {
+      <ui-badge tone="primary">{{ epic.name }}</ui-badge>
+    }
+    @for (category of item.categories; track category.id) {
+      <app-color-label [color]="category.color">{{ category.name }}</app-color-label>
+    }
+  </div>
+}
+<div class="bottom">
+  <ui-badge [tone]="tones[item.priority]">{{ 'Task.priorities.' + item.priority | translate }}</ui-badge>
+  @if (item.dueDate) {
+    <span class="fact" [class.overdue]="overdue()">
+      <ng-icon name="heroCalendar" size="16" aria-hidden="true" />{{ item.dueDate | appDate: 'shortDay' }}
+      @if (overdue()) {
+        <span class="hidden">{{ 'Task.overdue' | translate }}</span>
+      }
+    </span>
+  }
+  @if (item.commentCount) {
+    <span class="fact">
+      <ng-icon name="heroChatBubbleLeft" size="16" role="img" [attr.aria-label]="'Task.comments' | translate" />
+      {{ item.commentCount }}
+    </span>
+  }
+  <span class="end">
+    @if (estimate(); as amount) {
+      <ui-badge shape="pill">{{ amount | estimate: space.unit() }}</ui-badge>
+    }
+    <app-task-assignees [task]="item" (changed)="changed.emit($event)" />
+  </span>
+</div>

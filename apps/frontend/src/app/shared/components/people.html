@@ -1,0 +1,10 @@
+@if (people().length) {
+  <span class="people" role="img" [attr.aria-label]="names()" [uiTooltip]="names()">
+    @for (person of shown(); track person.id) {
+      <app-avatar [name]="person.displayName" [fileId]="person.avatarFileId" />
+    }
+    @if (more() > 0) {
+      <span class="more">+{{ more() }}</span>
+    }
+  </span>
+}
