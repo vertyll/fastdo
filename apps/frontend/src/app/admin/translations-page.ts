@@ -184,7 +184,7 @@ export class TranslationsPage {
       .pipe(finalize(() => this.importing.set(false)))
       .subscribe({
         next: ({ updated, unchanged }) => {
-          this.messages.success('interface.admin.import_done', { updated, unchanged });
+          this.messages.success('interface.admin.importDone', { updated, unchanged });
           this.showChanged();
         },
         error: (error: unknown) => {

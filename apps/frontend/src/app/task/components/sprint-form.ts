@@ -36,7 +36,7 @@ export function daysInOrder(
   form: AbstractControl<{ startsOn: string | null; endsOn: string | null }>,
 ): ValidationErrors | null {
   const { startsOn, endsOn } = form.value;
-  return startsOn && endsOn && endsOn < startsOn ? { order: 'interface.sprint.ends_before_start' } : null;
+  return startsOn && endsOn && endsOn < startsOn ? { order: 'interface.sprint.endsBeforeStart' } : null;
 }
 
 @Component({

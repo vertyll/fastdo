@@ -84,7 +84,7 @@ export class WorkLog {
   }
 
   protected async remove(entry: WorkLogEntry): Promise<void> {
-    if (await this.confirmations.destructive('interface.work_log.delete', 'interface.work_log.delete_text')) {
+    if (await this.confirmations.destructive('interface.workLog.delete', 'interface.workLog.deleteText')) {
       this.api.deleteWorkLogEntry(entry.id).subscribe({ next: () => this.reload(), error: () => {} });
     }
   }

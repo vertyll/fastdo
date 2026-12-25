@@ -1,5 +1,5 @@
 @if (rules().hiddenEnabled) {
-  <ui-segmented [attr.aria-label]="'interface.work_log.show' | translate">
+  <ui-segmented [attr.aria-label]="'interface.workLog.show' | translate">
     @for (kind of visibilities; track kind) {
       <input
         type="radio"
@@ -7,20 +7,20 @@
         name="work-log-visibility"
         [value]="kind"
         [checked]="kind === visibility()"
-        [attr.aria-label]="'interface.work_log.visibilities.' + kind.toLowerCase() | translate"
+        [attr.aria-label]="'interface.workLog.visibilities.' + kind | translate"
         (change)="visibility.set(kind)"
       />
     }
   </ui-segmented>
 }
 @if (log(); as found) {
-  <ui-list framed [label]="'interface.work_log.title' | translate">
+  <ui-list framed [label]="'interface.workLog.title' | translate">
     @for (entry of found.content; track entry.id) {
       <ui-list-item>
         <strong uiListStart>{{ entry.minutes | duration }}</strong>
         {{ entry.author.displayName }} · {{ entry.workedOn | appDate }}
         @if (entry.hidden) {
-          <ui-badge>{{ 'interface.work_log.hidden' | translate }}</ui-badge>
+          <ui-badge>{{ 'interface.workLog.hidden' | translate }}</ui-badge>
         }
         @if (entry.description) {
           <span uiListNote>{{ entry.description }}</span>
@@ -32,7 +32,7 @@
               iconOnly
               type="button"
               appearance="text"
-              [attr.aria-label]="'interface.work_log.entry_actions' | translate"
+              [attr.aria-label]="'interface.workLog.entryActions' | translate"
               [uiMenuTrigger]="actions"
             >
               <ng-icon name="heroEllipsisVertical" size="18" />
@@ -52,7 +52,7 @@
       </ui-list-item>
     } @empty {
       <ui-list-item
-        ><span uiListNote>{{ 'interface.work_log.empty' | translate }}</span></ui-list-item
+        ><span uiListNote>{{ 'interface.workLog.empty' | translate }}</span></ui-list-item
       >
     }
   </ui-list>
@@ -60,7 +60,7 @@
     <ui-pagination
       [(page)]="page"
       [pageCount]="pages()"
-      [label]="'interface.paginator.paginator_aria_label' | translate"
+      [label]="'interface.paginator.paginatorAriaLabel' | translate"
     />
   }
 } @else if (resource.error()) {

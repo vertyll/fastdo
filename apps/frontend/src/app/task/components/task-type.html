@@ -1,4 +1,4 @@
-@let name = 'interface.task.types.' + type().toLowerCase() | translate;
+@let name = 'interface.task.types.' + type() | translate;
 @if (named()) {
   <ng-icon size="18" aria-hidden="true" [name]="icon()" />{{ name }}
 } @else {

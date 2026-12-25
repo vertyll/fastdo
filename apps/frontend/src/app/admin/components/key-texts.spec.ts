@@ -48,7 +48,7 @@ describe('KeyTexts', () => {
     requests.expectOne(({ url }) => url.endsWith(`/keys/interface.account.delete/languages/${language}`));
 
   it('keeps an outdated text by saving it as it is against the new default', async () => {
-    press('interface.admin.keep_mine');
+    press('interface.admin.keepMine');
 
     const request = sent('pl');
     expect(request.request.method).toBe('PUT');
@@ -56,17 +56,17 @@ describe('KeyTexts', () => {
     request.flush({ ...OUTDATED, overriddenDefault: 'Dezaktywuj konto', isOutdated: false, version: 5 });
     await fixture.whenStable();
 
-    expect(element().textContent).not.toContain('interface.admin.outdated_heading');
+    expect(element().textContent).not.toContain('interface.admin.outdatedHeading');
   });
 
   it('gives an outdated text up for the new default', () => {
-    press('interface.admin.take_new_default');
+    press('interface.admin.takeNewDefault');
 
     expect(sent('pl').request.method).toBe('DELETE');
   });
 
   it('adds only a language that has no text yet', async () => {
-    press('interface.admin.add_language');
+    press('interface.admin.addLanguage');
     await fixture.whenStable();
     const offered = [...document.querySelectorAll('[role=menuitem]')].map(item => item.textContent.trim());
     expect(offered).toEqual(['interface.preferences.languages.en']);
@@ -75,6 +75,6 @@ describe('KeyTexts', () => {
     await fixture.whenStable();
 
     expect(element().querySelectorAll('textarea')).toHaveLength(2);
-    expect(element().textContent).not.toContain('interface.admin.add_language');
+    expect(element().textContent).not.toContain('interface.admin.addLanguage');
   });
 });

@@ -106,10 +106,10 @@ export class NotificationBell {
   protected async clearAll(): Promise<void> {
     this.open.set(false);
     const sure = await this.confirmations.destructive(
-      'interface.notifications.clear_all',
-      'interface.notifications.confirm_clear_all',
+      'interface.notifications.clearAll',
+      'interface.notifications.confirmClearAll',
       {},
-      'interface.notifications.clear_all',
+      'interface.notifications.clearAll',
     );
     if (sure) {
       this.state.dismissAll().subscribe();

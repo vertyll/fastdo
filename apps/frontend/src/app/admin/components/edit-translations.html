@@ -1,8 +1,6 @@
 <ui-dialog
   [heading]="
-    single
-      ? ('interface.admin.edit_of' | translate: { key: single })
-      : ('interface.admin.edit_selected_title' | translate)
+    single ? ('interface.admin.editOf' | translate: { key: single }) : ('interface.admin.editSelectedTitle' | translate)
   "
 >
   @for (entry of entries; track entry.key) {

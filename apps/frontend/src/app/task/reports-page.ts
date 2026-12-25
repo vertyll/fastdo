@@ -91,7 +91,7 @@ export class ReportsPage {
   protected readonly statusShares = computed(() =>
     shares(
       (this.summary()?.byStatus ?? []).map(({ name, tasks }) => ({
-        name: name ?? this.text('interface.project.no_status'),
+        name: name ?? this.text('interface.project.noStatus'),
         value: tasks,
       })),
       this.text('interface.reports.others'),
@@ -100,7 +100,7 @@ export class ReportsPage {
 
   protected readonly typeShares = computed(() =>
     Object.entries(this.summary()?.byType ?? {}).map(([type, tasks]) => ({
-      name: this.text(`interface.task.types.${type.toLowerCase()}`),
+      name: this.text(`interface.task.types.${type}`),
       value: tasks ?? 0,
     })),
   );
@@ -123,9 +123,9 @@ export class ReportsPage {
     return {
       names: people.map(({ user }) => user?.displayName ?? this.text('interface.task.nobody')),
       series: [
-        { name: this.text('interface.reports.open_tasks'), values: people.map(({ openTasks }) => openTasks) },
+        { name: this.text('interface.reports.openTasks'), values: people.map(({ openTasks }) => openTasks) },
         ...(this.space.inPoints()
-          ? [{ name: this.text('interface.reports.open_points'), values: people.map(({ openPoints }) => openPoints) }]
+          ? [{ name: this.text('interface.reports.openPoints'), values: people.map(({ openPoints }) => openPoints) }]
           : []),
       ],
     };

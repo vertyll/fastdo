@@ -249,7 +249,7 @@ export class TaskListPage {
 
   protected async delete(task: TaskListItem): Promise<void> {
     if (
-      await this.confirmations.destructive('interface.task.delete_task', 'interface.task.delete_text', {
+      await this.confirmations.destructive('interface.task.deleteTask', 'interface.task.deleteText', {
         name: task.name,
       })
     ) {
@@ -260,7 +260,7 @@ export class TaskListPage {
   protected async deleteSelected(): Promise<void> {
     const ids = [...this.selection.ids()];
     if (
-      await this.confirmations.destructive('interface.task.delete_tasks', 'interface.task.delete_many_text', {
+      await this.confirmations.destructive('interface.task.deleteTasks', 'interface.task.deleteManyText', {
         count: ids.length,
       })
     ) {

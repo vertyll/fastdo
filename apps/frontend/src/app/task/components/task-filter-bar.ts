@@ -63,7 +63,7 @@ export class TaskFilterBar {
         label: 'interface.task.epic',
         chosen: epics,
         options: [
-          { value: WITHOUT, label: this.translate.instant('interface.task.no_epic') },
+          { value: WITHOUT, label: this.translate.instant('interface.task.noEpic') },
           ...[...inUse].map(([value, label]) => ({ value, label })),
         ],
       },

@@ -1,5 +1,5 @@
 <ui-page-header [heading]="'interface.notifications.settings' | translate">
-  {{ 'interface.notifications.settings_hint' | translate }}
+  {{ 'interface.notifications.settingsHint' | translate }}
 </ui-page-header>
 @if (state.settings(); as settings) {
   <form [formGroup]="form()" (ngSubmit)="save()">
@@ -27,7 +27,7 @@
         </thead>
         <tbody>
           @for (type of settings.availableTypes; track type) {
-            @let name = 'interface.notifications.types.' + type.toLowerCase() | translate;
+            @let name = 'interface.notifications.types.' + type | translate;
             <tr [formGroupName]="type">
               <th scope="row">{{ name }}</th>
               <td>
@@ -35,7 +35,7 @@
                   type="checkbox"
                   uiCheckbox
                   formControlName="app"
-                  [attr.aria-label]="name + ', ' + ('interface.notifications.in_app' | translate)"
+                  [attr.aria-label]="name + ', ' + ('interface.notifications.inApp' | translate)"
                 />
               </td>
               <td>
@@ -43,7 +43,7 @@
                   type="checkbox"
                   uiCheckbox
                   formControlName="email"
-                  [attr.aria-label]="name + ', ' + ('interface.notifications.by_email' | translate)"
+                  [attr.aria-label]="name + ', ' + ('interface.notifications.byEmail' | translate)"
                 />
               </td>
             </tr>

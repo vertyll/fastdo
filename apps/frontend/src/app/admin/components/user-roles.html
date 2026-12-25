@@ -1,9 +1,9 @@
-<ui-dialog [heading]="'interface.admin.roles_of' | translate: { name }">
+<ui-dialog [heading]="'interface.admin.rolesOf' | translate: { name }">
   @if (resource.hasValue()) {
     <fieldset
       uiFieldset
       [label]="'interface.admin.roles' | translate"
-      [hint]="'interface.admin.roles_of_hint' | translate"
+      [hint]="'interface.admin.rolesOfHint' | translate"
     >
       @for (role of resource.value(); track role.id) {
         <label

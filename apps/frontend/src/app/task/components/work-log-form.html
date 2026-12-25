@@ -1,16 +1,16 @@
-<ui-dialog [heading]="(data.entry ? 'interface.work_log.edit' : 'interface.work_log.log') | translate">
+<ui-dialog [heading]="(data.entry ? 'interface.workLog.edit' : 'interface.workLog.log') | translate">
   <form id="work-log-form" [formGroup]="form" (ngSubmit)="save()">
     <ui-form-grid>
       <ui-field
-        [label]="'interface.work_log.duration' | translate"
-        [hint]="'interface.work_log.duration_hint' | translate"
+        [label]="'interface.workLog.duration' | translate"
+        [hint]="'interface.workLog.durationHint' | translate"
         [error]="form.controls.minutes | fieldError"
       >
         <input uiInput required autocomplete="off" formControlName="minutes" />
       </ui-field>
       <ui-field
         required
-        [label]="'interface.work_log.worked_on' | translate"
+        [label]="'interface.workLog.workedOn' | translate"
         [error]="form.controls.workedOn | fieldError"
       >
         <ui-date-picker
@@ -21,7 +21,7 @@
       </ui-field>
       <ui-field
         uiFormWide
-        [label]="'interface.work_log.description' | translate"
+        [label]="'interface.workLog.description' | translate"
         [error]="form.controls.description | fieldError"
       >
         <textarea
@@ -32,9 +32,9 @@
         ></textarea>
       </ui-field>
       @if (data.rules.hiddenEnabled) {
-        <label uiChoice uiFormWide [description]="'interface.work_log.hidden_hint' | translate">
+        <label uiChoice uiFormWide [description]="'interface.workLog.hiddenHint' | translate">
           <input type="checkbox" uiSwitch formControlName="hidden" />
-          {{ 'interface.work_log.hidden_entry' | translate }}
+          {{ 'interface.workLog.hiddenEntry' | translate }}
         </label>
       }
     </ui-form-grid>

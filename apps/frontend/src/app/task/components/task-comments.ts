@@ -60,7 +60,7 @@ export class TaskComments {
   }
 
   protected async delete(comment: TaskComment): Promise<void> {
-    if (await this.confirmations.destructive('interface.task.delete_comment', 'interface.task.delete_comment_text')) {
+    if (await this.confirmations.destructive('interface.task.deleteComment', 'interface.task.deleteCommentText')) {
       this.api.deleteComment(comment.id).subscribe({ next: () => this.changed.emit(), error: () => {} });
     }
   }

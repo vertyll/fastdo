@@ -1,5 +1,5 @@
 @let project = ['/projects', space.projectId()];
-<ui-page-header [heading]="(taskId() ? 'interface.task.edit_task' : 'interface.task.add_task') | translate">
+<ui-page-header [heading]="(taskId() ? 'interface.task.editTask' : 'interface.task.addTask') | translate">
   <ui-breadcrumb uiPageAbove [label]="'interface.basic.breadcrumb' | translate">
     <ui-breadcrumb-item
       ><a routerLink="/projects">{{ 'interface.project.title' | translate }}</a></ui-breadcrumb-item
@@ -16,14 +16,14 @@
     }
     <ui-breadcrumb-item
       ><span aria-current="page">{{
-        (taskId() ? 'interface.task.edit_task' : 'interface.task.add_task') | translate
+        (taskId() ? 'interface.task.editTask' : 'interface.task.addTask') | translate
       }}</span></ui-breadcrumb-item
     >
   </ui-breadcrumb>
 </ui-page-header>
 @if (loaded(); as page) {
   <form [formGroup]="form" (ngSubmit)="save()">
-    <ui-form-section [heading]="'interface.task.what_section' | translate">
+    <ui-form-section [heading]="'interface.task.whatSection' | translate">
       <ui-form-grid>
         <ui-field uiFormWide [label]="'interface.task.name' | translate" [error]="form.controls.name | fieldError">
           <input uiInput required autocomplete="off" formControlName="name" />
@@ -49,7 +49,7 @@
             multiple
             formControlName="categoryIds"
             [options]="categories()"
-            [placeholder]="'interface.task.choose_categories' | translate"
+            [placeholder]="'interface.task.chooseCategories' | translate"
             [chosenLabel]="'interface.task.categories' | translate"
             [clearLabel]="'interface.basic.clear' | translate"
           />
@@ -63,7 +63,7 @@
             multiple
             formControlName="assigneeIds"
             [options]="people()"
-            [placeholder]="'interface.task.choose_assignees' | translate"
+            [placeholder]="'interface.task.chooseAssignees' | translate"
             [chosenLabel]="'interface.task.assignees' | translate"
             [clearLabel]="'interface.basic.clear' | translate"
           />
@@ -71,8 +71,8 @@
       </ui-form-grid>
     </ui-form-section>
     <ui-form-section
-      [heading]="'interface.task.plan_section' | translate"
-      [hint]="'interface.task.plan_hint' | translate"
+      [heading]="'interface.task.planSection' | translate"
+      [hint]="'interface.task.planHint' | translate"
     >
       <ui-form-grid>
         <ui-field [label]="'interface.task.epic' | translate" [error]="form.controls.epicId | fieldError">
@@ -82,22 +82,19 @@
           <ui-select formControlName="sprintId" [options]="sprints()" />
         </ui-field>
         @if (space.inPoints()) {
-          <ui-field
-            [label]="'interface.task.story_points' | translate"
-            [error]="form.controls.storyPoints | fieldError"
-          >
+          <ui-field [label]="'interface.task.storyPoints' | translate" [error]="form.controls.storyPoints | fieldError">
             <input uiInput type="number" min="0" inputmode="numeric" formControlName="storyPoints" />
           </ui-field>
         } @else {
           <ui-field
             [label]="'interface.task.estimate' | translate"
-            [hint]="'interface.work_log.duration_hint' | translate"
+            [hint]="'interface.workLog.durationHint' | translate"
             [error]="form.controls.estimateMinutes | fieldError"
           >
             <input uiInput autocomplete="off" formControlName="estimateMinutes" />
           </ui-field>
         }
-        <ui-field [label]="'interface.task.due_date' | translate" [error]="form.controls.dueDate | fieldError">
+        <ui-field [label]="'interface.task.dueDate' | translate" [error]="form.controls.dueDate | fieldError">
           <ui-date-picker
             formControlName="dueDate"
             [clearLabel]="'interface.calendar.clear' | translate"
@@ -106,11 +103,11 @@
         </ui-field>
       </ui-form-grid>
     </ui-form-section>
-    <ui-form-section [heading]="'interface.task.more_section' | translate">
+    <ui-form-section [heading]="'interface.task.moreSection' | translate">
       <ui-form-grid>
         <ui-field
-          [label]="'interface.task.access_role' | translate"
-          [hint]="'interface.task.access_role_hint' | translate"
+          [label]="'interface.task.accessRole' | translate"
+          [hint]="'interface.task.accessRoleHint' | translate"
           [error]="form.controls.accessRoleId | fieldError"
         >
           <ui-select formControlName="accessRoleId" [options]="accessRoles()" />

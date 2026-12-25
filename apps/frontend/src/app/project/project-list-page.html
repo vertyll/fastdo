@@ -1,7 +1,7 @@
 <ui-page-header [heading]="'interface.project.title' | translate">
-  {{ 'interface.project.list_hint' | translate }}
+  {{ 'interface.project.listHint' | translate }}
   <a uiButton uiPageActions routerLink="/projects/new">
-    <ng-icon name="heroPlus" size="18" />{{ 'interface.project.add_project' | translate }}
+    <ng-icon name="heroPlus" size="18" />{{ 'interface.project.addProject' | translate }}
   </a>
 </ui-page-header>
 <ui-filter-bar>
@@ -28,7 +28,7 @@
     (valueChange)="choose(owner, $event[0] ?? '')"
   />
   <button uiButton type="button" appearance="text" [disabled]="!narrowed()" (click)="clear()">
-    {{ 'interface.filters.clear_filters' | translate }}
+    {{ 'interface.filters.clearFilters' | translate }}
   </button>
 </ui-filter-bar>
 @if (page(); as found) {
@@ -45,7 +45,7 @@
               <th scope="col">{{ 'interface.project.type' | translate }}</th>
               <th scope="col">{{ 'interface.project.members' | translate }}</th>
               <th scope="col" uiTableSort="created" [sort]="sorting.sort()" (sortChange)="sorting.set($event)">
-                {{ 'interface.project.date_creation' | translate }}
+                {{ 'interface.project.dateCreation' | translate }}
               </th>
               <th scope="col" uiTableCell="actions" uiTableSticky="end">{{ 'interface.basic.actions' | translate }}</th>
             </tr>
@@ -72,7 +72,7 @@
                       iconOnly
                       type="button"
                       appearance="text"
-                      [attr.aria-label]="'interface.project.actions_of' | translate: { name: project.name }"
+                      [attr.aria-label]="'interface.project.actionsOf' | translate: { name: project.name }"
                       [uiMenuTrigger]="actions"
                     >
                       <ng-icon name="heroEllipsisVertical" size="18" />
@@ -107,8 +107,8 @@
     </ui-loading>
     <app-paginator [total]="found.pagination.total" [paging]="paging" />
   } @else {
-    <ui-empty-state [heading]="(narrowed() ? 'interface.project.none_fits' : 'interface.project.none') | translate">
-      {{ (narrowed() ? 'interface.filters.change_hint' : 'interface.project.none_hint') | translate }}
+    <ui-empty-state [heading]="(narrowed() ? 'interface.project.noneFits' : 'interface.project.none') | translate">
+      {{ (narrowed() ? 'interface.filters.changeHint' : 'interface.project.noneHint') | translate }}
     </ui-empty-state>
   }
 } @else if (resource.error()) {

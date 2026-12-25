@@ -6,8 +6,8 @@ import { LegalDocument } from './legal-document';
   imports: [LegalDocument],
   template: `
     <app-legal-document
-      titleKey="interface.legal.privacy_policy"
-      sectionsKey="interface.legal.privacy_policy"
+      titleKey="interface.legal.privacyPolicy"
+      sectionsKey="interface.legal.privacyPolicy"
       [sections]="sections"
     />
   `,

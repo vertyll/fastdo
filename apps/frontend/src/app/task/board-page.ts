@@ -145,8 +145,7 @@ export class BoardPage {
       place: index + 1,
       count,
       column:
-        this.columns().find(column => column.id === list)?.name ||
-        this.translate.instant('interface.project.no_status'),
+        this.columns().find(column => column.id === list)?.name || this.translate.instant('interface.project.noStatus'),
     });
 
   constructor() {

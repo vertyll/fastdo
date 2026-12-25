@@ -11,5 +11,5 @@ export function translatedOptions<T extends string>(
   prefix: string,
   values: readonly T[],
 ): TranslatedOption<T>[] {
-  return values.map(value => ({ value, label: translate.instant(`${prefix}.${value.toLowerCase()}`) }));
+  return values.map(value => ({ value, label: translate.instant(`${prefix}.${value}`) }));
 }

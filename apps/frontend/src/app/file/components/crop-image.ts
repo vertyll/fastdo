@@ -29,7 +29,7 @@ export class CropImage {
       const name = this.file.name.replace(/\.[^/.]+$/, '');
       this.dialog.close(new File([picture], `${name}-cropped.png`, { type: picture.type }));
     } catch {
-      this.messages.error('interface.image.crop_failed');
+      this.messages.error('interface.image.cropFailed');
     } finally {
       this.saving.set(false);
     }
@@ -37,7 +37,7 @@ export class CropImage {
 
   /** The browser cannot show the file, so there is nothing to cut. */
   protected giveUp(): void {
-    this.messages.error('interface.image.crop_failed');
+    this.messages.error('interface.image.cropFailed');
     this.dialog.close();
   }
 }

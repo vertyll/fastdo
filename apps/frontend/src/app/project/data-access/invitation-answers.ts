@@ -24,7 +24,7 @@ export class InvitationAnswers {
     return answer$.pipe(
       tap(() => {
         this.messages.success(
-          accept ? 'interface.project_invitation.accept_success' : 'interface.project_invitation.reject_success',
+          accept ? 'interface.projectInvitation.acceptSuccess' : 'interface.projectInvitation.rejectSuccess',
         );
         this._given.update(given => given + 1);
         if (accept && projectId) {

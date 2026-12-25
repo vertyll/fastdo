@@ -1,4 +1,4 @@
-<ui-dialog [heading]="'interface.sprint.complete_heading' | translate: { name: data.sprint.name }">
+<ui-dialog [heading]="'interface.sprint.completeHeading' | translate: { name: data.sprint.name }">
   <p>
     {{ 'interface.sprint.outcome' | translate: { completed: data.completed, left: data.left } }}
     @if (data.leftEstimate) {
@@ -6,7 +6,7 @@
     }
   </p>
   @if (data.left) {
-    <ui-field [label]="'interface.sprint.move_left' | translate">
+    <ui-field [label]="'interface.sprint.moveLeft' | translate">
       <ui-select [options]="targets()" [formControl]="target" />
     </ui-field>
   }

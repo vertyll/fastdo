@@ -16,7 +16,7 @@ import { errorKeyOf } from '../../shared/utils/api-error.utils';
 import { CsrfTokenStore } from '../auth/csrf-token-store';
 
 const SAFE_METHODS: ReadonlySet<string> = new Set(['GET', 'HEAD', 'OPTIONS']);
-const CSRF_TOKEN_INVALID = 'common.csrf_token_invalid';
+const CSRF_TOKEN_INVALID = 'common.csrfTokenInvalid';
 
 /**
  * Sends the gateway's CSRF token with every write to it. Angular's own XSRF support reads the token from a cookie and

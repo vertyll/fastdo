@@ -8,22 +8,22 @@
     <textarea #field uiInput rows="2" [lang]="language()" formControlName="text"></textarea>
   </ui-field>
   @if (value()?.isOutdated) {
-    <ui-alert tone="warning" [heading]="'interface.admin.outdated_heading' | translate">
+    <ui-alert tone="warning" [heading]="'interface.admin.outdatedHeading' | translate">
       <p>
         {{
-          'interface.admin.outdated_was'
-            | translate: { text: value()?.overriddenDefault || ('interface.admin.no_text' | translate) }
+          'interface.admin.outdatedWas'
+            | translate: { text: value()?.overriddenDefault || ('interface.admin.noText' | translate) }
         }}
       </p>
       <p>
-        {{ 'interface.admin.outdated_now' | translate: { text: default() || ('interface.admin.no_text' | translate) } }}
+        {{ 'interface.admin.outdatedNow' | translate: { text: default() || ('interface.admin.noText' | translate) } }}
       </p>
       <div class="actions">
         <button uiButton type="button" size="small" appearance="outlined" [loading]="confirming()" (click)="confirm()">
-          {{ 'interface.admin.keep_mine' | translate }}
+          {{ 'interface.admin.keepMine' | translate }}
         </button>
         <button uiButton type="button" size="small" appearance="outlined" [loading]="restoring()" (click)="restore()">
-          {{ (default() ? 'interface.admin.take_new_default' : 'interface.admin.remove_translation') | translate }}
+          {{ (default() ? 'interface.admin.takeNewDefault' : 'interface.admin.removeTranslation') | translate }}
         </button>
       </div>
     </ui-alert>
@@ -34,7 +34,7 @@
     </button>
     @if (value()?.isOverridden && !value()?.isOutdated) {
       <button uiButton type="button" size="small" appearance="text" [loading]="restoring()" (click)="restore()">
-        {{ (default() ? 'interface.admin.restore_default' : 'interface.admin.remove_translation') | translate }}
+        {{ (default() ? 'interface.admin.restoreDefault' : 'interface.admin.removeTranslation') | translate }}
       </button>
     }
   </div>

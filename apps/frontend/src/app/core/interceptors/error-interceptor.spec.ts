@@ -29,15 +29,15 @@ describe('errorInterceptor', () => {
   }
 
   it('says what the server refused', () => {
-    refuse({ code: 'task.not_found', params: { taskId: '1' } }, 404);
+    refuse({ code: 'task.notFound', params: { taskId: '1' } }, 404);
 
-    expect(messages.error).toHaveBeenCalledWith('task.not_found', { taskId: '1' });
+    expect(messages.error).toHaveBeenCalledWith('task.notFound', { taskId: '1' });
   });
 
   it('says so for refused fields too, which may have no place on the page', () => {
-    refuse({ code: 'common.validation_failed', fields: { name: 'validation.task.name_too_long' } }, 400);
+    refuse({ code: 'common.validationFailed', fields: { name: 'validation.task.nameTooLong' } }, 400);
 
-    expect(messages.error).toHaveBeenCalledWith('common.validation_failed', {});
+    expect(messages.error).toHaveBeenCalledWith('common.validationFailed', {});
   });
 
   it('leaves a session that ended to the sign-in', () => {

@@ -1,10 +1,10 @@
-<ui-dialog [heading]="'interface.task.add_link' | translate">
+<ui-dialog [heading]="'interface.task.addLink' | translate">
   <form id="link-form" [formGroup]="form" (ngSubmit)="save()">
     <ui-form-grid>
-      <ui-field [label]="'interface.task.this_task' | translate">
+      <ui-field [label]="'interface.task.thisTask' | translate">
         <ui-select formControlName="direction" [options]="directions" />
       </ui-field>
-      <ui-field required [label]="'interface.task.other_task' | translate" [error]="form.controls.taskId | fieldError">
+      <ui-field required [label]="'interface.task.otherTask' | translate" [error]="form.controls.taskId | fieldError">
         <ui-combobox
           remote
           formControlName="taskId"
@@ -16,7 +16,7 @@
           <ui-load-more
             [loading]="tasks.loading()"
             [hasMore]="tasks.hasMore()"
-            [error]="tasks.failed() ? ('interface.errors.load_heading' | translate) : undefined"
+            [error]="tasks.failed() ? ('interface.errors.loadHeading' | translate) : undefined"
             (loadMore)="tasks.more()"
           />
         </ui-combobox>

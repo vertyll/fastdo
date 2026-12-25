@@ -5,13 +5,13 @@
   <ui-card
     foldable
     [open]="invitations().length <= 2"
-    [heading]="'interface.dashboard.invitations_count' | translate: { count: invitations().length }"
+    [heading]="'interface.dashboard.invitationsCount' | translate: { count: invitations().length }"
   >
-    <span uiCardSummary class="note">{{ 'interface.dashboard.invitations_hint' | translate }}</span>
+    <span uiCardSummary class="note">{{ 'interface.dashboard.invitationsHint' | translate }}</span>
     <ui-list [label]="'interface.dashboard.invitations' | translate">
       @for (invitation of invitations(); track invitation.id) {
         <ui-list-item>
-          {{ invitation.projectName ?? ('interface.dashboard.some_project' | translate) }}
+          {{ invitation.projectName ?? ('interface.dashboard.someProject' | translate) }}
           <span uiListNote>{{
             'interface.dashboard.expires' | translate: { day: invitation.expiresAt | appDate }
           }}</span>
@@ -23,10 +23,10 @@
 }
 <div class="columns">
   <section>
-    <ui-page-header [level]="2" [heading]="'interface.dashboard.my_tasks' | translate" />
+    <ui-page-header [level]="2" [heading]="'interface.dashboard.myTasks' | translate" />
     @if (tasks.items(); as shown) {
-      <ui-scroll-area framed [label]="'interface.dashboard.my_tasks' | translate">
-        <ui-list [label]="'interface.dashboard.my_tasks' | translate">
+      <ui-scroll-area framed [label]="'interface.dashboard.myTasks' | translate">
+        <ui-list [label]="'interface.dashboard.myTasks' | translate">
           @for (item of shown; track item.task.id) {
             <ui-list-item>
               <app-task-type uiListStart [type]="item.task.type" />
@@ -43,19 +43,19 @@
                 }
               </span>
               <ui-badge uiListEnd [tone]="tones[item.priority]">{{
-                'interface.task.priorities.' + item.priority.toLowerCase() | translate
+                'interface.task.priorities.' + item.priority | translate
               }}</ui-badge>
             </ui-list-item>
           } @empty {
             <ui-list-item
-              ><span uiListNote>{{ 'interface.dashboard.no_tasks' | translate }}</span></ui-list-item
+              ><span uiListNote>{{ 'interface.dashboard.noTasks' | translate }}</span></ui-list-item
             >
           }
         </ui-list>
         <ui-load-more
           [loading]="tasks.loading()"
           [hasMore]="tasks.hasMore()"
-          [error]="tasks.failed() ? ('interface.errors.load_heading' | translate) : undefined"
+          [error]="tasks.failed() ? ('interface.errors.loadHeading' | translate) : undefined"
           (loadMore)="tasks.more()"
         />
       </ui-scroll-area>
@@ -68,7 +68,7 @@
   <section>
     <div class="heading">
       <h2 uiHeading>{{ 'interface.dashboard.projects' | translate }}</h2>
-      <a uiLink routerLink="/projects">{{ 'interface.dashboard.all_projects' | translate }}</a>
+      <a uiLink routerLink="/projects">{{ 'interface.dashboard.allProjects' | translate }}</a>
     </div>
     @if (projects.items(); as shown) {
       <ui-scroll-area framed [label]="'interface.dashboard.projects' | translate">
@@ -81,14 +81,14 @@
             </ui-list-item>
           } @empty {
             <ui-list-item
-              ><span uiListNote>{{ 'interface.project.none_hint' | translate }}</span></ui-list-item
+              ><span uiListNote>{{ 'interface.project.noneHint' | translate }}</span></ui-list-item
             >
           }
         </ui-list>
         <ui-load-more
           [loading]="projects.loading()"
           [hasMore]="projects.hasMore()"
-          [error]="projects.failed() ? ('interface.errors.load_heading' | translate) : undefined"
+          [error]="projects.failed() ? ('interface.errors.loadHeading' | translate) : undefined"
           (loadMore)="projects.more()"
         />
       </ui-scroll-area>

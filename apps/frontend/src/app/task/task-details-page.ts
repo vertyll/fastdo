@@ -118,7 +118,7 @@ export class TaskDetailsPage {
   private readonly status = computed(() => this.space.statuses().find(({ id }) => id === this.statusId()));
   protected readonly statusColor = computed(() => this.status()?.color ?? null);
   protected readonly statusName = computed(
-    () => this.status()?.name ?? this.translate.instant('interface.project.no_status'),
+    () => this.status()?.name ?? this.translate.instant('interface.project.noStatus'),
   );
 
   /** An epic opens on its tasks, any other task on what was said about it. */
@@ -164,7 +164,7 @@ export class TaskDetailsPage {
     const task = this.details()?.task;
     if (
       task &&
-      (await this.confirmations.destructive('interface.task.delete_task', 'interface.task.delete_text', {
+      (await this.confirmations.destructive('interface.task.deleteTask', 'interface.task.deleteText', {
         name: task.name,
       }))
     ) {

@@ -2,7 +2,7 @@
   <form id="sprint-form" [formGroup]="form" (ngSubmit)="save()">
     <ui-form-grid>
       @if (data.starts) {
-        <p uiFormWide>{{ 'interface.sprint.start_hint' | translate: { name: data.sprint?.name } }}</p>
+        <p uiFormWide>{{ 'interface.sprint.startHint' | translate: { name: data.sprint?.name } }}</p>
       } @else {
         <ui-field uiFormWide [label]="'interface.sprint.name' | translate" [error]="form.controls.name | fieldError">
           <input uiInput required autocomplete="off" formControlName="name" />
@@ -10,13 +10,13 @@
         <ui-field
           uiFormWide
           [label]="'interface.sprint.goal' | translate"
-          [hint]="'interface.sprint.goal_hint' | translate"
+          [hint]="'interface.sprint.goalHint' | translate"
         >
           <textarea uiInput formControlName="goal"></textarea>
         </ui-field>
       }
       <ui-field
-        [label]="'interface.sprint.starts_on' | translate"
+        [label]="'interface.sprint.startsOn' | translate"
         [required]="data.starts"
         [error]="form.controls.startsOn | fieldError"
       >
@@ -27,7 +27,7 @@
         />
       </ui-field>
       <ui-field
-        [label]="'interface.sprint.ends_on' | translate"
+        [label]="'interface.sprint.endsOn' | translate"
         [required]="data.starts"
         [error]="(form.controls.endsOn | fieldError) ?? (form | fieldError)"
       >

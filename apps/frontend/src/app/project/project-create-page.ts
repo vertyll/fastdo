@@ -78,7 +78,7 @@ export class ProjectCreatePage {
   private saveLabels(project: Project): void {
     this.saver.saveLabels(project.id, this.form, { statuses: [], categories: [] }).subscribe({
       next: () => {
-        this.messages.success('interface.project.add_success');
+        this.messages.success('interface.project.addSuccess');
         void this.router.navigate(['/projects', project.id]);
       },
       error: () => void this.router.navigate(['/projects', project.id, 'settings']),

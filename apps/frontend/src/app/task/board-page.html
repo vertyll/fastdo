@@ -6,7 +6,7 @@
         · {{ running.goal }}
       }
     } @else {
-      {{ 'interface.board.without_sprint' | translate }}
+      {{ 'interface.board.withoutSprint' | translate }}
     }
     @if (page.sprint && space.plans()) {
       <button uiButton uiPageActions type="button" appearance="outlined" (click)="completeSprint()">
@@ -23,7 +23,7 @@
       <ui-scroll-area growToFit [label]="'interface.board.title' | translate">
         <div class="board" uiSortableGroup>
           @for (column of columns(); track column.id) {
-            @let name = column.name || ('interface.project.no_status' | translate);
+            @let name = column.name || ('interface.project.noStatus' | translate);
             <section class="column">
               <h3>
                 <app-color-label [color]="column.color">{{ name }}</app-color-label>
@@ -58,8 +58,8 @@
       </ui-scroll-area>
     </ui-loading>
   } @else {
-    <ui-empty-state [heading]="'interface.board.no_statuses' | translate">
-      {{ 'interface.board.no_statuses_hint' | translate }}
+    <ui-empty-state [heading]="'interface.board.noStatuses' | translate">
+      {{ 'interface.board.noStatusesHint' | translate }}
       <a uiButton appearance="outlined" [routerLink]="['/projects', space.projectId(), 'settings']">
         {{ 'interface.project.tabs.settings' | translate }}
       </a>

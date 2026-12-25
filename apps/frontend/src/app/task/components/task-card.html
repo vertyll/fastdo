@@ -16,9 +16,7 @@
   </div>
 }
 <div class="bottom">
-  <ui-badge [tone]="tones[item.priority]">{{
-    'interface.task.priorities.' + item.priority.toLowerCase() | translate
-  }}</ui-badge>
+  <ui-badge [tone]="tones[item.priority]">{{ 'interface.task.priorities.' + item.priority | translate }}</ui-badge>
   @if (item.dueDate) {
     <span class="fact" [class.overdue]="overdue()">
       <ng-icon name="heroCalendar" size="16" aria-hidden="true" />{{ item.dueDate | appDate: 'shortDay' }}

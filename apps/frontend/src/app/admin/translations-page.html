@@ -1,5 +1,5 @@
 <ui-page-header [heading]="'interface.admin.translations' | translate">
-  {{ 'interface.admin.translations_hint' | translate }}
+  {{ 'interface.admin.translationsHint' | translate }}
   <button
     uiButton
     uiPageActions
@@ -25,25 +25,25 @@
 <ui-filter-bar>
   <app-search-field
     uiFilterSearch
-    [label]="'interface.admin.search_keys' | translate"
+    [label]="'interface.admin.searchKeys' | translate"
     [query]="find()"
     (queryChange)="choose(find, $event)"
   />
   <app-search-field
-    [label]="'interface.admin.source_service' | translate"
+    [label]="'interface.admin.sourceService' | translate"
     [query]="service()"
     (queryChange)="choose(service, $event)"
   />
   <ui-filter
     single
     [label]="'interface.admin.show' | translate"
-    [clearLabel]="'interface.admin.all_keys' | translate"
+    [clearLabel]="'interface.admin.allKeys' | translate"
     [options]="showOptions()"
     [value]="show() ? [show()] : []"
     (valueChange)="choose(show, $event[0] ?? '')"
   />
   <button uiButton type="button" appearance="text" [disabled]="!narrowed()" (click)="clear()">
-    {{ 'interface.filters.clear_filters' | translate }}
+    {{ 'interface.filters.clearFilters' | translate }}
   </button>
 </ui-filter-bar>
 @if (page(); as found) {
@@ -55,8 +55,8 @@
       size="small"
       appearance="text"
       [disabled]="!selection.ids().size"
-      [attr.aria-label]="'interface.basic.actions_for_chosen' | translate: { count: selection.ids().size }"
-      [uiTooltip]="'interface.basic.actions_for_chosen' | translate: { count: selection.ids().size }"
+      [attr.aria-label]="'interface.basic.actionsForChosen' | translate: { count: selection.ids().size }"
+      [uiTooltip]="'interface.basic.actionsForChosen' | translate: { count: selection.ids().size }"
       [uiMenuTrigger]="forChosen"
     >
       <ng-icon name="heroEllipsisVertical" size="18" />
@@ -64,7 +64,7 @@
     <ng-template #forChosen>
       <ui-menu>
         <button uiMenuItem type="button" (activated)="editSelected()">
-          {{ 'interface.admin.edit_selected' | translate: { count: selection.ids().size } }}
+          {{ 'interface.admin.editSelected' | translate: { count: selection.ids().size } }}
         </button>
       </ui-menu>
     </ng-template>
@@ -81,7 +81,7 @@
                   uiCheckbox
                   [checked]="selection.all()"
                   [indeterminate]="selection.some()"
-                  [attr.aria-label]="'interface.admin.select_all' | translate"
+                  [attr.aria-label]="'interface.admin.selectAll' | translate"
                   (change)="selection.toggleAll()"
                 />
               </th>
@@ -143,7 +143,7 @@
                         iconOnly
                         type="button"
                         appearance="text"
-                        [attr.aria-label]="'interface.admin.actions_of' | translate: { key: entry.key }"
+                        [attr.aria-label]="'interface.admin.actionsOf' | translate: { key: entry.key }"
                         [uiMenuTrigger]="actions"
                       >
                         <ng-icon name="heroEllipsisVertical" size="18" />
@@ -160,8 +160,8 @@
                           <button uiMenuItem type="button" (activated)="restoreDefault(entry.key, value.language)">
                             {{
                               (value.defaultValue
-                                ? 'interface.admin.restore_default_in'
-                                : 'interface.admin.remove_translation_in'
+                                ? 'interface.admin.restoreDefaultIn'
+                                : 'interface.admin.removeTranslationIn'
                               )
                                 | translate
                                   : { language: ('interface.preferences.languages.' + value.language | translate) }
@@ -180,8 +180,8 @@
     </ui-loading>
     <app-paginator [total]="found.pagination.total" [paging]="paging" />
   } @else {
-    <ui-empty-state [heading]="'interface.admin.no_keys' | translate">{{
-      'interface.filters.change_hint' | translate
+    <ui-empty-state [heading]="'interface.admin.noKeys' | translate">{{
+      'interface.filters.changeHint' | translate
     }}</ui-empty-state>
   }
 } @else if (resource.error()) {

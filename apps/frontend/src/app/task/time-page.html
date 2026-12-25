@@ -11,7 +11,7 @@
     single
     [label]="'interface.time.person' | translate"
     [clearLabel]="'interface.filters.anybody' | translate"
-    [searchLabel]="'interface.filters.find_person' | translate"
+    [searchLabel]="'interface.filters.findPerson' | translate"
     [options]="space.people()"
     [value]="author() ? [author()] : []"
     (valueChange)="chooseAuthor($event[0] ?? '')"
@@ -22,17 +22,17 @@
   @if (report.entries.items.length) {
     <ui-loading [active]="resource.isLoading()">
       <div class="charts">
-        <ui-card [heading]="'interface.time.by_day' | translate">
+        <ui-card [heading]="'interface.time.byDay' | translate">
           <ui-chart
             type="bar"
-            [label]="'interface.time.by_day' | translate"
+            [label]="'interface.time.byDay' | translate"
             [tableLabel]="'interface.reports.table' | translate"
             [categories]="byDay().names"
             [series]="byDay().series"
             [format]="hours"
           />
         </ui-card>
-        <ui-card [heading]="'interface.time.by_person' | translate">
+        <ui-card [heading]="'interface.time.byPerson' | translate">
           <ul>
             @for (item of byPerson(); track item.person.id) {
               <li>
@@ -46,11 +46,11 @@
         <table uiTable striped>
           <thead>
             <tr>
-              <th scope="col">{{ 'interface.work_log.worked_on' | translate }}</th>
+              <th scope="col">{{ 'interface.workLog.workedOn' | translate }}</th>
               <th scope="col">{{ 'interface.time.person' | translate }}</th>
               <th scope="col">{{ 'interface.time.task' | translate }}</th>
-              <th scope="col">{{ 'interface.work_log.description' | translate }}</th>
-              <th scope="col">{{ 'interface.work_log.duration' | translate }}</th>
+              <th scope="col">{{ 'interface.workLog.description' | translate }}</th>
+              <th scope="col">{{ 'interface.workLog.duration' | translate }}</th>
             </tr>
           </thead>
           <tbody>
@@ -66,7 +66,7 @@
                 <td uiTableCell="text">
                   {{ item.entry.description }}
                   @if (item.entry.hidden) {
-                    <ui-badge>{{ 'interface.work_log.hidden' | translate }}</ui-badge>
+                    <ui-badge>{{ 'interface.workLog.hidden' | translate }}</ui-badge>
                   }
                 </td>
                 <td class="day">{{ item.entry.minutes | duration }}</td>
@@ -79,7 +79,7 @@
     <app-paginator [total]="report.entries.pagination.total" [paging]="paging" />
   } @else {
     <ui-empty-state [heading]="'interface.time.none' | translate">{{
-      'interface.time.none_hint' | translate
+      'interface.time.noneHint' | translate
     }}</ui-empty-state>
   }
 } @else if (resource.error()) {

@@ -27,24 +27,24 @@ function translated<T>(read: (translate: Translate) => T): () => Signal<T> {
 export const uiTexts: Provider[] = [
   provideUiComboboxTexts(
     translated(translate => ({
-      emptyText: translate('interface.basic.no_results'),
+      emptyText: translate('interface.basic.noResults'),
       removeLabel: translate('interface.basic.remove'),
     })),
   ),
   provideUiDatePanelTexts(
     translated(translate => ({
-      previousLabel: translate('interface.calendar.previous_month'),
-      nextLabel: translate('interface.calendar.next_month'),
+      previousLabel: translate('interface.calendar.previousMonth'),
+      nextLabel: translate('interface.calendar.nextMonth'),
     })),
   ),
   provideUiDialogTexts(translated(translate => ({ closeLabel: translate('interface.basic.close') }))),
   provideUiExpandableTextTexts(
     translated(translate => ({
-      moreLabel: translate('interface.basic.show_more'),
-      lessLabel: translate('interface.basic.show_less'),
+      moreLabel: translate('interface.basic.showMore'),
+      lessLabel: translate('interface.basic.showLess'),
     })),
   ),
-  provideUiFilterTexts(translated(translate => ({ emptyText: translate('interface.basic.no_results') }))),
+  provideUiFilterTexts(translated(translate => ({ emptyText: translate('interface.basic.noResults') }))),
   provideUiLoadMoreTexts(
     translated(translate => ({
       loadingLabel: translate('interface.basic.loading'),
@@ -54,19 +54,19 @@ export const uiTexts: Provider[] = [
   provideUiLoadingTexts(translated(translate => ({ label: translate('interface.basic.loading') }))),
   provideUiPaginationTexts(
     translated(translate => ({
-      previousLabel: translate('interface.paginator.previous_page'),
-      nextLabel: translate('interface.paginator.next_page'),
+      previousLabel: translate('interface.paginator.previousPage'),
+      nextLabel: translate('interface.paginator.nextPage'),
     })),
   ),
   provideUiPaginatorTexts(
     translated(translate => ({
-      firstLabel: translate('interface.paginator.first_page'),
-      previousLabel: translate('interface.paginator.previous_page'),
-      nextLabel: translate('interface.paginator.next_page'),
-      lastLabel: translate('interface.paginator.last_page'),
-      pageSizeLabel: translate('interface.paginator.items_per_page'),
+      firstLabel: translate('interface.paginator.firstPage'),
+      previousLabel: translate('interface.paginator.previousPage'),
+      nextLabel: translate('interface.paginator.nextPage'),
+      lastLabel: translate('interface.paginator.lastPage'),
+      pageSizeLabel: translate('interface.paginator.itemsPerPage'),
       pageText: (page: number, pageCount: number) =>
-        translate('interface.paginator.page_x_of_y', { page, amountPages: pageCount }),
+        translate('interface.paginator.pageXOfY', { page, amountPages: pageCount }),
     })),
   ),
   provideUiPreviewTexts(

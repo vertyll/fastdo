@@ -97,7 +97,7 @@ export class WorkLogForm {
       .pipe(finalize(() => this.saving.set(false)))
       .subscribe({
         next: () => {
-          this.messages.success('interface.work_log.saved');
+          this.messages.success('interface.workLog.saved');
           this.dialog.close(true);
         },
         error: (error: unknown) => showServerErrors(this.form, error),

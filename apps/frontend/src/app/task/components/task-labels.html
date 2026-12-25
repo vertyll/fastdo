@@ -2,9 +2,7 @@
   <button
     class="change"
     type="button"
-    [attr.aria-label]="
-      ('interface.task.type' | translate) + ': ' + ('interface.task.types.' + type().toLowerCase() | translate)
-    "
+    [attr.aria-label]="('interface.task.type' | translate) + ': ' + ('interface.task.types.' + type() | translate)"
     [uiMenuTrigger]="typeMenu"
   >
     <app-task-type named [type]="type()" />
@@ -27,32 +25,24 @@
     class="change"
     type="button"
     [attr.aria-label]="
-      ('interface.task.priority' | translate) +
-      ': ' +
-      ('interface.task.priorities.' + priority().toLowerCase() | translate)
+      ('interface.task.priority' | translate) + ': ' + ('interface.task.priorities.' + priority() | translate)
     "
     [uiMenuTrigger]="priorityMenu"
   >
-    <ui-badge [tone]="tones[priority()]">{{
-      'interface.task.priorities.' + priority().toLowerCase() | translate
-    }}</ui-badge>
+    <ui-badge [tone]="tones[priority()]">{{ 'interface.task.priorities.' + priority() | translate }}</ui-badge>
     <ng-icon name="heroChevronDown" size="14" />
   </button>
   <ng-template #priorityMenu>
     <ui-menu>
       @for (choice of priorities; track choice) {
         <button uiMenuItem type="button" [checked]="choice === priority()" (activated)="changePriority(choice)">
-          <ui-badge [tone]="tones[choice]">{{
-            'interface.task.priorities.' + choice.toLowerCase() | translate
-          }}</ui-badge>
+          <ui-badge [tone]="tones[choice]">{{ 'interface.task.priorities.' + choice | translate }}</ui-badge>
         </button>
       }
     </ui-menu>
   </ng-template>
 } @else {
-  <ui-badge [tone]="tones[priority()]">{{
-    'interface.task.priorities.' + priority().toLowerCase() | translate
-  }}</ui-badge>
+  <ui-badge [tone]="tones[priority()]">{{ 'interface.task.priorities.' + priority() | translate }}</ui-badge>
 }
 @if (plans() && everything().length) {
   <ui-popover [label]="'interface.task.categories' | translate" [open]="open()" (openChange)="handleOpen($event)">
@@ -60,7 +50,7 @@
       @for (category of shown(); track category.id) {
         <app-color-label [color]="category.color">{{ category.name }}</app-color-label>
       } @empty {
-        <span class="none">{{ 'interface.task.add_category' | translate }}</span>
+        <span class="none">{{ 'interface.task.addCategory' | translate }}</span>
       }
       <ng-icon name="heroChevronDown" size="14" />
     </button>
@@ -81,7 +71,7 @@
             </label>
           </li>
         } @empty {
-          <li class="none">{{ 'interface.basic.no_results' | translate }}</li>
+          <li class="none">{{ 'interface.basic.noResults' | translate }}</li>
         }
       </ul>
     </ui-scroll-area>

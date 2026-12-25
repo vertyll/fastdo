@@ -13,9 +13,7 @@
   @if (item.statusName) {
     <app-color-label [color]="item.statusColor">{{ item.statusName }}</app-color-label>
   }
-  <ui-badge [tone]="tones[item.priority]">{{
-    'interface.task.priorities.' + item.priority.toLowerCase() | translate
-  }}</ui-badge>
+  <ui-badge [tone]="tones[item.priority]">{{ 'interface.task.priorities.' + item.priority | translate }}</ui-badge>
   @if (item.dueDate) {
     <span [class.overdue]="overdue()">{{ item.dueDate | appDate: 'shortDay' }}</span>
   }

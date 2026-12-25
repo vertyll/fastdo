@@ -44,8 +44,8 @@ export class NotificationSettingsPage {
   protected readonly state = inject(NotificationState);
   protected readonly saving = signal(false);
   protected readonly channels = [
-    { key: 'app', label: 'interface.notifications.in_app' },
-    { key: 'email', label: 'interface.notifications.by_email' },
+    { key: 'app', label: 'interface.notifications.inApp' },
+    { key: 'email', label: 'interface.notifications.byEmail' },
   ] as const;
 
   /** The channels of each type, filled in anew whenever the settings of the server are. */
@@ -103,7 +103,7 @@ export class NotificationSettingsPage {
         emailEnabledTypes: chosen.filter(([, { app, email }]) => app && email).map(([type]) => type),
       })
       .pipe(finalize(() => this.saving.set(false)))
-      .subscribe({ next: () => this.messages.success('interface.notifications.settings_updated'), error: () => {} });
+      .subscribe({ next: () => this.messages.success('interface.notifications.settingsUpdated'), error: () => {} });
   }
 
   // News that is off in the application is not sent by email either.

@@ -6,7 +6,7 @@ const refused = (params: object): HttpErrorResponse =>
 
 describe('rejectionsOf', () => {
   it('is what is wrong with each row, when the back end names them', () => {
-    const rejections = [{ row: 3, key: 'task.title', language: null, code: 'translation.key.not_found', params: {} }];
+    const rejections = [{ row: 3, key: 'task.title', language: null, code: 'translation.key.notFound', params: {} }];
 
     expect(rejectionsOf(refused({ count: 1, rejections }))).toEqual(rejections);
     expect(rejectionsOf(refused({ expected: 'key, service' }))).toEqual([]);

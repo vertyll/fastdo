@@ -12,6 +12,6 @@ export class EstimatePipe implements PipeTransform {
   public transform(amount: number, unit: EstimationUnitEnum): string {
     return unit === EstimationUnitEnum.TIME
       ? formatDuration(amount)
-      : this.translate.instant('interface.task.points_short', { points: amount });
+      : this.translate.instant('interface.task.pointsShort', { points: amount });
   }
 }

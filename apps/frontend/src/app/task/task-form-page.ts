@@ -123,22 +123,20 @@ export class TaskFormPage {
   protected readonly priorities = computed(() =>
     translatedOptions(this.translate, 'interface.task.priorities', Object.values(TaskPriorityEnum)),
   );
-  protected readonly statuses = computed(() => this.withNothing('interface.project.no_status', this.space.statuses()));
+  protected readonly statuses = computed(() => this.withNothing('interface.project.noStatus', this.space.statuses()));
   protected readonly categories = computed(() =>
     this.space.categories().map(({ id, name }) => ({ value: id, label: name })),
   );
-  protected readonly epics = computed(() =>
-    this.withNothing('interface.task.no_epic', this.loaded()?.plan.epics ?? []),
-  );
+  protected readonly epics = computed(() => this.withNothing('interface.task.noEpic', this.loaded()?.plan.epics ?? []));
   protected readonly accessRoles = computed(() =>
-    this.withNothing('interface.task.no_access_role', this.loaded()?.roles ?? []),
+    this.withNothing('interface.task.noAccessRole', this.loaded()?.roles ?? []),
   );
 
   /** Open sprints, and the one the task is in though it has ended. */
   protected readonly sprints = computed(() => {
     const { plan, details } = this.loaded() ?? {};
     return this.withNothing(
-      'interface.task.no_sprint',
+      'interface.task.noSprint',
       (plan?.sprints ?? []).filter(
         ({ id, state }) => state !== SprintStateEnum.COMPLETED || id === details?.task.sprintId,
       ),

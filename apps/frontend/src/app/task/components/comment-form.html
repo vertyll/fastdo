@@ -1,6 +1,6 @@
 <form #directive="ngForm" [formGroup]="form" (ngSubmit)="save(directive)">
   <ui-field
-    [label]="(comment() ? 'interface.task.edit_comment' : 'interface.task.add_comment') | translate"
+    [label]="(comment() ? 'interface.task.editComment' : 'interface.task.addComment') | translate"
     [error]="(form.controls.content | fieldError) ?? (form.controls.attachmentIds | fieldError)"
   >
     <textarea uiInput required rows="3" formControlName="content"></textarea>
@@ -11,7 +11,7 @@
       <ui-select
         class="visibility"
         formControlName="visibility"
-        [label]="'interface.task.comment_visibility' | translate"
+        [label]="'interface.task.commentVisibility' | translate"
         [options]="visibilities()"
       />
     }
@@ -21,7 +21,7 @@
       </button>
     }
     <button uiButton type="submit" [loading]="saving()">
-      {{ (comment() ? 'interface.basic.save' : 'interface.task.add_comment') | translate }}
+      {{ (comment() ? 'interface.basic.save' : 'interface.task.addComment') | translate }}
     </button>
   </div>
 </form>

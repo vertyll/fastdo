@@ -1,10 +1,10 @@
 <ui-page-header [heading]="'interface.admin.users' | translate">{{
-  'interface.admin.users_hint' | translate
+  'interface.admin.usersHint' | translate
 }}</ui-page-header>
 <ui-filter-bar>
   <app-search-field
     uiFilterSearch
-    [label]="'interface.admin.search_users' | translate"
+    [label]="'interface.admin.searchUsers' | translate"
     [query]="find()"
     (queryChange)="search($event)"
   />
@@ -19,7 +19,7 @@
             <tr>
               <th scope="col">{{ 'interface.admin.user' | translate }}</th>
               <th scope="col">{{ 'interface.auth.email' | translate }}</th>
-              <th scope="col">{{ 'interface.session_info.roles' | translate }}</th>
+              <th scope="col">{{ 'interface.sessionInfo.roles' | translate }}</th>
               <th scope="col" uiTableCell="actions">{{ 'interface.basic.actions' | translate }}</th>
             </tr>
           </thead>
@@ -33,14 +33,14 @@
                     @for (role of user.roles; track role) {
                       <ui-badge>{{ role }}</ui-badge>
                     } @empty {
-                      {{ 'interface.admin.user_holds_no_role' | translate }}
+                      {{ 'interface.admin.userHoldsNoRole' | translate }}
                     }
                   </span>
                 </td>
                 <td uiTableCell="actions">
                   <ui-table-actions>
                     <button uiButton type="button" appearance="text" (click)="editRoles(user)">
-                      {{ 'interface.admin.manage_roles' | translate }}
+                      {{ 'interface.admin.manageRoles' | translate }}
                     </button>
                   </ui-table-actions>
                 </td>
@@ -52,8 +52,8 @@
     </ui-loading>
     <app-paginator [total]="total()" [paging]="paging" />
   } @else {
-    <ui-empty-state [heading]="'interface.admin.no_users' | translate">{{
-      'interface.filters.change_hint' | translate
+    <ui-empty-state [heading]="'interface.admin.noUsers' | translate">{{
+      'interface.filters.changeHint' | translate
     }}</ui-empty-state>
   }
 } @else if (resource.error()) {

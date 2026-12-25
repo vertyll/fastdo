@@ -65,7 +65,7 @@ export class ImageField implements ControlValueAccessor, Validator {
   }
 
   public validate(): ValidationErrors | null {
-    return this.uploading() ? { uploading: 'interface.file.still_uploading' } : null;
+    return this.uploading() ? { uploading: 'interface.file.stillUploading' } : null;
   }
 
   public registerOnValidatorChange(changed: () => void): void {
@@ -100,7 +100,7 @@ export class ImageField implements ControlValueAccessor, Validator {
             this.change(step.stored.id);
           }
         },
-        error: () => this.messages.error('interface.file.upload_failed', { name: file.name }),
+        error: () => this.messages.error('interface.file.uploadFailed', { name: file.name }),
       });
   }
 

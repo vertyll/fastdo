@@ -27,8 +27,8 @@
           iconOnly
           type="button"
           appearance="text"
-          [attr.aria-label]="'interface.notifications.mark_all_read' | translate"
-          [uiTooltip]="'interface.notifications.mark_all_read' | translate"
+          [attr.aria-label]="'interface.notifications.markAllRead' | translate"
+          [uiTooltip]="'interface.notifications.markAllRead' | translate"
           [disabled]="!unread()"
           (click)="markAllAsRead()"
         >
@@ -39,8 +39,8 @@
           iconOnly
           type="button"
           appearance="text"
-          [attr.aria-label]="'interface.notifications.clear_all' | translate"
-          [uiTooltip]="'interface.notifications.clear_all' | translate"
+          [attr.aria-label]="'interface.notifications.clearAll' | translate"
+          [uiTooltip]="'interface.notifications.clearAll' | translate"
           [disabled]="!notifications().length"
           (click)="clearAll()"
         >
@@ -84,7 +84,7 @@
                 {{ 'interface.notifications.details' | translate }}
               </button>
               <button uiMenuItem type="button" [disabled]="notification.isRead" (activated)="markAsRead(notification)">
-                {{ 'interface.notifications.mark_as_read' | translate }}
+                {{ 'interface.notifications.markAsRead' | translate }}
               </button>
               <button uiMenuItem type="button" tone="danger" (activated)="dismiss(notification)">
                 {{ 'interface.notifications.dismiss' | translate }}
@@ -93,7 +93,7 @@
           </ng-template>
         </li>
       } @empty {
-        <li class="none">{{ 'interface.notifications.no_notifications' | translate }}</li>
+        <li class="none">{{ 'interface.notifications.noNotifications' | translate }}</li>
       }
     </ul>
     <a uiButton appearance="text" routerLink="/notification-settings" (click)="open.set(false)">

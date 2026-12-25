@@ -1,5 +1,5 @@
 <a class="skip" href="#content" (click)="$event.preventDefault(); content.focus()">
-  {{ 'interface.navbar.skip_to_content' | translate }}
+  {{ 'interface.navbar.skipToContent' | translate }}
 </a>
 <div class="app">
   @if (signedIn()) {
@@ -12,7 +12,7 @@
       [(collapsed)]="collapsed"
       [(width)]="width"
     >
-      <a uiSideBarHead routerLink="/dashboard"><svg appLogoSymbol></svg>{{ 'interface.basic.app_name' | translate }}</a>
+      <a uiSideBarHead routerLink="/dashboard"><svg appLogoSymbol></svg>{{ 'interface.basic.appName' | translate }}</a>
       @for (place of module()?.places; track place.path) {
         <a
           uiSideBarItem
@@ -74,7 +74,7 @@
         </ng-container>
       } @else {
         <button uiButton uiTopBarEnd type="button" (click)="signIn()">
-          {{ 'interface.auth.sign_in_with_keycloak' | translate }}
+          {{ 'interface.auth.signInWithKeycloak' | translate }}
         </button>
       }
     </header>

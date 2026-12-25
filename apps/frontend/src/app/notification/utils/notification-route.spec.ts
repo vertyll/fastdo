@@ -7,7 +7,7 @@ function notification(changes: Partial<NotificationDto>): NotificationDto {
   return {
     id: 'n1',
     type: NotificationTypeEnum.TASK_ASSIGNED,
-    messageKey: 'notification.task_assigned',
+    messageKey: 'notification.taskAssigned',
     params: {},
     projectId: 'p1',
     subjectId: 't1',

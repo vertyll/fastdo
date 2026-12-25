@@ -149,8 +149,8 @@ export class ProjectMembers {
     const name = member.displayName || member.email;
     if (
       await this.confirmations.destructive(
-        'interface.project.remove_member',
-        'interface.project.remove_member_text',
+        'interface.project.removeMember',
+        'interface.project.removeMemberText',
         { name },
         'interface.basic.remove',
       )
@@ -158,7 +158,7 @@ export class ProjectMembers {
       this.api
         .removeMember(member)
         .pipe(finalize(() => this.space.reload()))
-        .subscribe({ next: () => this.messages.success('interface.project.member_removed'), error: () => {} });
+        .subscribe({ next: () => this.messages.success('interface.project.memberRemoved'), error: () => {} });
     }
   }
 
@@ -189,13 +189,13 @@ export class ProjectMembers {
       this.api
         .changeMemberRole(member, roleId)
         .pipe(finalize(() => this.space.reload()))
-        .subscribe({ next: () => this.messages.success('interface.project.role_changed'), error: () => {} });
+        .subscribe({ next: () => this.messages.success('interface.project.roleChanged'), error: () => {} });
     }
   }
 
   private newcomer({ value }: AbstractControl<string>): ValidationErrors | null {
     const email = value.trim().toLowerCase();
     const member = this.space.members().some(known => known.email.toLowerCase() === email);
-    return member ? { member: 'interface.project.already_member' } : null;
+    return member ? { member: 'interface.project.alreadyMember' } : null;
   }
 }

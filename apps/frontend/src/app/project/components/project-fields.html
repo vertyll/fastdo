@@ -15,7 +15,7 @@
         <ui-select
           formControlName="typeId"
           [options]="typeOptions()"
-          [placeholder]="'interface.project.choose_type' | translate"
+          [placeholder]="'interface.project.chooseType' | translate"
         />
       </ui-field>
       <ui-field
@@ -26,33 +26,33 @@
         <textarea uiInput resize="vertical" rows="4" formControlName="description"></textarea>
       </ui-field>
       <ui-field
-        [label]="'interface.project.estimation_unit' | translate"
-        [hint]="'interface.project.estimation_unit_hint' | translate"
+        [label]="'interface.project.estimationUnit' | translate"
+        [hint]="'interface.project.estimationUnitHint' | translate"
         [error]="form().controls.estimationUnit | fieldError"
       >
         <ui-select formControlName="estimationUnit" [options]="units()" />
       </ui-field>
-      <label uiChoice uiFormWide [description]="'interface.project.hidden_work_log_hint' | translate">
+      <label uiChoice uiFormWide [description]="'interface.project.hiddenWorkLogHint' | translate">
         <input type="checkbox" uiSwitch formControlName="hiddenWorkLogEnabled" />{{
-          'interface.project.hidden_work_log' | translate
+          'interface.project.hiddenWorkLog' | translate
         }}
       </label>
-      <label uiChoice uiFormWide [description]="'interface.project.work_log_description_hint' | translate">
+      <label uiChoice uiFormWide [description]="'interface.project.workLogDescriptionHint' | translate">
         <input type="checkbox" uiSwitch formControlName="workLogDescriptionRequired" />{{
-          'interface.project.work_log_description' | translate
+          'interface.project.workLogDescription' | translate
         }}
       </label>
     </ui-form-grid>
   </ui-form-section>
   <ui-form-section
     [heading]="'interface.project.statuses' | translate"
-    [hint]="'interface.project.statuses_hint' | translate"
+    [hint]="'interface.project.statusesHint' | translate"
   >
     <app-label-list [statuses]="form().controls.statuses" />
   </ui-form-section>
   <ui-form-section
     [heading]="'interface.project.categories' | translate"
-    [hint]="'interface.project.categories_hint' | translate"
+    [hint]="'interface.project.categoriesHint' | translate"
   >
     <app-label-list [categories]="form().controls.categories" />
   </ui-form-section>

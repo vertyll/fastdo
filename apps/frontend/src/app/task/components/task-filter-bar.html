@@ -24,7 +24,7 @@
   <ui-filter
     [label]="'interface.task.assignees' | translate"
     [clearLabel]="'interface.filters.anybody' | translate"
-    [searchLabel]="'interface.filters.find_person' | translate"
+    [searchLabel]="'interface.filters.findPerson' | translate"
     [options]="people()"
     [value]="chosen.assignees()"
     (valueChange)="chosen.assignees.set($event)"
@@ -41,13 +41,13 @@
   }
   <ui-filter
     single
-    [label]="'interface.task.due_date' | translate"
+    [label]="'interface.task.dueDate' | translate"
     [clearLabel]="'interface.filters.any' | translate"
     [options]="due()"
     [value]="chosen.overdue() ? [chosen.overdue()] : []"
     (valueChange)="chosen.overdue.set($event[0] ?? '')"
   />
   <button uiButton type="button" appearance="text" [disabled]="!chosen.narrowed()" (click)="chosen.clear()">
-    {{ 'interface.filters.clear_filters' | translate }}
+    {{ 'interface.filters.clearFilters' | translate }}
   </button>
 </ui-filter-bar>

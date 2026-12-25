@@ -41,7 +41,7 @@ describe('TaskLabels', () => {
   it('changes the priority and sends the rest of the task as it was', () => {
     render(true).querySelectorAll<HTMLButtonElement>('button')[1]?.click();
     [...document.querySelectorAll<HTMLButtonElement>('[uiMenuItem]')]
-      .find(item => item.textContent.includes('priorities.low'))
+      .find(item => item.textContent.includes('priorities.LOW'))
       ?.click();
 
     const { request } = TestBed.inject(HttpTestingController).expectOne(({ url }) => url.endsWith('/tasks/t1'));

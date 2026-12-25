@@ -27,7 +27,7 @@ export const NAV_MODULES: readonly NavModule[] = [
       { path: '/dashboard', label: 'interface.navbar.dashboard', icon: 'heroSquares2x2' },
       { path: '/projects', label: 'interface.navbar.projects', icon: 'heroClipboardDocumentList' },
     ],
-    actions: [{ path: '/projects/new', label: 'interface.project.add_project', icon: 'heroPlus' }],
+    actions: [{ path: '/projects/new', label: 'interface.project.addProject', icon: 'heroPlus' }],
   },
   {
     label: 'interface.navbar.admin',

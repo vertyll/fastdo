@@ -14,7 +14,7 @@
               }
             </span>
             @if (comment.visibility === team) {
-              <ui-badge>{{ 'interface.task.comment_visibilities.team' | translate }}</ui-badge>
+              <ui-badge>{{ 'interface.task.commentVisibilities.TEAM' | translate }}</ui-badge>
             }
           </span>
           @if ((own && writes()) || plans()) {
@@ -23,7 +23,7 @@
               iconOnly
               type="button"
               appearance="text"
-              [attr.aria-label]="'interface.task.comment_actions' | translate"
+              [attr.aria-label]="'interface.task.commentActions' | translate"
               [uiMenuTrigger]="actions"
             >
               <ng-icon name="heroEllipsisVertical" size="18" />
@@ -59,7 +59,7 @@
       </div>
     </li>
   } @empty {
-    <li class="muted">{{ 'interface.task.no_comments' | translate }}</li>
+    <li class="muted">{{ 'interface.task.noComments' | translate }}</li>
   }
 </ul>
 @if (writes()) {

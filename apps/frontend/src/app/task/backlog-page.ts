@@ -156,7 +156,7 @@ export class BacklogPage {
         next: ({ version }) => {
           this.patch(task.id, { version });
           if (sprintId !== task.sprintId) {
-            this.messages.success('interface.sprint.task_moved', { name: this.nameOf(target.id) });
+            this.messages.success('interface.sprint.taskMoved', { name: this.nameOf(target.id) });
           }
         },
         error: () => this.backlog.reload(),
@@ -198,7 +198,7 @@ export class BacklogPage {
 
   protected async remove(sprint: Sprint): Promise<void> {
     if (
-      await this.confirmations.destructive('interface.sprint.delete', 'interface.sprint.delete_text', {
+      await this.confirmations.destructive('interface.sprint.delete', 'interface.sprint.deleteText', {
         name: sprint.name,
       })
     ) {

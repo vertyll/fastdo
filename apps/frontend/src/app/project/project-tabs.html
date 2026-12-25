@@ -12,7 +12,7 @@
     {{ project.description }}
     @if (space.plans()) {
       <a uiButton uiPageActions [routerLink]="['/projects', project.id, 'tasks', 'new']">
-        <ng-icon name="heroPlus" size="18" />{{ 'interface.task.add_task' | translate }}
+        <ng-icon name="heroPlus" size="18" />{{ 'interface.task.addTask' | translate }}
       </a>
     }
     <nav uiNavBar uiPageBelow [attr.aria-label]="'interface.project.pages' | translate">
@@ -27,7 +27,7 @@
 @if (seesTasks() || edits()) {
   <router-outlet />
 } @else {
-  <ui-empty-state [heading]="'interface.project.no_access' | translate">{{
-    'interface.project.no_access_hint' | translate
+  <ui-empty-state [heading]="'interface.project.noAccess' | translate">{{
+    'interface.project.noAccessHint' | translate
   }}</ui-empty-state>
 }

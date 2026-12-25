@@ -1,13 +1,13 @@
 @if (space.plans() || task().assignees.length) {
   <ui-popover
-    [label]="'interface.task.assignees_of' | translate: { name: task().name }"
+    [label]="'interface.task.assigneesOf' | translate: { name: task().name }"
     [open]="open()"
     (openChange)="handleOpen($event)"
   >
     <button
       uiPopoverTrigger
       type="button"
-      [attr.aria-label]="'interface.task.assignees_of' | translate: { name: task().name }"
+      [attr.aria-label]="'interface.task.assigneesOf' | translate: { name: task().name }"
     >
       @if (shown().length) {
         <app-people [people]="shown()" />
@@ -17,7 +17,7 @@
     </button>
     @if (space.plans()) {
       <app-search-field
-        [label]="'interface.filters.find_person' | translate"
+        [label]="'interface.filters.findPerson' | translate"
         [query]="find()"
         (queryChange)="find.set($event)"
       />
@@ -42,7 +42,7 @@
             }
           </li>
         } @empty {
-          <li class="muted">{{ 'interface.basic.no_results' | translate }}</li>
+          <li class="muted">{{ 'interface.basic.noResults' | translate }}</li>
         }
       </ul>
     </ui-scroll-area>

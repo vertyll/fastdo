@@ -15,7 +15,7 @@ What follows from that, and is worth knowing before changing anything in `src/ap
   hands the token over in the same header of `GET /auth/session`; `csrfInterceptor` keeps the latest one in memory and
   adds it to every `POST`, `PUT`, `PATCH` and `DELETE` to `environment.apiUrl`, and to nothing else. A write made
   before any token arrived, because that first call failed, asks `GET /auth/session` for one first. A write the gateway
-  refuses with `common.csrf_token_invalid`, a token gone stale, is sent once more with a fresh one; writes refused
+  refuses with `common.csrfTokenInvalid`, a token gone stale, is sent once more with a fresh one; writes refused
   together share one fetch, and a second refusal reaches `errorInterceptor` like any other error. The interceptor sits
   after `errorInterceptor`, so a refusal the retry fixes is never shown. Angular's own
   XSRF support does not fit: it reads the token from a cookie and sends it to relative URLs only, while the gateway is

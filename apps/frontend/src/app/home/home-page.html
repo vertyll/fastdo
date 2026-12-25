@@ -1,7 +1,7 @@
 <div class="lead">
   <h1 uiHeading size="display">{{ 'interface.home.title' | translate }}</h1>
   <p uiText size="lead" tone="muted">{{ 'interface.home.lead' | translate }}</p>
-  <button uiButton type="button" (click)="signIn()">{{ 'interface.auth.sign_in_with_keycloak' | translate }}</button>
+  <button uiButton type="button" (click)="signIn()">{{ 'interface.auth.signInWithKeycloak' | translate }}</button>
 </div>
 <ui-grid [columns]="4" minColumnWidth="14rem">
   @for (feature of features; track feature.key) {

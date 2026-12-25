@@ -1,15 +1,15 @@
 <ui-form-section
   [heading]="'interface.project.members' | translate"
-  [hint]="'interface.project.members_hint' | translate"
+  [hint]="'interface.project.membersHint' | translate"
 >
   @if (space.members().length > few) {
     <div class="find">
       <app-search-field
-        [label]="'interface.filters.find_person' | translate"
+        [label]="'interface.filters.findPerson' | translate"
         [query]="query()"
         (queryChange)="search($event)"
       />
-      <span role="status">{{ 'interface.project.members_count' | translate: { count: found().length } }}</span>
+      <span role="status">{{ 'interface.project.membersCount' | translate: { count: found().length } }}</span>
     </div>
   }
   <ui-scroll-area framed [label]="'interface.project.members' | translate">
@@ -24,7 +24,7 @@
             <ng-container ngProjectAs="[uiListEnd]">
               <ui-select
                 class="role"
-                [label]="'interface.project.role_of' | translate: { name }"
+                [label]="'interface.project.roleOf' | translate: { name }"
                 [options]="roleOptions()"
                 [formControl]="roleOf(member)"
               />
@@ -33,7 +33,7 @@
                 iconOnly
                 type="button"
                 appearance="text"
-                [attr.aria-label]="'interface.project.remove_member_of' | translate: { name }"
+                [attr.aria-label]="'interface.project.removeMemberOf' | translate: { name }"
                 (click)="remove(member)"
               >
                 <ng-icon name="heroTrash" size="18" />
@@ -45,7 +45,7 @@
         </ui-list-item>
       } @empty {
         <ui-list-item
-          ><span uiListNote>{{ 'interface.basic.no_results' | translate }}</span></ui-list-item
+          ><span uiListNote>{{ 'interface.basic.noResults' | translate }}</span></ui-list-item
         >
       }
     </ui-list>
@@ -55,7 +55,7 @@
     <form #invitation #directive="ngForm" [formGroup]="form" (ngSubmit)="invite(directive)">
       <ui-field
         class="email"
-        [label]="'interface.project.invite_email' | translate"
+        [label]="'interface.project.inviteEmail' | translate"
         [error]="form.controls.email | fieldError"
       >
         <input uiInput required type="email" autocomplete="off" formControlName="email" />
@@ -64,7 +64,7 @@
         <ui-select
           formControlName="roleId"
           [options]="roleOptions()"
-          [placeholder]="'interface.project.choose_role' | translate"
+          [placeholder]="'interface.project.chooseRole' | translate"
         />
       </ui-field>
       <button uiButton type="submit" appearance="outlined" [loading]="sending()">

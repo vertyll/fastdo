@@ -6,7 +6,7 @@
         >#{{ link.task.number }} {{ link.task.name }}</a
       >
       <span uiListNote>{{
-        'interface.task.link_types.' + link.type.toLowerCase() + (link.outward ? '.outward' : '.inward') | translate
+        'interface.task.linkTypes.' + link.type + (link.outward ? '.outward' : '.inward') | translate
       }}</span>
       @if (plans()) {
         <button
@@ -15,7 +15,7 @@
           iconOnly
           type="button"
           appearance="text"
-          [attr.aria-label]="'interface.task.remove_link' | translate: { name: link.task.name }"
+          [attr.aria-label]="'interface.task.removeLink' | translate: { name: link.task.name }"
           (click)="remove(link)"
         >
           <ng-icon name="heroXMark" size="18" />
@@ -24,12 +24,12 @@
     </ui-list-item>
   } @empty {
     <ui-list-item
-      ><span uiListNote>{{ 'interface.task.no_links' | translate }}</span></ui-list-item
+      ><span uiListNote>{{ 'interface.task.noLinks' | translate }}</span></ui-list-item
     >
   }
 </ui-list>
 @if (plans()) {
   <button uiButton type="button" appearance="outlined" (click)="add()">
-    {{ 'interface.task.add_link' | translate }}
+    {{ 'interface.task.addLink' | translate }}
   </button>
 }

@@ -105,7 +105,7 @@ describe('csrfInterceptor', () => {
     receiveToken('stale');
     const outcome = outcomeOf(http.post(TASKS, {}));
 
-    refuse(backend.expectOne(TASKS), 'common.csrf_token_invalid');
+    refuse(backend.expectOne(TASKS), 'common.csrfTokenInvalid');
     handOver(backend.expectOne(SESSION), 'fresh');
     const retried = backend.expectOne(TASKS);
     expect(retried.request.headers.get(HEADER)).toBe('fresh');
@@ -118,9 +118,9 @@ describe('csrfInterceptor', () => {
     receiveToken('stale');
     const outcome = outcomeOf(http.post(TASKS, {}));
 
-    refuse(backend.expectOne(TASKS), 'common.csrf_token_invalid');
+    refuse(backend.expectOne(TASKS), 'common.csrfTokenInvalid');
     handOver(backend.expectOne(SESSION), 'fresh');
-    refuse(backend.expectOne(TASKS), 'common.csrf_token_invalid');
+    refuse(backend.expectOne(TASKS), 'common.csrfTokenInvalid');
 
     backend.expectNone(SESSION);
     expect(outcome.error?.status).toBe(403);
@@ -130,21 +130,21 @@ describe('csrfInterceptor', () => {
     receiveToken('stale');
     const outcome = outcomeOf(http.post(TASKS, {}));
 
-    refuse(backend.expectOne(TASKS), 'common.csrf_token_invalid');
+    refuse(backend.expectOne(TASKS), 'common.csrfTokenInvalid');
     backend.expectOne(SESSION).flush(null, { status: 503, statusText: 'Service Unavailable' });
 
     backend.expectNone(TASKS);
-    expect(outcome.error?.error.code).toBe('common.csrf_token_invalid');
+    expect(outcome.error?.error.code).toBe('common.csrfTokenInvalid');
   });
 
   it('does not retry a write refused for another reason', () => {
     receiveToken('issued');
     const outcome = outcomeOf(http.post(TASKS, {}));
 
-    refuse(backend.expectOne(TASKS), 'common.access_denied');
+    refuse(backend.expectOne(TASKS), 'common.accessDenied');
 
     backend.expectNone(SESSION);
-    expect(outcome.error?.error.code).toBe('common.access_denied');
+    expect(outcome.error?.error.code).toBe('common.accessDenied');
   });
 
   it('shares one refresh between writes refused together', () => {
@@ -153,8 +153,8 @@ describe('csrfInterceptor', () => {
     http.post(TASKS, { title: 'b' }).subscribe();
     const [first, second] = backend.match(TASKS);
 
-    refuse(first, 'common.csrf_token_invalid');
-    refuse(second, 'common.csrf_token_invalid');
+    refuse(first, 'common.csrfTokenInvalid');
+    refuse(second, 'common.csrfTokenInvalid');
     handOver(backend.expectOne(SESSION), 'fresh');
 
     const retried = backend.match(TASKS);
@@ -167,9 +167,9 @@ describe('csrfInterceptor', () => {
     http.post(TASKS, { title: 'b' }).subscribe();
     const [first, second] = backend.match(TASKS);
 
-    refuse(first, 'common.csrf_token_invalid');
+    refuse(first, 'common.csrfTokenInvalid');
     handOver(backend.expectOne(SESSION), 'fresh');
-    refuse(second, 'common.csrf_token_invalid');
+    refuse(second, 'common.csrfTokenInvalid');
 
     backend.expectNone(SESSION);
     const retried = backend.match(TASKS);

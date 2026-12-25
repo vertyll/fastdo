@@ -67,8 +67,8 @@ export class TranslationText {
   protected readonly changed = computed(() => this.typed() !== this.current());
   protected readonly hint = computed(() =>
     this.default()
-      ? this.translate.instant('interface.admin.default_is', { text: this.default() })
-      : this.translate.instant('interface.admin.no_default'),
+      ? this.translate.instant('interface.admin.defaultIs', { text: this.default() })
+      : this.translate.instant('interface.admin.noDefault'),
   );
 
   constructor() {
@@ -94,7 +94,7 @@ export class TranslationText {
   }
 
   protected restore(): void {
-    const done = this.default() ? 'interface.admin.default_restored' : 'interface.admin.translation_removed';
+    const done = this.default() ? 'interface.admin.defaultRestored' : 'interface.admin.translationRemoved';
     this.keep(this.api.clearOverride(this.key(), this.language()), this.restoring, done);
   }
 
@@ -104,7 +104,7 @@ export class TranslationText {
 
   private override(text: string, busy: WritableSignal<boolean>): void {
     const change = this.api.override(this.key(), this.language(), text, this.value()?.version ?? null);
-    this.keep(change, busy, 'interface.admin.translation_saved');
+    this.keep(change, busy, 'interface.admin.translationSaved');
   }
 
   private keep(change: Observable<TranslationValue>, busy: WritableSignal<boolean>, done: string): void {
@@ -125,11 +125,11 @@ export class TranslationText {
     }
     const pattern = IcuPattern.parse(value, this.language());
     if (!pattern) {
-      return { pattern: 'interface.admin.invalid_pattern' };
+      return { pattern: 'interface.admin.invalidPattern' };
     }
     const forms = pattern.requiredPluralForms();
     if (forms) {
-      return { forms: { key: 'interface.admin.plural_forms', params: { forms } } satisfies OwnError };
+      return { forms: { key: 'interface.admin.pluralForms', params: { forms } } satisfies OwnError };
     }
     const names = [...pattern.arguments()]
       .filter(name => !this.knownArguments().has(name))
@@ -137,7 +137,7 @@ export class TranslationText {
       .map(name => `{${name}}`)
       .join(', ');
     return names
-      ? { unknown: { key: 'interface.admin.unknown_placeholders', params: { names } } satisfies OwnError }
+      ? { unknown: { key: 'interface.admin.unknownPlaceholders', params: { names } } satisfies OwnError }
       : null;
   }
 }
