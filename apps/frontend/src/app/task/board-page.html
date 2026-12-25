@@ -1,29 +1,29 @@
 @if (loaded(); as page) {
-  <ui-page-header [level]="2" [heading]="sprint()?.name ?? ('Board.title' | translate)">
+  <ui-page-header [level]="2" [heading]="sprint()?.name ?? ('interface.board.title' | translate)">
     @if (page.sprint; as running) {
       {{ running.startsOn | appDate }} – {{ running.endsOn | appDate }}
       @if (running.goal) {
         · {{ running.goal }}
       }
     } @else {
-      {{ 'Board.withoutSprint' | translate }}
+      {{ 'interface.board.without_sprint' | translate }}
     }
     @if (page.sprint && space.plans()) {
       <button uiButton uiPageActions type="button" appearance="outlined" (click)="completeSprint()">
-        {{ 'Sprint.complete' | translate }}
+        {{ 'interface.sprint.complete' | translate }}
       </button>
     }
   </ui-page-header>
   <app-task-filters [filters]="filters" [tasks]="tasks()" />
   @if (page.cut) {
-    <ui-alert tone="warning">{{ 'Board.cut' | translate: { count: page.items.length } }}</ui-alert>
+    <ui-alert tone="warning">{{ 'interface.board.cut' | translate: { count: page.items.length } }}</ui-alert>
   }
   @if (space.statuses().length) {
     <ui-loading [active]="board.isLoading()">
-      <ui-scroll-area growToFit [label]="'Board.title' | translate">
+      <ui-scroll-area growToFit [label]="'interface.board.title' | translate">
         <div class="board" uiSortableGroup>
           @for (column of columns(); track column.id) {
-            @let name = column.name || ('Project.noStatus' | translate);
+            @let name = column.name || ('interface.project.no_status' | translate);
             <section class="column">
               <h3>
                 <app-color-label [color]="column.color">{{ name }}</app-color-label>
@@ -45,7 +45,7 @@
                       @if (space.plans()) {
                         <button
                           uiSortableHandle
-                          [attr.aria-label]="'Board.move' | translate: { name: task.name }"
+                          [attr.aria-label]="'interface.board.move' | translate: { name: task.name }"
                         ></button>
                       }
                     </app-task-card>
@@ -58,10 +58,10 @@
       </ui-scroll-area>
     </ui-loading>
   } @else {
-    <ui-empty-state [heading]="'Board.noStatuses' | translate">
-      {{ 'Board.noStatusesHint' | translate }}
+    <ui-empty-state [heading]="'interface.board.no_statuses' | translate">
+      {{ 'interface.board.no_statuses_hint' | translate }}
       <a uiButton appearance="outlined" [routerLink]="['/projects', space.projectId(), 'settings']">
-        {{ 'Project.tabs.settings' | translate }}
+        {{ 'interface.project.tabs.settings' | translate }}
       </a>
     </ui-empty-state>
   }

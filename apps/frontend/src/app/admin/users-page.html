@@ -1,24 +1,26 @@
-<ui-page-header [heading]="'Admin.users' | translate">{{ 'Admin.usersHint' | translate }}</ui-page-header>
+<ui-page-header [heading]="'interface.admin.users' | translate">{{
+  'interface.admin.users_hint' | translate
+}}</ui-page-header>
 <ui-filter-bar>
   <app-search-field
     uiFilterSearch
-    [label]="'Admin.searchUsers' | translate"
+    [label]="'interface.admin.search_users' | translate"
     [query]="find()"
     (queryChange)="search($event)"
   />
 </ui-filter-bar>
 @if (users(); as found) {
-  <ui-table-bar [countText]="'Admin.found' | translate: { count: total() }" />
+  <ui-table-bar [countText]="'interface.admin.found' | translate: { count: total() }" />
   @if (found.length) {
     <ui-loading [active]="resource.isLoading()">
-      <ui-scroll-area framed [label]="'Admin.users' | translate">
+      <ui-scroll-area framed [label]="'interface.admin.users' | translate">
         <table uiTable striped>
           <thead>
             <tr>
-              <th scope="col">{{ 'Admin.user' | translate }}</th>
-              <th scope="col">{{ 'Auth.email' | translate }}</th>
-              <th scope="col">{{ 'SessionInfo.roles' | translate }}</th>
-              <th scope="col" uiTableCell="actions">{{ 'Basic.actions' | translate }}</th>
+              <th scope="col">{{ 'interface.admin.user' | translate }}</th>
+              <th scope="col">{{ 'interface.auth.email' | translate }}</th>
+              <th scope="col">{{ 'interface.session_info.roles' | translate }}</th>
+              <th scope="col" uiTableCell="actions">{{ 'interface.basic.actions' | translate }}</th>
             </tr>
           </thead>
           <tbody>
@@ -31,14 +33,14 @@
                     @for (role of user.roles; track role) {
                       <ui-badge>{{ role }}</ui-badge>
                     } @empty {
-                      {{ 'Admin.userHoldsNoRole' | translate }}
+                      {{ 'interface.admin.user_holds_no_role' | translate }}
                     }
                   </span>
                 </td>
                 <td uiTableCell="actions">
                   <ui-table-actions>
                     <button uiButton type="button" appearance="text" (click)="editRoles(user)">
-                      {{ 'Admin.manageRoles' | translate }}
+                      {{ 'interface.admin.manage_roles' | translate }}
                     </button>
                   </ui-table-actions>
                 </td>
@@ -50,7 +52,9 @@
     </ui-loading>
     <app-paginator [total]="total()" [paging]="paging" />
   } @else {
-    <ui-empty-state [heading]="'Admin.noUsers' | translate">{{ 'Filters.changeHint' | translate }}</ui-empty-state>
+    <ui-empty-state [heading]="'interface.admin.no_users' | translate">{{
+      'interface.filters.change_hint' | translate
+    }}</ui-empty-state>
   }
 } @else if (resource.error()) {
   <app-load-failed (retry)="resource.reload()" />

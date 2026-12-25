@@ -130,7 +130,7 @@ export class BacklogPage {
   );
 
   protected readonly positionText = ({ list, index }: UiSortPlace, count: number): string =>
-    this.translate.instant('Board.placed', { place: index + 1, count, column: this.nameOf(list) });
+    this.translate.instant('interface.board.placed', { place: index + 1, count, column: this.nameOf(list) });
 
   constructor() {
     keepFilters('backlog');
@@ -156,7 +156,7 @@ export class BacklogPage {
         next: ({ version }) => {
           this.patch(task.id, { version });
           if (sprintId !== task.sprintId) {
-            this.messages.success('Sprint.taskMoved', { name: this.nameOf(target.id) });
+            this.messages.success('interface.sprint.task_moved', { name: this.nameOf(target.id) });
           }
         },
         error: () => this.backlog.reload(),
@@ -197,10 +197,14 @@ export class BacklogPage {
   }
 
   protected async remove(sprint: Sprint): Promise<void> {
-    if (await this.confirmations.destructive('Sprint.delete', 'Sprint.deleteText', { name: sprint.name })) {
+    if (
+      await this.confirmations.destructive('interface.sprint.delete', 'interface.sprint.delete_text', {
+        name: sprint.name,
+      })
+    ) {
       this.sprintsApi.delete(sprint).subscribe({
         next: () => {
-          this.messages.success('Sprint.deleted');
+          this.messages.success('interface.sprint.deleted');
           this.backlog.reload();
         },
         error: () => {},
@@ -210,7 +214,7 @@ export class BacklogPage {
 
   private nameOf(list: string): string {
     const sprint = this.loaded()?.sprints.find(({ id }) => id === list);
-    return sprint?.name ?? this.translate.instant('Backlog.title');
+    return sprint?.name ?? this.translate.instant('interface.backlog.title');
   }
 
   private reloadIf(changed: boolean): void {

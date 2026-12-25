@@ -36,7 +36,7 @@ export function daysInOrder(
   form: AbstractControl<{ startsOn: string | null; endsOn: string | null }>,
 ): ValidationErrors | null {
   const { startsOn, endsOn } = form.value;
-  return startsOn && endsOn && endsOn < startsOn ? { order: 'Sprint.endsBeforeStart' } : null;
+  return startsOn && endsOn && endsOn < startsOn ? { order: 'interface.sprint.ends_before_start' } : null;
 }
 
 @Component({
@@ -95,7 +95,7 @@ export class SprintForm {
       .pipe(finalize(() => this.saving.set(false)))
       .subscribe({
         next: () => {
-          this.messages.success(this.data.starts ? 'Sprint.started' : 'Sprint.saved');
+          this.messages.success(this.data.starts ? 'interface.sprint.started' : 'interface.sprint.saved');
           this.dialog.close(true);
         },
         error: (error: unknown) => showServerErrors(this.form, error),
@@ -115,9 +115,9 @@ export class SprintForm {
 
 function wordsOf({ starts, sprint }: SprintFormData): { readonly heading: string; readonly confirm: string } {
   if (starts) {
-    return { heading: 'Sprint.start', confirm: 'Sprint.start' };
+    return { heading: 'interface.sprint.start', confirm: 'interface.sprint.start' };
   }
   return sprint
-    ? { heading: 'Sprint.edit', confirm: 'Basic.save' }
-    : { heading: 'Sprint.create', confirm: 'Basic.create' };
+    ? { heading: 'interface.sprint.edit', confirm: 'interface.basic.save' }
+    : { heading: 'interface.sprint.create', confirm: 'interface.basic.create' };
 }

@@ -1,18 +1,9 @@
 <ui-page-header [heading]="titleKey() | translate">
-  {{ 'TermsAndPolicies.lastModified' | translate }}: {{ 'TermsAndPolicies.lastModifiedDate' | translate }}
+  {{ 'interface.legal.last_modified' | translate }}: {{ 'interface.legal.last_modified_date' | translate }}
 </ui-page-header>
-@for (section of sections(); track section.title) {
+@for (section of sections(); track section) {
   <section>
-    <h2 uiHeading size="small">{{ section.title }}</h2>
-    @if (section.content) {
-      <p><app-linked-text [text]="section.content" /></p>
-    }
-    @if (section.items?.length) {
-      <ul>
-        @for (item of section.items; track item) {
-          <li>{{ item }}</li>
-        }
-      </ul>
-    }
+    <h2 uiHeading size="small">{{ sectionsKey() + '.' + section + '.title' | translate }}</h2>
+    <p><app-linked-text [text]="sectionsKey() + '.' + section + '.content' | translate" /></p>
   </section>
 }

@@ -1,7 +1,7 @@
 <button
   uiTopBarAction
   type="button"
-  [attr.aria-label]="'Navbar.account' | translate: { name: name() }"
+  [attr.aria-label]="'interface.navbar.account' | translate: { name: name() }"
   [uiMenuTrigger]="account"
 >
   <app-avatar [name]="name()" [fileId]="user()?.avatarFileId ?? null" />
@@ -9,22 +9,22 @@
 <ng-template #account>
   <ui-menu>
     <a uiMenuItem routerLink="/user-profile">
-      <ng-icon uiMenuIcon name="heroUserCircle" size="18" />{{ 'Navbar.profile' | translate }}
+      <ng-icon uiMenuIcon name="heroUserCircle" size="18" />{{ 'interface.navbar.profile' | translate }}
     </a>
     <a uiMenuItem routerLink="/notification-settings">
-      <ng-icon uiMenuIcon name="heroBell" size="18" />{{ 'Notifications.settings' | translate }}
+      <ng-icon uiMenuIcon name="heroBell" size="18" />{{ 'interface.notifications.settings' | translate }}
     </a>
     <button uiMenuItem type="button" (activated)="showSession()">
-      <ng-icon uiMenuIcon name="heroInformationCircle" size="18" />{{ 'SessionInfo.title' | translate }}
+      <ng-icon uiMenuIcon name="heroInformationCircle" size="18" />{{ 'interface.session_info.title' | translate }}
     </button>
     <a uiMenuItem routerLink="/terms">
-      <ng-icon uiMenuIcon name="heroDocumentText" size="18" />{{ 'Footer.terms' | translate }}
+      <ng-icon uiMenuIcon name="heroDocumentText" size="18" />{{ 'interface.footer.terms' | translate }}
     </a>
     <a uiMenuItem routerLink="/privacy-policy">
-      <ng-icon uiMenuIcon name="heroLockClosed" size="18" />{{ 'Footer.privacyPolicy' | translate }}
+      <ng-icon uiMenuIcon name="heroLockClosed" size="18" />{{ 'interface.footer.privacy_policy' | translate }}
     </a>
     <button uiMenuItem type="button" (activated)="signOut()">
-      <ng-icon uiMenuIcon name="heroArrowRightOnRectangle" size="18" />{{ 'Basic.logout' | translate }}
+      <ng-icon uiMenuIcon name="heroArrowRightOnRectangle" size="18" />{{ 'interface.basic.logout' | translate }}
     </button>
   </ui-menu>
 </ng-template>

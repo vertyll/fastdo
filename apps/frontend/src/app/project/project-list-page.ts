@@ -92,7 +92,9 @@ export class ProjectListPage {
   protected readonly typeOptions = computed(() =>
     (this.types.hasValue() ? this.types.value() : []).map(({ id, name }) => ({ value: id, label: name })),
   );
-  protected readonly ownerships = computed(() => [{ value: MINE, label: this.translate.instant('Project.ownedByMe') }]);
+  protected readonly ownerships = computed(() => [
+    { value: MINE, label: this.translate.instant('interface.project.owned_by_me') },
+  ]);
   protected readonly typeNames = computed(
     () => new Map(this.typeOptions().map(({ value, label }) => [value, label] as const)),
   );
@@ -143,10 +145,14 @@ export class ProjectListPage {
   }
 
   protected async delete(project: ProjectListItem): Promise<void> {
-    if (await this.confirmations.destructive('Project.delete', 'Project.deleteText', { name: project.name })) {
+    if (
+      await this.confirmations.destructive('interface.project.delete', 'interface.project.delete_text', {
+        name: project.name,
+      })
+    ) {
       this.api.delete(project.id, project.version).subscribe({
         next: () => {
-          this.messages.success('Project.deleteSuccess');
+          this.messages.success('interface.project.delete_success');
           this.resource.reload();
         },
         error: () => {},

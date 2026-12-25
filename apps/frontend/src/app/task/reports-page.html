@@ -6,39 +6,43 @@
       }
     </ui-grid>
     <ui-grid [columns]="2" minColumnWidth="22rem">
-      <ui-card [heading]="'Reports.byStatus' | translate">
+      <ui-card [heading]="'interface.reports.by_status' | translate">
         <ui-share-chart
           type="donut"
-          [label]="'Reports.byStatus' | translate"
-          [tableLabel]="'Reports.table' | translate"
+          [label]="'interface.reports.by_status' | translate"
+          [tableLabel]="'interface.reports.table' | translate"
           [parts]="statusShares()"
         />
       </ui-card>
-      <ui-card [heading]="'Reports.byType' | translate">
+      <ui-card [heading]="'interface.reports.by_type' | translate">
         <ui-share-chart
           type="donut"
-          [label]="'Reports.byType' | translate"
-          [tableLabel]="'Reports.table' | translate"
+          [label]="'interface.reports.by_type' | translate"
+          [tableLabel]="'interface.reports.table' | translate"
           [parts]="typeShares()"
         />
       </ui-card>
-      <ui-card class="wide" [uiGridSpan]="2" [heading]="'Reports.burndown' | translate">
+      <ui-card class="wide" [uiGridSpan]="2" [heading]="'interface.reports.burndown' | translate">
         @if (started().length) {
           <ui-select
             uiCardEnd
             class="sprint"
-            [label]="'Task.sprint' | translate"
+            [label]="'interface.task.sprint' | translate"
             [options]="sprintOptions()"
             [formControl]="sprint"
           />
         }
         @if (started().length) {
           @if (burndown(); as chart) {
-            <p>{{ (chart.inPoints ? 'Reports.burndownPoints' : 'Reports.burndownTasks') | translate }}</p>
+            <p>
+              {{
+                (chart.inPoints ? 'interface.reports.burndown_points' : 'interface.reports.burndown_tasks') | translate
+              }}
+            </p>
             <ui-chart
               type="line"
-              [label]="'Reports.burndown' | translate"
-              [tableLabel]="'Reports.table' | translate"
+              [label]="'interface.reports.burndown' | translate"
+              [tableLabel]="'interface.reports.table' | translate"
               [categories]="chart.names"
               [series]="chart.series"
             />
@@ -46,52 +50,52 @@
             <app-load-failed (retry)="burndownResource.reload()" />
           }
         } @else {
-          <p>{{ 'Reports.noSprints' | translate }}</p>
+          <p>{{ 'interface.reports.no_sprints' | translate }}</p>
         }
       </ui-card>
-      <ui-card [heading]="'Reports.velocity' | translate">
+      <ui-card [heading]="'interface.reports.velocity' | translate">
         @if (velocity().names.length) {
           <ui-chart
             type="bar"
-            [label]="'Reports.velocity' | translate"
-            [tableLabel]="'Reports.table' | translate"
+            [label]="'interface.reports.velocity' | translate"
+            [tableLabel]="'interface.reports.table' | translate"
             [categories]="velocity().names"
             [series]="velocity().series"
           />
         } @else {
-          <p>{{ 'Reports.noVelocity' | translate }}</p>
+          <p>{{ 'interface.reports.no_velocity' | translate }}</p>
         }
       </ui-card>
-      <ui-card [heading]="'Reports.weeks' | translate">
+      <ui-card [heading]="'interface.reports.weeks' | translate">
         <ui-chart
           type="bar"
-          [label]="'Reports.weeks' | translate"
-          [tableLabel]="'Reports.table' | translate"
+          [label]="'interface.reports.weeks' | translate"
+          [tableLabel]="'interface.reports.table' | translate"
           [categories]="weeks().names"
           [series]="weeks().series"
         />
       </ui-card>
-      <ui-card [heading]="'Reports.workload' | translate">
+      <ui-card [heading]="'interface.reports.workload' | translate">
         @if (people().names.length) {
           <ui-chart
             type="bar"
-            [label]="'Reports.workload' | translate"
-            [tableLabel]="'Reports.table' | translate"
+            [label]="'interface.reports.workload' | translate"
+            [tableLabel]="'interface.reports.table' | translate"
             [categories]="people().names"
             [series]="people().series"
           />
         } @else {
-          <p>{{ 'Reports.noOpenTasks' | translate }}</p>
+          <p>{{ 'interface.reports.no_open_tasks' | translate }}</p>
         }
       </ui-card>
-      <ui-card [heading]="'Reports.epics' | translate">
+      <ui-card [heading]="'interface.reports.epics' | translate">
         <ul>
           @for (item of report.epics; track item.epic.id) {
             <li>
               <a [routerLink]="['/projects', space.projectId(), 'tasks', item.epic.id]">{{ item.epic.name }}</a>
               <span>
                 {{
-                  'Reports.epicProgress'
+                  'interface.reports.epic_progress'
                     | translate
                       : {
                           completed: item.completedTasks,
@@ -108,7 +112,7 @@
               <ui-progress-bar [label]="item.epic.name" [value]="percent(item.completedTasks, item.tasks)" />
             </li>
           } @empty {
-            <li>{{ 'Reports.noEpics' | translate }}</li>
+            <li>{{ 'interface.reports.no_epics' | translate }}</li>
           }
         </ul>
       </ui-card>

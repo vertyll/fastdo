@@ -148,12 +148,17 @@ export class ProjectMembers {
   protected async remove(member: ProjectMember): Promise<void> {
     const name = member.displayName || member.email;
     if (
-      await this.confirmations.destructive('Project.removeMember', 'Project.removeMemberText', { name }, 'Basic.remove')
+      await this.confirmations.destructive(
+        'interface.project.remove_member',
+        'interface.project.remove_member_text',
+        { name },
+        'interface.basic.remove',
+      )
     ) {
       this.api
         .removeMember(member)
         .pipe(finalize(() => this.space.reload()))
-        .subscribe({ next: () => this.messages.success('Project.memberRemoved'), error: () => {} });
+        .subscribe({ next: () => this.messages.success('interface.project.member_removed'), error: () => {} });
     }
   }
 
@@ -172,7 +177,7 @@ export class ProjectMembers {
       .pipe(finalize(() => this.sending.set(false)))
       .subscribe({
         next: () => {
-          this.messages.success('Project.invited', { email: email.trim() });
+          this.messages.success('interface.project.invited', { email: email.trim() });
           directive.resetForm();
         },
         error: (error: unknown) => showServerErrors(this.form, error),
@@ -184,13 +189,13 @@ export class ProjectMembers {
       this.api
         .changeMemberRole(member, roleId)
         .pipe(finalize(() => this.space.reload()))
-        .subscribe({ next: () => this.messages.success('Project.roleChanged'), error: () => {} });
+        .subscribe({ next: () => this.messages.success('interface.project.role_changed'), error: () => {} });
     }
   }
 
   private newcomer({ value }: AbstractControl<string>): ValidationErrors | null {
     const email = value.trim().toLowerCase();
     const member = this.space.members().some(known => known.email.toLowerCase() === email);
-    return member ? { member: 'Project.alreadyMember' } : null;
+    return member ? { member: 'interface.project.already_member' } : null;
   }
 }

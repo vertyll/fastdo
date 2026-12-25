@@ -19,7 +19,7 @@ export const projectRoutes: Routes = [
   {
     path: 'new',
     loadComponent: () => import('./project-create-page').then(m => m.ProjectCreatePage),
-    title: 'PageTitles.newProject',
+    title: 'interface.page_titles.new_project',
   },
   { path: 'edit/:projectId', redirectTo: movedTo(({ projectId }) => [projectId, 'settings']) },
   {
@@ -37,18 +37,18 @@ export const projectRoutes: Routes = [
       {
         path: 'tasks/new',
         loadComponent: () => import('../task/task-form-page').then(m => m.TaskFormPage),
-        title: 'PageTitles.newTask',
+        title: 'interface.page_titles.new_task',
         canActivate: [projectPermissionGuard(TaskPermissionEnum.MANAGE_TASKS)],
       },
       {
         path: 'tasks/:taskId',
         loadComponent: () => import('../task/task-details-page').then(m => m.TaskDetailsPage),
-        title: 'PageTitles.taskDetails',
+        title: 'interface.page_titles.task_details',
       },
       {
         path: 'tasks/:taskId/edit',
         loadComponent: () => import('../task/task-form-page').then(m => m.TaskFormPage),
-        title: 'PageTitles.editTask',
+        title: 'interface.page_titles.edit_task',
         canActivate: [projectPermissionGuard(TaskPermissionEnum.MANAGE_TASKS)],
       },
       {
@@ -59,35 +59,35 @@ export const projectRoutes: Routes = [
           {
             path: 'board',
             loadComponent: () => import('../task/board-page').then(m => m.BoardPage),
-            title: 'PageTitles.board',
+            title: 'interface.page_titles.board',
             canActivate: [restoreFilters('board')],
           },
           {
             path: 'backlog',
             loadComponent: () => import('../task/backlog-page').then(m => m.BacklogPage),
-            title: 'PageTitles.backlog',
+            title: 'interface.page_titles.backlog',
             canActivate: [restoreFilters('backlog')],
           },
           {
             path: 'tasks',
             loadComponent: () => import('../task/task-list-page').then(m => m.TaskListPage),
-            title: 'PageTitles.projectTasks',
+            title: 'interface.page_titles.project_tasks',
             canActivate: [restoreFilters('tasks')],
           },
           {
             path: 'reports',
             loadComponent: () => import('../task/reports-page').then(m => m.ReportsPage),
-            title: 'PageTitles.reports',
+            title: 'interface.page_titles.reports',
           },
           {
             path: 'time',
             loadComponent: () => import('../task/time-page').then(m => m.TimePage),
-            title: 'PageTitles.time',
+            title: 'interface.page_titles.time',
           },
           {
             path: 'settings',
             loadComponent: () => import('./project-settings-page').then(m => m.ProjectSettingsPage),
-            title: 'PageTitles.editProject',
+            title: 'interface.page_titles.edit_project',
             canActivate: [projectPermissionGuard(ProjectRolePermissionEnum.EDIT_PROJECT)],
           },
         ],

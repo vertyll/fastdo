@@ -52,7 +52,7 @@ export class ProjectFields {
     stream: () => this.typesApi.getAll(),
   });
   protected readonly units = computed(() =>
-    translatedOptions(this.translate, 'Project.estimationUnits', Object.values(EstimationUnitEnum)),
+    translatedOptions(this.translate, 'interface.project.estimation_units', Object.values(EstimationUnitEnum)),
   );
   protected readonly typeOptions = computed(() =>
     (this.types.hasValue() ? this.types.value() : []).map(({ id, name, description }) => ({

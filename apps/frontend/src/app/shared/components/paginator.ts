@@ -16,5 +16,6 @@ export class Paginator {
   public readonly total = input.required<number>();
 
   protected readonly sizes = PAGE_SIZES;
-  protected readonly totalText = (total: number): string => this.translate.instant('Paginator.total', { total });
+  protected readonly totalText = (total: number): string =>
+    this.translate.instant('interface.paginator.total', { total });
 }

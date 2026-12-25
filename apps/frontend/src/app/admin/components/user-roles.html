@@ -1,6 +1,10 @@
-<ui-dialog [heading]="'Admin.rolesOf' | translate: { name }">
+<ui-dialog [heading]="'interface.admin.roles_of' | translate: { name }">
   @if (resource.hasValue()) {
-    <fieldset uiFieldset [label]="'Admin.roles' | translate" [hint]="'Admin.rolesOfHint' | translate">
+    <fieldset
+      uiFieldset
+      [label]="'interface.admin.roles' | translate"
+      [hint]="'interface.admin.roles_of_hint' | translate"
+    >
       @for (role of resource.value(); track role.id) {
         <label
           uiChoice
@@ -19,7 +23,7 @@
     <ui-loading active />
   }
   <button uiButton uiDialogActions type="button" appearance="text" (click)="dialog.close(false)">
-    {{ 'Basic.cancel' | translate }}
+    {{ 'interface.basic.cancel' | translate }}
   </button>
   <button
     uiButton
@@ -29,6 +33,6 @@
     [disabled]="!resource.hasValue()"
     (click)="save(resource.hasValue() ? resource.value() : [])"
   >
-    {{ 'Basic.save' | translate }}
+    {{ 'interface.basic.save' | translate }}
   </button>
 </ui-dialog>

@@ -1,9 +1,9 @@
-<ui-dialog [heading]="'Notifications.details' | translate">
+<ui-dialog [heading]="'interface.notifications.details' | translate">
   <p>{{ notification.messageKey | translate: notification.params }}</p>
   <dl uiDetails>
-    <dt>{{ 'Notifications.type' | translate }}</dt>
-    <dd>{{ 'Notifications.types.' + notification.type | translate }}</dd>
-    <dt>{{ 'Notifications.receivedAt' | translate }}</dt>
+    <dt>{{ 'interface.notifications.type' | translate }}</dt>
+    <dd>{{ 'interface.notifications.types.' + notification.type.toLowerCase() | translate }}</dd>
+    <dt>{{ 'interface.notifications.received_at' | translate }}</dt>
     <dd>{{ notification.createdAt | appDate: 'moment' }}</dd>
   </dl>
 </ui-dialog>

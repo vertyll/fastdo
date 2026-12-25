@@ -6,9 +6,21 @@ import { LegalDocument } from './legal-document';
   imports: [LegalDocument],
   template: `
     <app-legal-document
-      titleKey="TermsAndPolicies.privacyPolicy"
-      sectionsKey="TermsAndPolicies.privacyPolicySections"
+      titleKey="interface.legal.privacy_policy"
+      sectionsKey="interface.legal.privacy_policy"
+      [sections]="sections"
     />
   `,
 })
-export class PrivacyPolicyPage {}
+export class PrivacyPolicyPage {
+  protected readonly sections = [
+    'controller',
+    'data',
+    'purpose',
+    'recipients',
+    'retention',
+    'rights',
+    'provision',
+    'cookies',
+  ];
+}

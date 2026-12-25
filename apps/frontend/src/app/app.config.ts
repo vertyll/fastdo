@@ -21,10 +21,11 @@ import {
   provideTranslateService,
 } from '@ngx-translate/core';
 import { provideUiLocale } from '@vertyll/ui/utilities';
+import { forkJoin } from 'rxjs';
 import { routes } from './app.routes';
 import { Auth } from './core/auth/auth';
 import { AuthStore } from './core/auth/auth-store';
-import { BackendCatalogueLoader } from './core/i18n/backend-catalogue-loader';
+import { CatalogueLoader } from './core/i18n/catalogue-loader';
 import { IcuMessageCompiler } from './core/i18n/icu-message-compiler';
 import { initializeLanguage } from './core/i18n/language-initializer';
 import { ReportingMissingTranslationHandler } from './core/i18n/reporting-missing-translation-handler';
@@ -56,19 +57,20 @@ export const appConfig: ApplicationConfig = {
     ),
     { provide: TitleStrategy, useExisting: TranslatedTitleStrategy },
     provideTranslateService(),
-    provideTranslateLoader(BackendCatalogueLoader),
+    provideTranslateLoader(CatalogueLoader),
     provideTranslateCompiler(IcuMessageCompiler),
     provideMissingTranslationHandler(ReportingMissingTranslationHandler),
+    // The texts and who is signed in, before the first page shows.
     provideAppInitializer(() => {
-      initializeLanguage();
+      const texts$ = initializeLanguage();
       const session$ = inject(Auth).loadSession();
       inject(NotificationWebSocket);
-      return session$;
+      return forkJoin([texts$, session$]);
     }),
     provideKeycloak(() => inject(AuthStore).isLoggedIn),
     provideUiLocale(() => {
       const language = inject(Language);
-      return computed(() => language.current());
+      return computed(() => language.locale());
     }),
     { provide: ImageSource, useExisting: FileImageSource },
     uiTexts,

@@ -2,9 +2,9 @@
   @let task = page.task;
   @let project = '/projects/' + task.projectId;
   <ui-page-header [heading]="task.name">
-    <ui-breadcrumb uiPageAbove [label]="'Basic.breadcrumb' | translate">
+    <ui-breadcrumb uiPageAbove [label]="'interface.basic.breadcrumb' | translate">
       <ui-breadcrumb-item
-        ><a routerLink="/projects">{{ 'Project.title' | translate }}</a></ui-breadcrumb-item
+        ><a routerLink="/projects">{{ 'interface.project.title' | translate }}</a></ui-breadcrumb-item
       >
       <ui-breadcrumb-item
         ><a [routerLink]="project">{{ space.project()?.name }}</a></ui-breadcrumb-item
@@ -25,7 +25,7 @@
           uiButton
           type="button"
           appearance="outlined"
-          [attr.aria-label]="('Task.status' | translate) + ': ' + statusName()"
+          [attr.aria-label]="('interface.task.status' | translate) + ': ' + statusName()"
           [uiMenuTrigger]="stages"
         >
           <app-color-label [color]="statusColor()">{{ statusName() }}</app-color-label>
@@ -49,29 +49,29 @@
     }
     @if (logs()) {
       <button uiButton uiPageActions type="button" appearance="outlined" (click)="logWork()">
-        <ng-icon name="heroClock" size="18" />{{ 'WorkLog.log' | translate }}
+        <ng-icon name="heroClock" size="18" />{{ 'interface.work_log.log' | translate }}
       </button>
     }
     @if (plans()) {
       <ng-container ngProjectAs="[uiPageActions]">
         <a uiButton [routerLink]="[project, 'tasks', task.id, 'edit']">
-          <ng-icon name="heroPencil" size="18" />{{ 'Basic.edit' | translate }}
+          <ng-icon name="heroPencil" size="18" />{{ 'interface.basic.edit' | translate }}
         </a>
         <button
           uiButton
           iconOnly
           type="button"
           appearance="text"
-          [attr.aria-label]="'Basic.moreActions' | translate"
+          [attr.aria-label]="'interface.basic.more_actions' | translate"
           [uiMenuTrigger]="more"
         >
           <ng-icon name="heroEllipsisVertical" size="18" />
         </button>
         <ng-template #more>
           <ui-menu>
-            <button uiMenuItem type="button" (activated)="link()">{{ 'Task.addLink' | translate }}</button>
+            <button uiMenuItem type="button" (activated)="link()">{{ 'interface.task.add_link' | translate }}</button>
             <button uiMenuItem type="button" tone="danger" (activated)="delete()">
-              {{ 'Basic.delete' | translate }}
+              {{ 'interface.basic.delete' | translate }}
             </button>
           </ui-menu>
         </ng-template>
@@ -81,7 +81,7 @@
   <ui-card>
     <dl class="facts">
       <div>
-        <dt>{{ 'Task.assignees' | translate }}</dt>
+        <dt>{{ 'interface.task.assignees' | translate }}</dt>
         <dd>
           <span class="people">
             <app-task-assignees
@@ -91,40 +91,40 @@
             @if (page.assignees.length === 1) {
               {{ page.assignees[0].displayName }}
             } @else if (!page.assignees.length) {
-              <span class="muted">{{ 'Task.nobody' | translate }}</span>
+              <span class="muted">{{ 'interface.task.nobody' | translate }}</span>
             }
           </span>
         </dd>
       </div>
       <div>
-        <dt>{{ 'Task.dueDate' | translate }}</dt>
+        <dt>{{ 'interface.task.due_date' | translate }}</dt>
         <dd [class.overdue]="overdue()">
           @if (task.dueDate) {
             {{ task.dueDate | appDate }}
             @if (overdue()) {
-              <span class="note">{{ 'Task.overdue' | translate }}</span>
+              <span class="note">{{ 'interface.task.overdue' | translate }}</span>
             }
           } @else {
-            <span class="muted">{{ 'Task.notSet' | translate }}</span>
+            <span class="muted">{{ 'interface.task.not_set' | translate }}</span>
           }
         </dd>
       </div>
       <div>
-        <dt>{{ 'Task.time' | translate }}</dt>
+        <dt>{{ 'interface.task.time' | translate }}</dt>
         <dd>
           {{ task.workedMinutes | duration }}
           @if (!space.inPoints() && task.estimateMinutes) {
             <span class="muted">/ {{ task.estimateMinutes | duration }}</span>
-            <ui-progress-bar [label]="'Task.estimateUsed' | translate" [value]="used()" />
+            <ui-progress-bar [label]="'interface.task.estimate_used' | translate" [value]="used()" />
           }
         </dd>
       </div>
       @if (space.inPoints()) {
         <div>
-          <dt>{{ 'Task.storyPoints' | translate }}</dt>
+          <dt>{{ 'interface.task.story_points' | translate }}</dt>
           <dd>
             @if (task.storyPoints === null) {
-              <span class="muted">{{ 'Task.notSet' | translate }}</span>
+              <span class="muted">{{ 'interface.task.not_set' | translate }}</span>
             } @else {
               {{ task.storyPoints }}
             }
@@ -133,29 +133,29 @@
       }
       @if (page.sprint; as sprint) {
         <div>
-          <dt>{{ 'Task.sprint' | translate }}</dt>
+          <dt>{{ 'interface.task.sprint' | translate }}</dt>
           <dd>{{ sprint.name }}</dd>
         </div>
       }
       @if (task.type !== types.EPIC) {
         <div>
-          <dt>{{ 'Task.epic' | translate }}</dt>
+          <dt>{{ 'interface.task.epic' | translate }}</dt>
           <dd>
             @if (page.epic; as epic) {
               <a [routerLink]="[project, 'tasks', epic.id]">{{ epic.name }}</a>
             } @else {
-              <span class="muted">{{ 'Task.noEpic' | translate }}</span>
+              <span class="muted">{{ 'interface.task.no_epic' | translate }}</span>
             }
           </dd>
         </div>
       }
     </dl>
   </ui-card>
-  <ui-card [heading]="'Task.description' | translate">
+  <ui-card [heading]="'interface.task.description' | translate">
     @if (task.description) {
       <app-linked-text class="description" [text]="task.description" />
     } @else {
-      <p class="muted">{{ 'Task.noDescription' | translate }}</p>
+      <p class="muted">{{ 'interface.task.no_description' | translate }}</p>
     }
     @if (task.attachmentIds.length) {
       <div class="files">
@@ -165,13 +165,13 @@
       </div>
     }
   </ui-card>
-  <ui-tabs [label]="'Task.details' | translate" [(selected)]="tab">
+  <ui-tabs [label]="'interface.task.details' | translate" [(selected)]="tab">
     @if (task.type === types.EPIC) {
-      <ui-tab value="tasks" [label]="'Task.epicTasks' | translate">
+      <ui-tab value="tasks" [label]="'interface.task.epic_tasks' | translate">
         <app-epic-tasks [epic]="task" [plans]="plans()" />
       </ui-tab>
     }
-    <ui-tab value="comments" [label]="'Task.commentsCount' | translate: { count: page.comments.length }">
+    <ui-tab value="comments" [label]="'interface.task.comments_count' | translate: { count: page.comments.length }">
       <app-task-comments
         [taskId]="task.id"
         [comments]="page.comments"
@@ -181,7 +181,7 @@
         (changed)="resource.reload()"
       />
     </ui-tab>
-    <ui-tab value="time" [label]="'WorkLog.title' | translate">
+    <ui-tab value="time" [label]="'interface.work_log.title' | translate">
       <app-work-log
         [taskId]="task.id"
         [rules]="space.workLogRules()"
@@ -189,19 +189,20 @@
         (changed)="resource.reload()"
       />
     </ui-tab>
-    <ui-tab value="links" [label]="'Task.linksCount' | translate: { count: page.links.length }">
+    <ui-tab value="links" [label]="'interface.task.links_count' | translate: { count: page.links.length }">
       <app-task-links [taskId]="task.id" [links]="page.links" [plans]="plans()" (changed)="resource.reload()" />
     </ui-tab>
   </ui-tabs>
   <p class="history">
     @if (page.createdBy; as author) {
       <span>{{
-        'Task.createdByOn' | translate: { person: author.displayName, moment: (task.createdAt | appDate: 'moment') }
+        'interface.task.created_by_on'
+          | translate: { person: author.displayName, moment: (task.createdAt | appDate: 'moment') }
       }}</span>
     }
-    <span>{{ 'Task.changedOn' | translate: { moment: (task.updatedAt | appDate: 'moment') } }}</span>
+    <span>{{ 'interface.task.changed_on' | translate: { moment: (task.updatedAt | appDate: 'moment') } }}</span>
     @if (task.completedAt) {
-      <span>{{ 'Task.completedOn' | translate: { moment: (task.completedAt | appDate: 'moment') } }}</span>
+      <span>{{ 'interface.task.completed_on' | translate: { moment: (task.completedAt | appDate: 'moment') } }}</span>
     }
   </p>
 } @else if (resource.error()) {

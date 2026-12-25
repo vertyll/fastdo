@@ -7,8 +7,8 @@ describe('uiTexts', () => {
   it('follow the language', () => {
     TestBed.configureTestingModule({ providers: [provideTranslateService(), uiTexts] });
     const translate = TestBed.inject(TranslateService);
-    translate.setTranslation('en', { Basic: { close: 'Close' } });
-    translate.setTranslation('pl', { Basic: { close: 'Zamknij' } });
+    translate.setTranslation('en', { 'interface.basic.close': 'Close' });
+    translate.setTranslation('pl', { 'interface.basic.close': 'Zamknij' });
     const texts = TestBed.inject(UI_DIALOG_TEXTS);
 
     translate.use('en');

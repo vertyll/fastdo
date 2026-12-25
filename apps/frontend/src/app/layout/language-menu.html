@@ -1,8 +1,8 @@
 <button
   uiTopBarAction
   type="button"
-  [attr.aria-label]="'Preferences.language' | translate"
-  [uiTooltip]="'Preferences.language' | translate"
+  [attr.aria-label]="'interface.preferences.language' | translate"
+  [uiTooltip]="'interface.preferences.language' | translate"
   [uiMenuTrigger]="languages"
 >
   <ng-icon name="heroGlobeAlt" size="20" />
@@ -11,7 +11,7 @@
   <ui-menu>
     @for (code of codes; track code) {
       <button uiMenuItem type="button" [checked]="code === language.current()" (activated)="language.choose(code)">
-        <span [lang]="code">{{ 'Preferences.languages.' + code | translate }}</span>
+        <span [lang]="code">{{ 'interface.preferences.languages.' + code | translate }}</span>
       </button>
     }
   </ui-menu>

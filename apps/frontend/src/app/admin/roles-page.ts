@@ -30,8 +30,8 @@ import { RoleAdminApi } from './data-access/role-admin-api';
 import { Role, RoleScope } from './defs/role.defs';
 
 const SCOPES: readonly { readonly value: RoleScope; readonly key: string }[] = [
-  { value: 'GLOBAL', key: 'Admin.scopeGlobal' },
-  { value: 'PROJECT', key: 'Admin.scopeProject' },
+  { value: 'GLOBAL', key: 'interface.admin.scope_global' },
+  { value: 'PROJECT', key: 'interface.admin.scope_project' },
 ];
 
 /** How many permissions a row names before it only counts the rest. */
@@ -143,10 +143,14 @@ export class RolesPage {
   }
 
   protected async delete(role: Role): Promise<void> {
-    if (await this.confirmations.destructive('Admin.deleteRoleTitle', 'Admin.deleteRoleMessage', { name: role.name })) {
+    if (
+      await this.confirmations.destructive('interface.admin.delete_role_title', 'interface.admin.delete_role_message', {
+        name: role.name,
+      })
+    ) {
       this.api.deleteRole(role.name).subscribe({
         next: () => {
-          this.messages.success('Admin.roleDeleted');
+          this.messages.success('interface.admin.role_deleted');
           this.resource.reload();
         },
         error: () => {},

@@ -26,14 +26,14 @@ describe('ReportingMissingTranslationHandler', () => {
 
   it('shows a missing key as the key, not the text of another language', () => {
     translate.use('pl');
-    expect(translate.instant('Task.title')).toBe('Task.title');
+    expect(translate.instant('interface.task.title')).toBe('interface.task.title');
   });
 
   it('reports a missing key once per language', () => {
     translate.use('pl');
-    translate.instant('Task.title');
-    translate.instant('Task.title');
+    translate.instant('interface.task.title');
+    translate.instant('interface.task.title');
     expect(warn).toHaveBeenCalledTimes(1);
-    expect(warn).toHaveBeenCalledWith('The pl catalogue has no translation for "Task.title"');
+    expect(warn).toHaveBeenCalledWith('The pl catalogue has no translation for "interface.task.title"');
   });
 });

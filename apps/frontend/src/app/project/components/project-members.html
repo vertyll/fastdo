@@ -1,12 +1,19 @@
-<ui-form-section [heading]="'Project.members' | translate" [hint]="'Project.membersHint' | translate">
+<ui-form-section
+  [heading]="'interface.project.members' | translate"
+  [hint]="'interface.project.members_hint' | translate"
+>
   @if (space.members().length > few) {
     <div class="find">
-      <app-search-field [label]="'Filters.findPerson' | translate" [query]="query()" (queryChange)="search($event)" />
-      <span role="status">{{ 'Project.membersCount' | translate: { count: found().length } }}</span>
+      <app-search-field
+        [label]="'interface.filters.find_person' | translate"
+        [query]="query()"
+        (queryChange)="search($event)"
+      />
+      <span role="status">{{ 'interface.project.members_count' | translate: { count: found().length } }}</span>
     </div>
   }
-  <ui-scroll-area framed [label]="'Project.members' | translate">
-    <ui-list [label]="'Project.members' | translate">
+  <ui-scroll-area framed [label]="'interface.project.members' | translate">
+    <ui-list [label]="'interface.project.members' | translate">
       @for (member of shown(); track member.id) {
         @let name = member.displayName || member.email;
         <ui-list-item>
@@ -17,7 +24,7 @@
             <ng-container ngProjectAs="[uiListEnd]">
               <ui-select
                 class="role"
-                [label]="'Project.roleOf' | translate: { name }"
+                [label]="'interface.project.role_of' | translate: { name }"
                 [options]="roleOptions()"
                 [formControl]="roleOf(member)"
               />
@@ -26,7 +33,7 @@
                 iconOnly
                 type="button"
                 appearance="text"
-                [attr.aria-label]="'Project.removeMemberOf' | translate: { name }"
+                [attr.aria-label]="'interface.project.remove_member_of' | translate: { name }"
                 (click)="remove(member)"
               >
                 <ng-icon name="heroTrash" size="18" />
@@ -38,7 +45,7 @@
         </ui-list-item>
       } @empty {
         <ui-list-item
-          ><span uiListNote>{{ 'Basic.noResults' | translate }}</span></ui-list-item
+          ><span uiListNote>{{ 'interface.basic.no_results' | translate }}</span></ui-list-item
         >
       }
     </ui-list>
@@ -46,18 +53,22 @@
   </ui-scroll-area>
   @if (invites()) {
     <form #invitation #directive="ngForm" [formGroup]="form" (ngSubmit)="invite(directive)">
-      <ui-field class="email" [label]="'Project.inviteEmail' | translate" [error]="form.controls.email | fieldError">
+      <ui-field
+        class="email"
+        [label]="'interface.project.invite_email' | translate"
+        [error]="form.controls.email | fieldError"
+      >
         <input uiInput required type="email" autocomplete="off" formControlName="email" />
       </ui-field>
-      <ui-field required [label]="'Project.role' | translate" [error]="form.controls.roleId | fieldError">
+      <ui-field required [label]="'interface.project.role' | translate" [error]="form.controls.roleId | fieldError">
         <ui-select
           formControlName="roleId"
           [options]="roleOptions()"
-          [placeholder]="'Project.chooseRole' | translate"
+          [placeholder]="'interface.project.choose_role' | translate"
         />
       </ui-field>
       <button uiButton type="submit" appearance="outlined" [loading]="sending()">
-        {{ 'Project.invite' | translate }}
+        {{ 'interface.project.invite' | translate }}
       </button>
     </form>
   }

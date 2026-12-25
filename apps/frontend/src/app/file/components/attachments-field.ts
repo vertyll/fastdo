@@ -75,7 +75,7 @@ export class AttachmentsField implements ControlValueAccessor, Validator {
 
   /** A form is not saved while a file is on its way, as it would be left out. */
   public validate(): ValidationErrors | null {
-    return this.uploading().length ? { uploading: 'File.stillUploading' } : null;
+    return this.uploading().length ? { uploading: 'interface.file.still_uploading' } : null;
   }
 
   public registerOnValidatorChange(changed: () => void): void {
@@ -86,11 +86,11 @@ export class AttachmentsField implements ControlValueAccessor, Validator {
     this.touched();
     const free = this.most() - this.ids().length - this.uploading().length;
     if (files.length > free) {
-      this.messages.error('File.tooMany', { most: this.most() });
+      this.messages.error('interface.file.too_many', { most: this.most() });
     }
     for (const file of files.slice(0, Math.max(free, 0))) {
       if (file.size > this.mostMegabytes() * BYTES_PER_MEGABYTE) {
-        this.messages.error('File.tooLarge', { name: file.name, most: this.mostMegabytes() });
+        this.messages.error('interface.file.too_large', { name: file.name, most: this.mostMegabytes() });
       } else {
         this.upload(file);
       }
@@ -125,7 +125,7 @@ export class AttachmentsField implements ControlValueAccessor, Validator {
         },
         error: () => {
           this.finish(file);
-          this.messages.error('File.uploadFailed', { name: file.name });
+          this.messages.error('interface.file.upload_failed', { name: file.name });
         },
       });
     this.sending.set(file, sending);

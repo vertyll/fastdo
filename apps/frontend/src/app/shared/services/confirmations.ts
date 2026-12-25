@@ -30,7 +30,7 @@ export class Confirmations {
     headingKey: string,
     textKey: string,
     params: Record<string, unknown> = {},
-    confirmKey: string = 'Basic.delete',
+    confirmKey: string = 'interface.basic.delete',
   ): Promise<boolean> {
     return this.dialogs.confirm({ ...this.question(headingKey, textKey, params, confirmKey), tone: 'danger' });
   }
@@ -45,7 +45,7 @@ export class Confirmations {
       heading: this.translate.instant(headingKey, params),
       text: this.translate.instant(textKey, params),
       confirmLabel: this.translate.instant(confirmKey),
-      cancelLabel: this.translate.instant('Basic.cancel'),
+      cancelLabel: this.translate.instant('interface.basic.cancel'),
     };
   }
 }

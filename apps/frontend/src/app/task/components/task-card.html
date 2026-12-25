@@ -16,18 +16,25 @@
   </div>
 }
 <div class="bottom">
-  <ui-badge [tone]="tones[item.priority]">{{ 'Task.priorities.' + item.priority | translate }}</ui-badge>
+  <ui-badge [tone]="tones[item.priority]">{{
+    'interface.task.priorities.' + item.priority.toLowerCase() | translate
+  }}</ui-badge>
   @if (item.dueDate) {
     <span class="fact" [class.overdue]="overdue()">
       <ng-icon name="heroCalendar" size="16" aria-hidden="true" />{{ item.dueDate | appDate: 'shortDay' }}
       @if (overdue()) {
-        <span class="hidden">{{ 'Task.overdue' | translate }}</span>
+        <span class="hidden">{{ 'interface.task.overdue' | translate }}</span>
       }
     </span>
   }
   @if (item.commentCount) {
     <span class="fact">
-      <ng-icon name="heroChatBubbleLeft" size="16" role="img" [attr.aria-label]="'Task.comments' | translate" />
+      <ng-icon
+        name="heroChatBubbleLeft"
+        size="16"
+        role="img"
+        [attr.aria-label]="'interface.task.comments' | translate"
+      />
       {{ item.commentCount }}
     </span>
   }

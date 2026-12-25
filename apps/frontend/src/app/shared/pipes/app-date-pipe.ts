@@ -13,12 +13,12 @@ const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const formats = new Map<string, Intl.DateTimeFormat>();
 
 /** A day such as `2026-12-24`, or a moment, as the language writes it. A day has no zone, so it never shifts. */
-export function formatDate(value: string, look: DateLook, language: string): string {
+export function formatDate(value: string, look: DateLook, locale: string): string {
   const timeZone = DAY.test(value) ? 'UTC' : undefined;
-  const key = `${language}|${look}|${timeZone}`;
+  const key = `${locale}|${look}|${timeZone}`;
   let format = formats.get(key);
   if (!format) {
-    format = new Intl.DateTimeFormat(language, { ...LOOKS[look], timeZone });
+    format = new Intl.DateTimeFormat(locale, { ...LOOKS[look], timeZone });
     formats.set(key, format);
   }
   return format.format(new Date(value));
@@ -30,6 +30,6 @@ export class AppDatePipe implements PipeTransform {
   private readonly language = inject(Language);
 
   public transform(value: string | null | undefined, look: DateLook = 'day'): string {
-    return value ? formatDate(value, look, this.language.current()) : '';
+    return value ? formatDate(value, look, this.language.locale()) : '';
   }
 }

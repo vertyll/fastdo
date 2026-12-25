@@ -2,7 +2,6 @@ import { HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { Language } from '../../shared/services/language';
 import { environment } from '../../../environments/environment';
-import { X_LANG_HEADER } from '../../app.constants';
 
 export const languageInterceptor: HttpInterceptorFn = (req, next) => {
   if (!req.url.startsWith(environment.apiUrl)) {
@@ -13,7 +12,7 @@ export const languageInterceptor: HttpInterceptorFn = (req, next) => {
 
   return next(
     req.clone({
-      headers: req.headers.set(X_LANG_HEADER, lang),
+      headers: req.headers.set('Accept-Language', lang),
     }),
   );
 };

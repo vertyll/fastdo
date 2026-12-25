@@ -3,7 +3,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { UiToasts } from '@vertyll/ui/toast';
 
 const ERROR_SHOWN_FOR = 8_000;
-const FALLBACK = 'Errors.unexpected';
+const FALLBACK = 'interface.errors.unexpected';
 
 /** Short messages about what has just happened, by their translation keys. */
 @Injectable({ providedIn: 'root' })

@@ -21,21 +21,26 @@ export interface NavModule {
 /** The navigation: the only place to change when a module, a place or an action comes or goes. */
 export const NAV_MODULES: readonly NavModule[] = [
   {
-    label: 'Navbar.work',
+    label: 'interface.navbar.work',
     icon: 'heroClipboardDocumentList',
     places: [
-      { path: '/dashboard', label: 'Navbar.dashboard', icon: 'heroSquares2x2' },
-      { path: '/projects', label: 'Navbar.projects', icon: 'heroClipboardDocumentList' },
+      { path: '/dashboard', label: 'interface.navbar.dashboard', icon: 'heroSquares2x2' },
+      { path: '/projects', label: 'interface.navbar.projects', icon: 'heroClipboardDocumentList' },
     ],
-    actions: [{ path: '/projects/new', label: 'Project.addProject', icon: 'heroPlus' }],
+    actions: [{ path: '/projects/new', label: 'interface.project.add_project', icon: 'heroPlus' }],
   },
   {
-    label: 'Navbar.admin',
+    label: 'interface.navbar.admin',
     icon: 'heroCog6Tooth',
     places: [
-      { path: '/admin/users', label: 'Navbar.users', icon: 'heroUsers', roles: [RoleEnum.Admin] },
-      { path: '/admin/roles', label: 'Navbar.roles', icon: 'heroShieldCheck', roles: [RoleEnum.Admin] },
-      { path: '/admin/translations', label: 'Navbar.translations', icon: 'heroLanguage', roles: [RoleEnum.Admin] },
+      { path: '/admin/users', label: 'interface.navbar.users', icon: 'heroUsers', roles: [RoleEnum.Admin] },
+      { path: '/admin/roles', label: 'interface.navbar.roles', icon: 'heroShieldCheck', roles: [RoleEnum.Admin] },
+      {
+        path: '/admin/translations',
+        label: 'interface.navbar.translations',
+        icon: 'heroLanguage',
+        roles: [RoleEnum.Admin],
+      },
     ],
   },
 ];

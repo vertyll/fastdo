@@ -1,7 +1,7 @@
 <ui-filter-bar>
   <app-search-field
     uiFilterSearch
-    [label]="'Task.find' | translate"
+    [label]="'interface.task.find' | translate"
     [query]="find()"
     (queryChange)="choose(find, $event)"
   />
@@ -9,19 +9,19 @@
     <ui-filter
       single
       [label]="filter.key | translate"
-      [clearLabel]="'Filters.any' | translate"
-      [searchLabel]="filter.options.length > 7 ? ('Filters.find' | translate) : undefined"
+      [clearLabel]="'interface.filters.any' | translate"
+      [searchLabel]="filter.options.length > 7 ? ('interface.filters.find' | translate) : undefined"
       [options]="filter.options"
       [value]="filter.chosen() ? [filter.chosen()] : []"
       (valueChange)="choose(filter.chosen, $event[0] ?? '')"
     />
   }
   <button uiButton type="button" appearance="text" [disabled]="!narrowed()" (click)="clear()">
-    {{ 'Filters.clearFilters' | translate }}
+    {{ 'interface.filters.clear_filters' | translate }}
   </button>
 </ui-filter-bar>
 @if (page(); as found) {
-  <ui-table-bar [countText]="'Task.found' | translate: { count: found.pagination.total }">
+  <ui-table-bar [countText]="'interface.task.found' | translate: { count: found.pagination.total }">
     @if (space.plans()) {
       <button
         uiButton
@@ -30,8 +30,8 @@
         size="small"
         appearance="text"
         [disabled]="!selection.ids().size"
-        [attr.aria-label]="'Basic.actionsForChosen' | translate: { count: selection.ids().size }"
-        [uiTooltip]="'Basic.actionsForChosen' | translate: { count: selection.ids().size }"
+        [attr.aria-label]="'interface.basic.actions_for_chosen' | translate: { count: selection.ids().size }"
+        [uiTooltip]="'interface.basic.actions_for_chosen' | translate: { count: selection.ids().size }"
         [uiMenuTrigger]="forChosen"
       >
         <ng-icon name="heroEllipsisVertical" size="18" />
@@ -39,7 +39,7 @@
       <ng-template #forChosen>
         <ui-menu>
           <button uiMenuItem type="button" tone="danger" (activated)="deleteSelected()">
-            {{ 'Task.deleteSelected' | translate: { count: selection.ids().size } }}
+            {{ 'interface.task.delete_selected' | translate: { count: selection.ids().size } }}
           </button>
         </ui-menu>
       </ng-template>
@@ -47,7 +47,7 @@
   </ui-table-bar>
   @if (found.items.length) {
     <ui-loading [active]="resource.isLoading()">
-      <ui-scroll-area framed [label]="'Task.title' | translate">
+      <ui-scroll-area framed [label]="'interface.task.title' | translate">
         <table uiTable striped>
           <thead>
             <tr>
@@ -58,29 +58,31 @@
                     uiCheckbox
                     [checked]="selection.all()"
                     [indeterminate]="selection.some()"
-                    [attr.aria-label]="'Task.selectAll' | translate"
+                    [attr.aria-label]="'interface.task.select_all' | translate"
                     (change)="selection.toggleAll()"
                   />
                 </th>
               }
               <th scope="col" uiTableSort="name" [sort]="sorting.sort()" (sortChange)="sorting.set($event)">
-                {{ 'Task.name' | translate }}
+                {{ 'interface.task.name' | translate }}
               </th>
-              <th scope="col">{{ 'Task.status' | translate }}</th>
+              <th scope="col">{{ 'interface.task.status' | translate }}</th>
               <th scope="col" uiTableSort="priority" [sort]="sorting.sort()" (sortChange)="sorting.set($event)">
-                {{ 'Task.priority' | translate }}
+                {{ 'interface.task.priority' | translate }}
               </th>
-              <th scope="col">{{ 'Task.assignees' | translate }}</th>
-              <th scope="col" uiTableCell="number">{{ 'Task.estimateShort' | translate }}</th>
-              <th scope="col" uiTableCell="number">{{ 'Task.time' | translate }}</th>
+              <th scope="col">{{ 'interface.task.assignees' | translate }}</th>
+              <th scope="col" uiTableCell="number">{{ 'interface.task.estimate_short' | translate }}</th>
+              <th scope="col" uiTableCell="number">{{ 'interface.task.time' | translate }}</th>
               <th scope="col" uiTableSort="due" [sort]="sorting.sort()" (sortChange)="sorting.set($event)">
-                {{ 'Task.dueDate' | translate }}
+                {{ 'interface.task.due_date' | translate }}
               </th>
               <th scope="col" uiTableSort="updated" [sort]="sorting.sort()" (sortChange)="sorting.set($event)">
-                {{ 'Task.dateModification' | translate }}
+                {{ 'interface.task.date_modification' | translate }}
               </th>
               @if (space.plans() || logs()) {
-                <th scope="col" uiTableCell="actions" uiTableSticky="end">{{ 'Basic.actions' | translate }}</th>
+                <th scope="col" uiTableCell="actions" uiTableSticky="end">
+                  {{ 'interface.basic.actions' | translate }}
+                </th>
               }
             </tr>
           </thead>
@@ -93,7 +95,7 @@
                       type="checkbox"
                       uiCheckbox
                       [checked]="selection.ids().has(task.id)"
-                      [attr.aria-label]="'Task.select' | translate: { name: task.name }"
+                      [attr.aria-label]="'interface.task.select' | translate: { name: task.name }"
                       (change)="selection.toggle(task.id)"
                     />
                   </td>
@@ -114,7 +116,7 @@
                 </td>
                 <td>
                   <ui-badge [tone]="tones[task.priority]">{{
-                    'Task.priorities.' + task.priority | translate
+                    'interface.task.priorities.' + task.priority.toLowerCase() | translate
                   }}</ui-badge>
                 </td>
                 <td><app-task-assignees [task]="task" (changed)="resource.reload()" /></td>
@@ -134,7 +136,7 @@
                         iconOnly
                         type="button"
                         appearance="text"
-                        [attr.aria-label]="'Task.actionsOf' | translate: { name: task.name }"
+                        [attr.aria-label]="'interface.task.actions_of' | translate: { name: task.name }"
                         [uiMenuTrigger]="actions"
                       >
                         <ng-icon name="heroEllipsisVertical" size="18" />
@@ -144,15 +146,15 @@
                       <ui-menu>
                         @if (logs()) {
                           <button uiMenuItem type="button" (activated)="logWork(task)">
-                            {{ 'WorkLog.log' | translate }}
+                            {{ 'interface.work_log.log' | translate }}
                           </button>
                         }
                         @if (space.plans()) {
                           <a uiMenuItem [routerLink]="['/projects', task.projectId, 'tasks', task.id, 'edit']">
-                            {{ 'Basic.edit' | translate }}
+                            {{ 'interface.basic.edit' | translate }}
                           </a>
                           <button uiMenuItem type="button" tone="danger" (activated)="delete(task)">
-                            {{ 'Basic.delete' | translate }}
+                            {{ 'interface.basic.delete' | translate }}
                           </button>
                         }
                       </ui-menu>
@@ -167,8 +169,8 @@
     </ui-loading>
     <app-paginator [total]="found.pagination.total" [paging]="paging" />
   } @else {
-    <ui-empty-state [heading]="(narrowed() ? 'Task.noneFits' : 'Task.none') | translate">
-      {{ (narrowed() ? 'Filters.changeHint' : 'Task.noneHint') | translate }}
+    <ui-empty-state [heading]="(narrowed() ? 'interface.task.none_fits' : 'interface.task.none') | translate">
+      {{ (narrowed() ? 'interface.filters.change_hint' : 'interface.task.none_hint') | translate }}
     </ui-empty-state>
   }
 } @else if (resource.error()) {

@@ -23,7 +23,9 @@ export class InvitationAnswers {
     const answer$ = accept ? this.api.acceptInvitation({ invitationId }) : this.api.rejectInvitation({ invitationId });
     return answer$.pipe(
       tap(() => {
-        this.messages.success(accept ? 'ProjectInvitation.acceptSuccess' : 'ProjectInvitation.rejectSuccess');
+        this.messages.success(
+          accept ? 'interface.project_invitation.accept_success' : 'interface.project_invitation.reject_success',
+        );
         this._given.update(given => given + 1);
         if (accept && projectId) {
           void this.router.navigate(['/projects', projectId]);

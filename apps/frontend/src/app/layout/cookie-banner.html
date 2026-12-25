@@ -1,9 +1,9 @@
 @if (shown()) {
-  <section class="banner" [attr.aria-label]="'CookiesBanner.title' | translate">
+  <section class="banner" [attr.aria-label]="'interface.cookies_banner.title' | translate">
     <p>
-      {{ 'CookiesBanner.text' | translate }}
-      <a uiLink routerLink="/privacy-policy">{{ 'Footer.privacyPolicy' | translate }}</a>
+      {{ 'interface.cookies_banner.text' | translate }}
+      <a uiLink routerLink="/privacy-policy">{{ 'interface.footer.privacy_policy' | translate }}</a>
     </p>
-    <button uiButton type="button" (click)="accept()">{{ 'CookiesBanner.understood' | translate }}</button>
+    <button uiButton type="button" (click)="accept()">{{ 'interface.cookies_banner.understood' | translate }}</button>
   </section>
 }

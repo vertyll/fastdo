@@ -37,7 +37,7 @@ export class Attachment {
       ),
   });
   protected readonly file = latest(this.resource);
-  protected readonly name = computed(() => this.file()?.name ?? this.translate.instant('File.attachment'));
+  protected readonly name = computed(() => this.file()?.name ?? this.translate.instant('interface.file.attachment'));
 
   protected readonly picture = rxResource({
     params: () => (this.file()?.contentType.startsWith('image/') ? this.fileId() : undefined),

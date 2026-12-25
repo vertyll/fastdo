@@ -1,22 +1,22 @@
-<ui-dialog [heading]="'Task.addLink' | translate">
+<ui-dialog [heading]="'interface.task.add_link' | translate">
   <form id="link-form" [formGroup]="form" (ngSubmit)="save()">
     <ui-form-grid>
-      <ui-field [label]="'Task.thisTask' | translate">
+      <ui-field [label]="'interface.task.this_task' | translate">
         <ui-select formControlName="direction" [options]="directions" />
       </ui-field>
-      <ui-field required [label]="'Task.otherTask' | translate" [error]="form.controls.taskId | fieldError">
+      <ui-field required [label]="'interface.task.other_task' | translate" [error]="form.controls.taskId | fieldError">
         <ui-combobox
           remote
           formControlName="taskId"
           [options]="options()"
-          [placeholder]="'Task.find' | translate"
-          [clearLabel]="'Basic.clear' | translate"
+          [placeholder]="'interface.task.find' | translate"
+          [clearLabel]="'interface.basic.clear' | translate"
           (searchChange)="search.set($event)"
         >
           <ui-load-more
             [loading]="tasks.loading()"
             [hasMore]="tasks.hasMore()"
-            [error]="tasks.failed() ? ('Errors.loadHeading' | translate) : undefined"
+            [error]="tasks.failed() ? ('interface.errors.load_heading' | translate) : undefined"
             (loadMore)="tasks.more()"
           />
         </ui-combobox>
@@ -24,9 +24,9 @@
     </ui-form-grid>
   </form>
   <button uiButton uiDialogActions type="button" appearance="text" (click)="dialog.close(false)">
-    {{ 'Basic.cancel' | translate }}
+    {{ 'interface.basic.cancel' | translate }}
   </button>
   <button uiButton uiDialogActions type="submit" form="link-form" [loading]="saving()">
-    {{ 'Basic.add' | translate }}
+    {{ 'interface.basic.add' | translate }}
   </button>
 </ui-dialog>

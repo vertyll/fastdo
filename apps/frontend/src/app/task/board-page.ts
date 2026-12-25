@@ -141,10 +141,12 @@ export class BoardPage {
   });
 
   protected readonly positionText = ({ list, index }: UiSortPlace, count: number): string =>
-    this.translate.instant('Board.placed', {
+    this.translate.instant('interface.board.placed', {
       place: index + 1,
       count,
-      column: this.columns().find(column => column.id === list)?.name || this.translate.instant('Project.noStatus'),
+      column:
+        this.columns().find(column => column.id === list)?.name ||
+        this.translate.instant('interface.project.no_status'),
     });
 
   constructor() {

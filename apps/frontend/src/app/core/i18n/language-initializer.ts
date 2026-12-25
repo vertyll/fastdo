@@ -3,13 +3,14 @@ import localeEn from '@angular/common/locales/en';
 import localePl from '@angular/common/locales/pl';
 import { inject } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
+import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { LocalStorage } from '../../shared/services/local-storage';
 import { Language } from '../../shared/services/language';
 import { SELECTED_LANGUAGE_KEY } from '../../app.constants';
 import { KeycloakPreferences } from '../keycloak';
 
-export function initializeLanguage(): void {
+export function initializeLanguage(): Observable<void> {
   registerLocaleData(localePl, 'pl');
   registerLocaleData(localeEn, 'en');
 
@@ -19,7 +20,7 @@ export function initializeLanguage(): void {
 
   translate.addLangs(environment.availableLanguages);
 
-  inject(Language).start(startingLanguage(translate, storage, keycloak));
+  return inject(Language).start(startingLanguage(translate, storage, keycloak));
 }
 
 /**

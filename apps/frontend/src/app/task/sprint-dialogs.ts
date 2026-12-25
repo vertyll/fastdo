@@ -67,14 +67,16 @@ export class SprintDialogs {
     }
     const amount = estimateOf(task, unit);
     return this.confirmations.ask(
-      'Sprint.scopeHeading',
-      running === to ? 'Sprint.scopeGrows' : 'Sprint.scopeShrinks',
+      'interface.sprint.scope_heading',
+      running === to ? 'interface.sprint.scope_grows' : 'interface.sprint.scope_shrinks',
       {
         task: task.name,
         sprint: running.name,
-        estimate: amount ? this.estimates.transform(amount, unit) : this.translate.instant('Sprint.noEstimate'),
+        estimate: amount
+          ? this.estimates.transform(amount, unit)
+          : this.translate.instant('interface.sprint.no_estimate'),
       },
-      'Sprint.scopeConfirm',
+      'interface.sprint.scope_confirm',
     );
   }
 

@@ -1,13 +1,13 @@
-<ui-page-header [heading]="'Notifications.settings' | translate">
-  {{ 'Notifications.settingsHint' | translate }}
+<ui-page-header [heading]="'interface.notifications.settings' | translate">
+  {{ 'interface.notifications.settings_hint' | translate }}
 </ui-page-header>
 @if (state.settings(); as settings) {
   <form [formGroup]="form()" (ngSubmit)="save()">
-    <ui-scroll-area framed [label]="'Notifications.settings' | translate">
+    <ui-scroll-area framed [label]="'interface.notifications.settings' | translate">
       <table uiTable striped>
         <thead>
           <tr>
-            <th scope="col">{{ 'Notifications.type' | translate }}</th>
+            <th scope="col">{{ 'interface.notifications.type' | translate }}</th>
             @for (channel of channels; track channel.key) {
               @let chosen = share(channel.key);
               <th scope="col">
@@ -27,7 +27,7 @@
         </thead>
         <tbody>
           @for (type of settings.availableTypes; track type) {
-            @let name = 'Notifications.types.' + type | translate;
+            @let name = 'interface.notifications.types.' + type.toLowerCase() | translate;
             <tr [formGroupName]="type">
               <th scope="row">{{ name }}</th>
               <td>
@@ -35,7 +35,7 @@
                   type="checkbox"
                   uiCheckbox
                   formControlName="app"
-                  [attr.aria-label]="name + ', ' + ('Notifications.inApp' | translate)"
+                  [attr.aria-label]="name + ', ' + ('interface.notifications.in_app' | translate)"
                 />
               </td>
               <td>
@@ -43,7 +43,7 @@
                   type="checkbox"
                   uiCheckbox
                   formControlName="email"
-                  [attr.aria-label]="name + ', ' + ('Notifications.byEmail' | translate)"
+                  [attr.aria-label]="name + ', ' + ('interface.notifications.by_email' | translate)"
                 />
               </td>
             </tr>
@@ -52,7 +52,7 @@
       </table>
     </ui-scroll-area>
     <ui-form-actions>
-      <button uiButton type="submit" [loading]="saving()">{{ 'Basic.save' | translate }}</button>
+      <button uiButton type="submit" [loading]="saving()">{{ 'interface.basic.save' | translate }}</button>
     </ui-form-actions>
   </form>
 } @else if (state.settingsFailed()) {

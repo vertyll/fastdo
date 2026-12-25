@@ -42,5 +42,5 @@ export function formatDuration(minutes: number): string {
 /** Refuses a text that is not a time spent, such as "1h 30m"; an empty one is for `Validators.required`. */
 export function durationValidator(control: AbstractControl<string | null>): ValidationErrors | null {
   const text = control.value?.trim();
-  return !text || parseDuration(text) !== null ? null : { duration: 'WorkLog.durationInvalid' };
+  return !text || parseDuration(text) !== null ? null : { duration: 'interface.work_log.duration_invalid' };
 }

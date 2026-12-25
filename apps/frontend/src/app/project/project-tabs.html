@@ -1,8 +1,8 @@
 @if (space.project(); as project) {
   <ui-page-header [heading]="project.name">
-    <ui-breadcrumb uiPageAbove [label]="'Basic.breadcrumb' | translate">
+    <ui-breadcrumb uiPageAbove [label]="'interface.basic.breadcrumb' | translate">
       <ui-breadcrumb-item
-        ><a routerLink="/projects">{{ 'Project.title' | translate }}</a></ui-breadcrumb-item
+        ><a routerLink="/projects">{{ 'interface.project.title' | translate }}</a></ui-breadcrumb-item
       >
       <ui-breadcrumb-item
         ><span aria-current="page">{{ project.name }}</span></ui-breadcrumb-item
@@ -12,13 +12,13 @@
     {{ project.description }}
     @if (space.plans()) {
       <a uiButton uiPageActions [routerLink]="['/projects', project.id, 'tasks', 'new']">
-        <ng-icon name="heroPlus" size="18" />{{ 'Task.addTask' | translate }}
+        <ng-icon name="heroPlus" size="18" />{{ 'interface.task.add_task' | translate }}
       </a>
     }
-    <nav uiNavBar uiPageBelow [attr.aria-label]="'Project.pages' | translate">
+    <nav uiNavBar uiPageBelow [attr.aria-label]="'interface.project.pages' | translate">
       @for (page of pages(); track page) {
         <a uiNavBarItem routerLinkActive ariaCurrentWhenActive="page" [routerLink]="['/projects', project.id, page]">
-          {{ 'Project.tabs.' + page | translate }}
+          {{ 'interface.project.tabs.' + page | translate }}
         </a>
       }
     </nav>
@@ -27,5 +27,7 @@
 @if (seesTasks() || edits()) {
   <router-outlet />
 } @else {
-  <ui-empty-state [heading]="'Project.noAccess' | translate">{{ 'Project.noAccessHint' | translate }}</ui-empty-state>
+  <ui-empty-state [heading]="'interface.project.no_access' | translate">{{
+    'interface.project.no_access_hint' | translate
+  }}</ui-empty-state>
 }

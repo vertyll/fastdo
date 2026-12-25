@@ -1,41 +1,41 @@
-<ui-page-header [heading]="'Admin.roles' | translate">
-  {{ 'Admin.rolesHint' | translate }}
+<ui-page-header [heading]="'interface.admin.roles' | translate">
+  {{ 'interface.admin.roles_hint' | translate }}
   <button uiButton uiPageActions type="button" [disabled]="!loaded()" (click)="edit(null)">
-    {{ 'Admin.newRole' | translate }}
+    {{ 'interface.admin.new_role' | translate }}
   </button>
 </ui-page-header>
 <ui-filter-bar>
   <app-search-field
     uiFilterSearch
-    [label]="'Admin.searchRoles' | translate"
+    [label]="'interface.admin.search_roles' | translate"
     [query]="find()"
     (queryChange)="search($event)"
   />
   <ui-filter
     single
-    [label]="'Admin.roleScope' | translate"
-    [clearLabel]="'Admin.allScopes' | translate"
+    [label]="'interface.admin.role_scope' | translate"
+    [clearLabel]="'interface.admin.all_scopes' | translate"
     [options]="scopes()"
     [value]="scope() ? [scope()] : []"
     (valueChange)="narrow($event[0] ?? '')"
   />
   <button uiButton type="button" appearance="text" [disabled]="!narrowed()" (click)="clear()">
-    {{ 'Filters.clearFilters' | translate }}
+    {{ 'interface.filters.clear_filters' | translate }}
   </button>
 </ui-filter-bar>
 @if (loaded()) {
-  <ui-table-bar [countText]="'Admin.found' | translate: { count: roles().length }" />
+  <ui-table-bar [countText]="'interface.admin.found' | translate: { count: roles().length }" />
   @if (roles().length) {
     <ui-loading [active]="resource.isLoading()">
-      <ui-scroll-area framed [label]="'Admin.roles' | translate">
+      <ui-scroll-area framed [label]="'interface.admin.roles' | translate">
         <table uiTable striped>
           <thead>
             <tr>
-              <th scope="col">{{ 'Admin.role' | translate }}</th>
-              <th scope="col">{{ 'Admin.roleScope' | translate }}</th>
-              <th scope="col">{{ 'Admin.permissions' | translate }}</th>
+              <th scope="col">{{ 'interface.admin.role' | translate }}</th>
+              <th scope="col">{{ 'interface.admin.role_scope' | translate }}</th>
+              <th scope="col">{{ 'interface.admin.permissions' | translate }}</th>
               <th scope="col" uiTableCell="actions" uiTableSticky="end">
-                {{ 'Basic.actions' | translate }}
+                {{ 'interface.basic.actions' | translate }}
               </th>
             </tr>
           </thead>
@@ -46,28 +46,34 @@
                   <span class="badges">
                     {{ role.name }}
                     @if (role.system) {
-                      <ui-badge>{{ 'Admin.roleSystem' | translate }}</ui-badge>
+                      <ui-badge>{{ 'interface.admin.role_system' | translate }}</ui-badge>
                     }
                   </span>
                   <span class="note">{{ describe(role) }}</span>
                 </th>
-                <td>{{ (role.scope === 'PROJECT' ? 'Admin.scopeProject' : 'Admin.scopeGlobal') | translate }}</td>
+                <td>
+                  {{
+                    (role.scope === 'PROJECT' ? 'interface.admin.scope_project' : 'interface.admin.scope_global')
+                      | translate
+                  }}
+                </td>
                 <td>
                   <span class="badges">
                     @if (role.unrestricted) {
-                      <ui-badge tone="warning" [uiTooltip]="'Admin.roleUnrestrictedHint' | translate">{{
-                        'Admin.roleUnrestricted' | translate
+                      <ui-badge tone="warning" [uiTooltip]="'interface.admin.role_unrestricted_hint' | translate">{{
+                        'interface.admin.role_unrestricted' | translate
                       }}</ui-badge>
                     } @else {
                       @for (permission of role.permissions.slice(0, mostPermissions); track permission) {
                         <ui-badge shape="code">{{ permission }}</ui-badge>
                       } @empty {
-                        {{ 'Admin.roleGrantsNothing' | translate }}
+                        {{ 'interface.admin.role_grants_nothing' | translate }}
                       }
                       @if (role.permissions.length > mostPermissions) {
                         <button uiButton class="more" type="button" appearance="text" (click)="edit(role)">
                           {{
-                            'Admin.morePermissions' | translate: { count: role.permissions.length - mostPermissions }
+                            'interface.admin.more_permissions'
+                              | translate: { count: role.permissions.length - mostPermissions }
                           }}
                         </button>
                       }
@@ -81,7 +87,7 @@
                       iconOnly
                       type="button"
                       appearance="text"
-                      [attr.aria-label]="'Admin.roleActions' | translate: { name: role.name }"
+                      [attr.aria-label]="'interface.admin.role_actions' | translate: { name: role.name }"
                       [uiMenuTrigger]="actions"
                     >
                       <ng-icon name="heroEllipsisVertical" size="18" />
@@ -89,11 +95,11 @@
                     <ng-template #actions>
                       <ui-menu>
                         <button uiMenuItem type="button" (activated)="edit(role)">
-                          {{ 'Basic.edit' | translate }}
+                          {{ 'interface.basic.edit' | translate }}
                         </button>
                         @if (!role.system) {
                           <button uiMenuItem type="button" tone="danger" (activated)="delete(role)">
-                            {{ 'Basic.delete' | translate }}
+                            {{ 'interface.basic.delete' | translate }}
                           </button>
                         }
                       </ui-menu>
@@ -108,7 +114,9 @@
     </ui-loading>
     <app-paginator [total]="roles().length" [paging]="paging" />
   } @else {
-    <ui-empty-state [heading]="'Admin.noRoles' | translate">{{ 'Filters.changeHint' | translate }}</ui-empty-state>
+    <ui-empty-state [heading]="'interface.admin.no_roles' | translate">{{
+      'interface.filters.change_hint' | translate
+    }}</ui-empty-state>
   }
 } @else if (resource.error()) {
   <app-load-failed (retry)="resource.reload()" />

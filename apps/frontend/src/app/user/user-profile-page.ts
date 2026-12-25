@@ -93,7 +93,7 @@ export class UserProfilePage {
       })
       .pipe(finalize(() => this.saving.set(false)))
       .subscribe({
-        next: () => this.messages.success('Profile.updateSuccess'),
+        next: () => this.messages.success('interface.profile.update_success'),
         error: (error: unknown) => showServerErrors(form, error),
       });
   }

@@ -13,11 +13,11 @@ import { UiButton } from '@vertyll/ui/button';
 import { UiDialog } from '@vertyll/ui/dialog';
 import { UiField, UiInput } from '@vertyll/ui/field';
 import { catchError, finalize, forkJoin, map, of } from 'rxjs';
+import { IcuPattern } from '../../core/i18n/icu-pattern';
 import { FieldErrorPipe } from '../../shared/pipes/field-error-pipe';
 import { Messages } from '../../shared/services/messages';
 import { showInvalid } from '../../shared/utils/form-errors';
 import { TranslationAdminApi } from '../data-access/translation-admin-api';
-import { argumentDrift, bracesBalanced } from '../utils/icu';
 
 /** One text in one language. */
 export interface EditTarget {
@@ -28,7 +28,7 @@ export interface EditTarget {
   readonly version: number | null;
 }
 
-/** Rewords texts of the back end. A text keeps the arguments it is filled in with, such as `{name}`. */
+/** Rewords texts of the back end. A text uses only the arguments it is filled in with, such as `{name}`. */
 @Component({
   selector: 'app-translation-form',
   imports: [FieldErrorPipe, ReactiveFormsModule, TranslatePipe, UiButton, UiDialog, UiField, UiInput],
@@ -52,7 +52,7 @@ export class TranslationForm {
       target =>
         new FormControl(target.effectiveValue ?? '', {
           nonNullable: true,
-          validators: [Validators.required, control => this.keepsArguments(control, target)],
+          validators: [Validators.required, control => this.checkPattern(control, target)],
         }),
     ),
   );
@@ -82,23 +82,38 @@ export class TranslationForm {
       .pipe(finalize(() => this.saving.set(false)))
       .subscribe(results => {
         if (results.includes(false)) {
-          this.messages.error('Admin.saveError');
+          this.messages.error('interface.admin.save_error');
         } else {
-          this.messages.success('Admin.saved');
+          this.messages.success('interface.admin.saved');
         }
         this.dialog.close(true);
       });
   }
 
-  private keepsArguments({ value }: AbstractControl<string>, target: EditTarget): ValidationErrors | null {
-    if (!bracesBalanced(value)) {
-      return { braces: 'Admin.unbalancedBraces' };
+  /** Checks what the back end does too, so a text it would refuse is not sent. */
+  private checkPattern({ value }: AbstractControl<string>, target: EditTarget): ValidationErrors | null {
+    const pattern = IcuPattern.parse(value, target.language);
+    if (!pattern) {
+      return { pattern: 'interface.admin.invalid_pattern' };
     }
-    const drift = argumentDrift(target.defaultValue, value);
-    if (!drift) {
-      return null;
+    const forms = pattern.requiredPluralForms();
+    if (forms) {
+      return { forms: this.translate.instant('interface.admin.plural_forms', { forms }) };
     }
-    const names = [...drift.missing, ...drift.unexpected].map(name => `{${name}}`).join(', ');
-    return { drift: this.translate.instant('Admin.argumentDrift', { names }) };
+    const names = this.unknownIn(pattern, target);
+    return names ? { unknown: this.translate.instant('interface.admin.unknown_placeholders', { names }) } : null;
+  }
+
+  private unknownIn(pattern: IcuPattern, { defaultValue, language }: EditTarget): string {
+    const original = defaultValue === null ? null : IcuPattern.parse(defaultValue, language);
+    if (!original) {
+      return '';
+    }
+    const known = original.arguments();
+    return [...pattern.arguments()]
+      .filter(name => !known.has(name))
+      .sort((a, b) => a.localeCompare(b))
+      .map(name => `{${name}}`)
+      .join(', ');
   }
 }

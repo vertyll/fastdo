@@ -117,7 +117,9 @@ export class TaskDetailsPage {
   protected readonly statusId = linkedSignal(() => this.details()?.task.statusId ?? null);
   private readonly status = computed(() => this.space.statuses().find(({ id }) => id === this.statusId()));
   protected readonly statusColor = computed(() => this.status()?.color ?? null);
-  protected readonly statusName = computed(() => this.status()?.name ?? this.translate.instant('Project.noStatus'));
+  protected readonly statusName = computed(
+    () => this.status()?.name ?? this.translate.instant('interface.project.no_status'),
+  );
 
   /** An epic opens on its tasks, any other task on what was said about it. */
   protected readonly tab = linkedSignal<string | undefined>(() =>
@@ -160,10 +162,15 @@ export class TaskDetailsPage {
 
   protected async delete(): Promise<void> {
     const task = this.details()?.task;
-    if (task && (await this.confirmations.destructive('Task.deleteTask', 'Task.deleteText', { name: task.name }))) {
+    if (
+      task &&
+      (await this.confirmations.destructive('interface.task.delete_task', 'interface.task.delete_text', {
+        name: task.name,
+      }))
+    ) {
       this.api.delete(task.id, task.version).subscribe({
         next: () => {
-          this.messages.success('Task.deleted', { count: 1 });
+          this.messages.success('interface.task.deleted', { count: 1 });
           void this.router.navigate(['/projects', task.projectId]);
         },
         error: () => {},

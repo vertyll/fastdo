@@ -10,11 +10,11 @@
             <span class="muted">
               {{ comment.createdAt | appDate: 'moment' }}
               @if (comment.updatedAt !== comment.createdAt) {
-                · {{ 'Task.edited' | translate }}
+                · {{ 'interface.task.edited' | translate }}
               }
             </span>
             @if (comment.visibility === team) {
-              <ui-badge>{{ 'Task.commentVisibilities.TEAM' | translate }}</ui-badge>
+              <ui-badge>{{ 'interface.task.comment_visibilities.team' | translate }}</ui-badge>
             }
           </span>
           @if ((own && writes()) || plans()) {
@@ -23,7 +23,7 @@
               iconOnly
               type="button"
               appearance="text"
-              [attr.aria-label]="'Task.commentActions' | translate"
+              [attr.aria-label]="'interface.task.comment_actions' | translate"
               [uiMenuTrigger]="actions"
             >
               <ng-icon name="heroEllipsisVertical" size="18" />
@@ -32,11 +32,11 @@
               <ui-menu>
                 @if (own) {
                   <button uiMenuItem type="button" (activated)="editing.set(comment.id)">
-                    {{ 'Basic.edit' | translate }}
+                    {{ 'interface.basic.edit' | translate }}
                   </button>
                 }
                 <button uiMenuItem type="button" tone="danger" (activated)="delete(comment)">
-                  {{ 'Basic.delete' | translate }}
+                  {{ 'interface.basic.delete' | translate }}
                 </button>
               </ui-menu>
             </ng-template>
@@ -59,7 +59,7 @@
       </div>
     </li>
   } @empty {
-    <li class="muted">{{ 'Task.noComments' | translate }}</li>
+    <li class="muted">{{ 'interface.task.no_comments' | translate }}</li>
   }
 </ul>
 @if (writes()) {

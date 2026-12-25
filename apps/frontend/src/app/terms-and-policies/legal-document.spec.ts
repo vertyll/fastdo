@@ -15,29 +15,27 @@ describe('LegalDocument', () => {
       ],
     });
     TestBed.inject(TranslateService).setTranslation('pl', {
-      Legal: {
-        title: 'Regulamin',
-        sections: [
-          { title: 'Kontakt', content: 'Napisz na kontakt@fastdo.dev.' },
-          { title: 'Prawa', items: ['Dostęp', 'Usunięcie'] },
-        ],
-      },
+      'interface.legal.title': 'Regulamin',
+      'interface.legal.sections.contact.title': 'Kontakt',
+      'interface.legal.sections.contact.content': 'Napisz na kontakt@fastdo.dev.',
+      'interface.legal.sections.rights.title': 'Prawa',
+      'interface.legal.sections.rights.content': 'Dostęp i usunięcie.',
     });
     TestBed.inject(TranslateService).use('pl');
   });
 
-  it('renders every section although the message compiler turns lists into objects', async () => {
+  it('renders each section with its title and its content', async () => {
     const fixture = TestBed.createComponent(LegalDocument);
-    fixture.componentRef.setInput('titleKey', 'Legal.title');
-    fixture.componentRef.setInput('sectionsKey', 'Legal.sections');
+    fixture.componentRef.setInput('titleKey', 'interface.legal.title');
+    fixture.componentRef.setInput('sectionsKey', 'interface.legal.sections');
+    fixture.componentRef.setInput('sections', ['contact', 'rights']);
     await fixture.whenStable();
 
     const element: HTMLElement = fixture.nativeElement;
-    expect([...element.querySelectorAll('h2')].map(heading => heading.textContent?.trim())).toEqual([
-      'Kontakt',
-      'Prawa',
-    ]);
-    expect([...element.querySelectorAll('li')].map(item => item.textContent?.trim())).toEqual(['Dostęp', 'Usunięcie']);
+    const texts = (selector: string): string[] =>
+      [...element.querySelectorAll(selector)].map(({ textContent }) => (textContent ?? '').trim());
+    expect(texts('h2')).toEqual(['Kontakt', 'Prawa']);
+    expect(texts('p')).toEqual(['Napisz na kontakt@fastdo.dev.', 'Dostęp i usunięcie.']);
     expect(element.querySelector('a')?.getAttribute('href')).toBe('mailto:kontakt@fastdo.dev');
   });
 });

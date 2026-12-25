@@ -68,7 +68,7 @@ export class LinkForm {
 
   protected readonly directions = DIRECTIONS.map(({ value, type, outward }) => ({
     value,
-    label: this.translate.instant(`Task.linkTypes.${type}.${outward ? 'outward' : 'inward'}`),
+    label: this.translate.instant(`interface.task.link_types.${type.toLowerCase()}.${outward ? 'outward' : 'inward'}`),
   }));
 
   protected readonly search = signal('');

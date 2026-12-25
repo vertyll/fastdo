@@ -3,8 +3,8 @@
   iconOnly
   type="button"
   [loading]="busy()"
-  [attr.aria-label]="'Basic.accept' | translate"
-  [uiTooltip]="'Basic.accept' | translate"
+  [attr.aria-label]="'interface.basic.accept' | translate"
+  [uiTooltip]="'interface.basic.accept' | translate"
   (click)="answered.emit(true)"
 >
   <ng-icon name="heroCheck" size="18" />
@@ -15,8 +15,8 @@
   type="button"
   appearance="outlined"
   [disabled]="busy()"
-  [attr.aria-label]="'Basic.reject' | translate"
-  [uiTooltip]="'Basic.reject' | translate"
+  [attr.aria-label]="'interface.basic.reject' | translate"
+  [uiTooltip]="'interface.basic.reject' | translate"
   (click)="answered.emit(false)"
 >
   <ng-icon name="heroXMark" size="18" />

@@ -146,37 +146,37 @@ export class TaskListPage {
     const plan = this.plan.hasValue() ? this.plan.value() : { epics: [], sprints: [] };
     return [
       {
-        key: 'Task.status',
+        key: 'interface.task.status',
         chosen: this.status,
         options: this.space.statuses().map(({ id, name }) => ({ value: id, label: name })),
       },
       {
-        key: 'Task.type',
+        key: 'interface.task.type',
         chosen: this.type,
-        options: translatedOptions(this.translate, 'Task.types', Object.values(TaskTypeEnum)),
+        options: translatedOptions(this.translate, 'interface.task.types', Object.values(TaskTypeEnum)),
       },
       {
-        key: 'Task.priority',
+        key: 'interface.task.priority',
         chosen: this.priority,
-        options: translatedOptions(this.translate, 'Task.priorities', Object.values(TaskPriorityEnum)),
+        options: translatedOptions(this.translate, 'interface.task.priorities', Object.values(TaskPriorityEnum)),
       },
       {
-        key: 'Task.assignee',
+        key: 'interface.task.assignee',
         chosen: this.assignee,
         options: this.space.people(),
       },
       {
-        key: 'Task.category',
+        key: 'interface.task.category',
         chosen: this.category,
         options: this.space.categories().map(({ id, name }) => ({ value: id, label: name })),
       },
       {
-        key: 'Task.epic',
+        key: 'interface.task.epic',
         chosen: this.epic,
         options: plan.epics.map(({ id, name }) => ({ value: id, label: name })),
       },
       {
-        key: 'Task.sprint',
+        key: 'interface.task.sprint',
         chosen: this.sprint,
         options: plan.sprints.map(({ id, name }) => ({ value: id, label: name })),
       },
@@ -248,20 +248,28 @@ export class TaskListPage {
   }
 
   protected async delete(task: TaskListItem): Promise<void> {
-    if (await this.confirmations.destructive('Task.deleteTask', 'Task.deleteText', { name: task.name })) {
+    if (
+      await this.confirmations.destructive('interface.task.delete_task', 'interface.task.delete_text', {
+        name: task.name,
+      })
+    ) {
       this.api.delete(task.id, task.version).subscribe({ next: () => this.afterDeletion(1), error: () => {} });
     }
   }
 
   protected async deleteSelected(): Promise<void> {
     const ids = [...this.selection.ids()];
-    if (await this.confirmations.destructive('Task.deleteTasks', 'Task.deleteManyText', { count: ids.length })) {
+    if (
+      await this.confirmations.destructive('interface.task.delete_tasks', 'interface.task.delete_many_text', {
+        count: ids.length,
+      })
+    ) {
       this.api.batchDelete(ids).subscribe({ next: count => this.afterDeletion(count), error: () => {} });
     }
   }
 
   private afterDeletion(count: number): void {
-    this.messages.success('Task.deleted', { count });
+    this.messages.success('interface.task.deleted', { count });
     this.resource.reload();
   }
 }

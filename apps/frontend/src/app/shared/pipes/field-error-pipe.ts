@@ -12,15 +12,15 @@ const MESSAGES: Record<
   email: { key: 'email' },
   min: { key: 'min', params: details => ({ minValue: details['min'] }) },
   max: { key: 'max', params: details => ({ maxValue: details['max'] }) },
-  minlength: { key: 'minLength', params: details => ({ minLength: details['requiredLength'] }) },
-  maxlength: { key: 'maxLength', params: details => ({ maxLength: details['requiredLength'] }) },
+  minlength: { key: 'min_length', params: details => ({ minLength: details['requiredLength'] }) },
+  maxlength: { key: 'max_length', params: details => ({ maxLength: details['requiredLength'] }) },
 };
 
 /**
  * What is wrong with a field, for the `error` of its `ui-field`; nothing while it was only passed through.
  *
  * It is impure, as a control changes without a new reference. A validator of the application's own gives the key of its
- * message as the error's value, such as `{ duration: 'WorkLog.durationInvalid' }`.
+ * message as the error's value, such as `{ duration: 'interface.work_log.duration_invalid' }`.
  */
 @Pipe({ name: 'fieldError', pure: false })
 export class FieldErrorPipe implements PipeTransform {
@@ -34,7 +34,7 @@ export class FieldErrorPipe implements PipeTransform {
     const [name, details] = Object.entries(errors)[0];
     const message = MESSAGES[name];
     return message
-      ? this.translate.instant(`FormValidationMessage.${message.key}`, message.params?.(details))
+      ? this.translate.instant(`interface.form_validation_message.${message.key}`, message.params?.(details))
       : this.translate.instant(String(details));
   }
 }

@@ -41,7 +41,7 @@ export class CommentForm implements OnInit {
   });
 
   protected readonly visibilities = computed(() =>
-    translatedOptions(this.translate, 'Task.commentVisibilities', Object.values(CommentVisibilityEnum)),
+    translatedOptions(this.translate, 'interface.task.comment_visibilities', Object.values(CommentVisibilityEnum)),
   );
 
   public ngOnInit(): void {

@@ -118,23 +118,27 @@ export class TaskFormPage {
   });
 
   protected readonly types = computed(() =>
-    translatedOptions(this.translate, 'Task.types', Object.values(TaskTypeEnum)),
+    translatedOptions(this.translate, 'interface.task.types', Object.values(TaskTypeEnum)),
   );
   protected readonly priorities = computed(() =>
-    translatedOptions(this.translate, 'Task.priorities', Object.values(TaskPriorityEnum)),
+    translatedOptions(this.translate, 'interface.task.priorities', Object.values(TaskPriorityEnum)),
   );
-  protected readonly statuses = computed(() => this.withNothing('Project.noStatus', this.space.statuses()));
+  protected readonly statuses = computed(() => this.withNothing('interface.project.no_status', this.space.statuses()));
   protected readonly categories = computed(() =>
     this.space.categories().map(({ id, name }) => ({ value: id, label: name })),
   );
-  protected readonly epics = computed(() => this.withNothing('Task.noEpic', this.loaded()?.plan.epics ?? []));
-  protected readonly accessRoles = computed(() => this.withNothing('Task.noAccessRole', this.loaded()?.roles ?? []));
+  protected readonly epics = computed(() =>
+    this.withNothing('interface.task.no_epic', this.loaded()?.plan.epics ?? []),
+  );
+  protected readonly accessRoles = computed(() =>
+    this.withNothing('interface.task.no_access_role', this.loaded()?.roles ?? []),
+  );
 
   /** Open sprints, and the one the task is in though it has ended. */
   protected readonly sprints = computed(() => {
     const { plan, details } = this.loaded() ?? {};
     return this.withNothing(
-      'Task.noSprint',
+      'interface.task.no_sprint',
       (plan?.sprints ?? []).filter(
         ({ id, state }) => state !== SprintStateEnum.COMPLETED || id === details?.task.sprintId,
       ),
@@ -184,7 +188,7 @@ export class TaskFormPage {
       .pipe(finalize(() => this.saving.set(false)))
       .subscribe({
         next: task => {
-          this.messages.success(this.taskId() ? 'Task.updated' : 'Task.added');
+          this.messages.success(this.taskId() ? 'interface.task.updated' : 'interface.task.added');
           void this.router.navigate(['/projects', task.projectId, 'tasks', task.id]);
         },
         error: (error: unknown) => showServerErrors(this.form, error),

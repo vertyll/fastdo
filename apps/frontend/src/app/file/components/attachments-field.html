@@ -2,11 +2,11 @@
   <ui-file-drop
     multiple
     size="small"
-    [label]="'File.drop' | translate"
+    [label]="'interface.file.drop' | translate"
     [accept]="accept()"
     (filesSelected)="add($event)"
   >
-    {{ 'File.limits' | translate: { most: most(), megabytes: mostMegabytes() } }}
+    {{ 'interface.file.limits' | translate: { most: most(), megabytes: mostMegabytes() } }}
   </ui-file-drop>
 }
 @for (id of ids(); track id) {
@@ -18,7 +18,7 @@
       type="button"
       appearance="text"
       [disabled]="disabled()"
-      [attr.aria-label]="'File.remove' | translate"
+      [attr.aria-label]="'interface.file.remove' | translate"
       (click)="remove(id)"
     >
       <ng-icon name="heroXMark" size="18" />
@@ -29,7 +29,7 @@
   <ui-file
     [name]="upload.file.name"
     [progress]="upload.percent"
-    [progressLabel]="'File.uploading' | translate: { name: upload.file.name }"
+    [progressLabel]="'interface.file.uploading' | translate: { name: upload.file.name }"
   >
     {{ upload.file.size | uiBytes: language.current() }} · {{ upload.percent }}%
     <button
@@ -38,7 +38,7 @@
       iconOnly
       type="button"
       appearance="text"
-      [attr.aria-label]="'File.cancel' | translate: { name: upload.file.name }"
+      [attr.aria-label]="'interface.file.cancel' | translate: { name: upload.file.name }"
       (click)="cancel(upload.file)"
     >
       <ng-icon name="heroXMark" size="18" />

@@ -73,13 +73,13 @@ export class ReportsPage {
       return [];
     }
     return [
-      { key: 'Reports.completed', value: `${summary.completed} / ${summary.total}` },
+      { key: 'interface.reports.completed', value: `${summary.completed} / ${summary.total}` },
       ...(this.space.inPoints()
-        ? [{ key: 'Reports.points', value: `${summary.completedPoints} / ${summary.totalPoints}` }]
+        ? [{ key: 'interface.reports.points', value: `${summary.completedPoints} / ${summary.totalPoints}` }]
         : []),
-      { key: 'Reports.overdue', value: String(summary.overdue) },
+      { key: 'interface.reports.overdue', value: String(summary.overdue) },
       {
-        key: 'Reports.time',
+        key: 'interface.reports.time',
         value:
           !this.space.inPoints() && summary.estimateMinutes
             ? `${formatDuration(summary.workedMinutes)} / ${formatDuration(summary.estimateMinutes)}`
@@ -91,16 +91,16 @@ export class ReportsPage {
   protected readonly statusShares = computed(() =>
     shares(
       (this.summary()?.byStatus ?? []).map(({ name, tasks }) => ({
-        name: name ?? this.text('Project.noStatus'),
+        name: name ?? this.text('interface.project.no_status'),
         value: tasks,
       })),
-      this.text('Reports.others'),
+      this.text('interface.reports.others'),
     ),
   );
 
   protected readonly typeShares = computed(() =>
     Object.entries(this.summary()?.byType ?? {}).map(([type, tasks]) => ({
-      name: this.text(`Task.types.${type}`),
+      name: this.text(`interface.task.types.${type.toLowerCase()}`),
       value: tasks ?? 0,
     })),
   );
@@ -110,8 +110,8 @@ export class ReportsPage {
     return {
       names: weeks.map(({ startsOn }) => this.day(startsOn)),
       series: [
-        { name: this.text('Reports.created'), values: weeks.map(({ created }) => created) },
-        { name: this.text('Reports.finished'), values: weeks.map(({ completed }) => completed) },
+        { name: this.text('interface.reports.created'), values: weeks.map(({ created }) => created) },
+        { name: this.text('interface.reports.finished'), values: weeks.map(({ completed }) => completed) },
       ],
     };
   });
@@ -121,11 +121,11 @@ export class ReportsPage {
       .sort((one, other) => other.openTasks - one.openTasks)
       .slice(0, MOST_PEOPLE);
     return {
-      names: people.map(({ user }) => user?.displayName ?? this.text('Task.nobody')),
+      names: people.map(({ user }) => user?.displayName ?? this.text('interface.task.nobody')),
       series: [
-        { name: this.text('Reports.openTasks'), values: people.map(({ openTasks }) => openTasks) },
+        { name: this.text('interface.reports.open_tasks'), values: people.map(({ openTasks }) => openTasks) },
         ...(this.space.inPoints()
-          ? [{ name: this.text('Reports.openPoints'), values: people.map(({ openPoints }) => openPoints) }]
+          ? [{ name: this.text('interface.reports.open_points'), values: people.map(({ openPoints }) => openPoints) }]
           : []),
       ],
     };
@@ -136,8 +136,8 @@ export class ReportsPage {
     return {
       names: sprints.map(({ name }) => name),
       series: [
-        { name: this.text('Reports.committed'), values: sprints.map(({ committed }) => committed) },
-        { name: this.text('Reports.delivered'), values: sprints.map(({ completed }) => completed) },
+        { name: this.text('interface.reports.committed'), values: sprints.map(({ committed }) => committed) },
+        { name: this.text('interface.reports.delivered'), values: sprints.map(({ completed }) => completed) },
       ],
     };
   });
@@ -171,10 +171,13 @@ export class ReportsPage {
       names: days.map(({ date }) => this.day(date)),
       series: [
         {
-          name: this.text('Reports.left'),
+          name: this.text('interface.reports.left'),
           values: days.map(day => (inPoints ? day.remainingPoints : day.remainingTasks)),
         },
-        { name: this.text('Reports.ideal'), values: idealLine(inPoints ? totalPoints : totalTasks, days.length) },
+        {
+          name: this.text('interface.reports.ideal'),
+          values: idealLine(inPoints ? totalPoints : totalTasks, days.length),
+        },
       ],
     };
   });
@@ -188,7 +191,7 @@ export class ReportsPage {
   }
 
   private day(date: string): string {
-    return formatDate(date, 'shortDay', this.language.current());
+    return formatDate(date, 'shortDay', this.language.locale());
   }
 
   private text(key: string): string {

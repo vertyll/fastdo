@@ -1,4 +1,4 @@
-import { HttpErrorResponse, HttpInterceptorFn, HttpStatusCode } from '@angular/common/http';
+import { HttpContextToken, HttpErrorResponse, HttpInterceptorFn, HttpStatusCode } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { throwError } from 'rxjs';
@@ -8,8 +8,11 @@ import { KeycloakPages } from '../keycloak';
 import { Messages } from '../../shared/services/messages';
 import { errorKeyOf, errorParamsOf } from '../../shared/utils/api-error.utils';
 
-const NETWORK_UNREACHABLE = 'Errors.network';
-const UNEXPECTED = 'Errors.unexpected';
+const NETWORK_UNREACHABLE = 'interface.errors.network';
+const UNEXPECTED = 'interface.errors.unexpected';
+
+/** Which failures of a request its caller shows itself, better than a message can. */
+export const SHOWN_BY_CALLER = new HttpContextToken<(error: unknown) => boolean>(() => () => false);
 
 export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   const authStateService = inject(AuthStore);
@@ -29,7 +32,9 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
         return throwError(() => error);
       }
 
-      messages.error(messageKeyOf(error), errorParamsOf(error));
+      if (!req.context.get(SHOWN_BY_CALLER)(error)) {
+        messages.error(messageKeyOf(error), errorParamsOf(error));
+      }
 
       return throwError(() => error);
     }),

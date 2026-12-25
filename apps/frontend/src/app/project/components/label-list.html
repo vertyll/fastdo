@@ -1,13 +1,13 @@
 <ui-scroll-area
   framed
   [class.tall]="kind() === 'category'"
-  [label]="(kind() === 'status' ? 'Project.statuses' : 'Project.categories') | translate"
+  [label]="(kind() === 'status' ? 'interface.project.statuses' : 'interface.project.categories') | translate"
 >
   <ui-list
     [uiSortable]="kind()"
     [disabled]="kind() === 'category'"
     [positionText]="positionText"
-    [label]="(kind() === 'status' ? 'Project.statuses' : 'Project.categories') | translate"
+    [label]="(kind() === 'status' ? 'interface.project.statuses' : 'interface.project.categories') | translate"
     (moved)="move($event)"
   >
     @for (row of rows(); track row; let index = $index) {
@@ -17,24 +17,31 @@
           <button
             uiListStart
             uiSortableHandle
-            [attr.aria-label]="'Project.moveLabel' | translate: { name: name }"
+            [attr.aria-label]="'interface.project.move_label' | translate: { name: name }"
           ></button>
         }
         <div class="controls">
           @for (code of languages; track code) {
             <ui-field
               class="name"
-              [label]="'Project.labelNameIn' | translate: { language: ('Preferences.languages.' + code | translate) }"
+              [label]="
+                'interface.project.label_name_in'
+                  | translate: { language: ('interface.preferences.languages.' + code | translate) }
+              "
               [error]="row.controls.names.controls[code] | fieldError"
             >
               <input uiInput required autocomplete="off" [formControl]="row.controls.names.controls[code]" />
             </ui-field>
           }
-          <ui-field [label]="'Project.labelColor' | translate">
-            <ui-color-picker formControlName="color" [colors]="colors()" [codeLabel]="'Colors.code' | translate" />
+          <ui-field [label]="'interface.project.label_color' | translate">
+            <ui-color-picker
+              formControlName="color"
+              [colors]="colors()"
+              [codeLabel]="'interface.colors.code' | translate"
+            />
           </ui-field>
           @if (kind() === 'status') {
-            <ui-field [label]="'Project.stage' | translate">
+            <ui-field [label]="'interface.project.stage' | translate">
               <ui-select formControlName="stage" [options]="stages()" />
             </ui-field>
           }
@@ -45,7 +52,7 @@
           iconOnly
           type="button"
           appearance="text"
-          [attr.aria-label]="'Project.removeLabel' | translate: { name: name }"
+          [attr.aria-label]="'interface.project.remove_label' | translate: { name: name }"
           (click)="remove(index)"
         >
           <ng-icon name="heroTrash" size="18" />
@@ -54,7 +61,7 @@
     } @empty {
       <ui-list-item
         ><span uiListNote>{{
-          (kind() === 'status' ? 'Project.noStatuses' : 'Project.noCategories') | translate
+          (kind() === 'status' ? 'interface.project.no_statuses' : 'interface.project.no_categories') | translate
         }}</span></ui-list-item
       >
     }
@@ -62,6 +69,6 @@
 </ui-scroll-area>
 <button uiButton type="button" appearance="outlined" (click)="add()">
   <ng-icon name="heroPlus" size="18" />{{
-    (kind() === 'status' ? 'Project.addStatus' : 'Project.addCategory') | translate
+    (kind() === 'status' ? 'interface.project.add_status' : 'interface.project.add_category') | translate
   }}
 </button>

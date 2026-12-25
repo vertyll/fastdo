@@ -56,8 +56,8 @@ export class RoleForm {
   protected readonly dialog = inject<DialogRef<boolean>>(DialogRef);
   protected readonly saving = signal(false);
   protected readonly scopes = [
-    { value: 'GLOBAL', label: 'Admin.scopeGlobal' },
-    { value: 'PROJECT', label: 'Admin.scopeProject' },
+    { value: 'GLOBAL', label: 'interface.admin.scope_global' },
+    { value: 'PROJECT', label: 'interface.admin.scope_project' },
   ];
 
   protected readonly form = new FormGroup({
@@ -67,7 +67,7 @@ export class RoleForm {
         nonNullable: true,
         validators: [
           Validators.required,
-          ({ value }) => (!value || NAME.test(value) ? null : { name: 'Admin.roleNameInvalid' }),
+          ({ value }) => (!value || NAME.test(value) ? null : { name: 'interface.admin.role_name_invalid' }),
         ],
       },
     ),
@@ -131,7 +131,7 @@ export class RoleForm {
       .pipe(finalize(() => this.saving.set(false)))
       .subscribe({
         next: () => {
-          this.messages.success('Admin.roleSaved');
+          this.messages.success('interface.admin.role_saved');
           this.dialog.close(true);
         },
         error: (error: unknown) => showServerErrors(this.form, error),

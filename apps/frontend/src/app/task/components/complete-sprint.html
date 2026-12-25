@@ -1,19 +1,19 @@
-<ui-dialog [heading]="'Sprint.completeHeading' | translate: { name: data.sprint.name }">
+<ui-dialog [heading]="'interface.sprint.complete_heading' | translate: { name: data.sprint.name }">
   <p>
-    {{ 'Sprint.outcome' | translate: { completed: data.completed, left: data.left } }}
+    {{ 'interface.sprint.outcome' | translate: { completed: data.completed, left: data.left } }}
     @if (data.leftEstimate) {
       ({{ data.leftEstimate | estimate: data.unit }})
     }
   </p>
   @if (data.left) {
-    <ui-field [label]="'Sprint.moveLeft' | translate">
+    <ui-field [label]="'interface.sprint.move_left' | translate">
       <ui-select [options]="targets()" [formControl]="target" />
     </ui-field>
   }
   <button uiButton uiDialogActions type="button" appearance="text" (click)="dialog.close(false)">
-    {{ 'Basic.cancel' | translate }}
+    {{ 'interface.basic.cancel' | translate }}
   </button>
   <button uiButton uiDialogActions type="button" [loading]="saving()" (click)="complete()">
-    {{ 'Sprint.complete' | translate }}
+    {{ 'interface.sprint.complete' | translate }}
   </button>
 </ui-dialog>

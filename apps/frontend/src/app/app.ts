@@ -8,7 +8,7 @@ import { Layout } from './layout/layout';
   imports: [Layout, TranslatePipe, UiToaster],
   template: `
     <app-layout />
-    <ui-toaster [dismissLabel]="'Basic.close' | translate" />
+    <ui-toaster [dismissLabel]="'interface.basic.close' | translate" />
   `,
 })
 export class App {}

@@ -40,7 +40,7 @@ export class CompleteSprint {
   protected readonly saving = signal(false);
   protected readonly target = new FormControl(BACKLOG, { nonNullable: true });
   protected readonly targets = computed(() => [
-    { value: BACKLOG, label: this.translate.instant('Backlog.title') },
+    { value: BACKLOG, label: this.translate.instant('interface.backlog.title') },
     ...this.data.planned.map(({ id, name }) => ({ value: id, label: name })),
   ]);
 
@@ -52,7 +52,7 @@ export class CompleteSprint {
       .pipe(finalize(() => this.saving.set(false)))
       .subscribe({
         next: () => {
-          this.messages.success('Sprint.completed');
+          this.messages.success('interface.sprint.completed');
           this.dialog.close(true);
         },
         error: () => {},

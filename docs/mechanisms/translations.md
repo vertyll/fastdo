@@ -1,33 +1,33 @@
 # Translations
 
-## Two sources, one catalog
+## One catalog, from the back end
 
-`BackendCatalogueLoader` merges what the interface owns with what the back end owns:
+`CatalogueLoader` (`src/app/core/i18n/catalogue-loader.ts`) loads every text the interface shows with one request,
+`GET /translations/{language}`: its own labels, titles and hints under `interface.*`, and every key a service can put
+in a response. FastDo ships no text itself, so an administrator can correct every word of it.
 
-```typescript
-forkJoin({
-  ui: this.http.get<Catalogue>(`./i18n/${language}.json`),
-  backend: this.http.get<BackendCatalogue>(`${environment.apiUrl}/translations/${language}`),
-})
-```
+The texts under `interface.*` are declared in VEDS, by `translation-service`, in
+`catalogue/interface/pl.json` and `en.json`. A new label is therefore added there first, and VEDS is released before
+the FastDo that uses it; until then the label renders as its key.
 
-The static file carries interface copy no service knows about — button labels, page titles, form captions. The
-request carries every key a service can put in a response. Both are needed: without the file the interface loses its
-labels, without the request **every** back-end key renders as itself, which the user sees as
-`project.invitation.expired` in a toast.
+While the catalog cannot be loaded there is nothing to render, so FastDo says so in both languages and offers to try
+again. That message is the only text written in the code.
 
-The back end wins on a collision, because it owns the keys it declares. A failed request falls back to an empty
-catalog rather than an error, so a brief `translation-service` outage costs the back-end messages, not the interface.
+### Texts nobody edits
+
+The terms of use, the privacy policy and their date, `interface.legal.*`, are locked: they change only with the code
+of VEDS. The translations page shows them with a lock in place of the actions, and the back end refuses to change
+them for an administrator too.
 
 ## Two tracks, and they never mix
 
-| Track           | Response carries         | Rendered by | Language from                 |
-|-----------------|--------------------------|-------------|-------------------------------|
-| System messages | a key and its parameters | the client  | whatever the client is set to |
-| Data labels     | finished text            | the server  | `x-lang` on the request       |
+| Track           | Response carries         | Rendered by | Language from                    |
+|-----------------|--------------------------|-------------|----------------------------------|
+| System messages | a key and its parameters | the client  | whatever the client is set to    |
+| Data labels     | finished text            | the server  | `Accept-Language` on the request |
 
 A status or category name is text somebody typed, so it has no key to look up; the server resolves it against
-`x-lang` and returns `statusName` ready to render.
+`Accept-Language`, which `languageInterceptor` sets to the picked language, and returns `statusName` ready to render.
 
 > [!WARNING]
 >
@@ -47,20 +47,23 @@ Angular offers two ways to translate and only one can read a catalog an administ
 
 `@angular/localize` freezes the catalog into the bundle, so a correction would never reach anybody. `ngx-translate`
 is used for that reason alone, and pays for it by having to add ICU back: its default parser substitutes `{{param}}`
-and does nothing else, so `IcuMessageCompiler` (`src/app/core/i18n/icu-message.compiler.ts`) is registered as the
+and does nothing else, so `IcuMessageCompiler` (`src/app/core/i18n/icu-message-compiler.ts`) is registered as the
 `TranslateCompiler`. It hands each message to FormatJS `intl-messageformat`, which interprets the parsed message
 rather than generating code, so the page runs without `'unsafe-eval'` in its CSP. A message is parsed once per
 language, on first use, and one that cannot be parsed or formatted is shown as written and logged to the console.
 
-**Both catalogs are ICU, single brace.** `{{param}}` is `ngx-translate`'s own syntax and the compiler does not read
-it — under ICU `{{count}}` renders as `{5}`, braces included. One dialect across both sources is what keeps that from
-becoming a per-key accident.
+**The catalog is ICU, single brace.** `{{param}}` is `ngx-translate`'s own syntax and the compiler does not read
+it — under ICU `{{count}}` renders as `{5}`, braces included.
 
 Counted nouns use a plural, because Polish needs four forms:
 
 ```json
 "batchDeleteConfirm": "Czy na pewno chcesz usunąć {count, plural, one{# zadanie} few{# zadania} many{# zadań} other{# zadania}}?"
 ```
+
+The form that edits a text checks what VEDS checks too, with `IcuPattern`: the syntax, every plural form of the
+language and no argument the default does not use. A text VEDS would refuse is not sent. An imported spreadsheet is
+checked by VEDS alone, which takes all of it or nothing; the page lists every row that is wrong.
 
 ## A missing key renders as the key
 
@@ -69,9 +72,8 @@ Not a fallback. A fallback substitutes another language and the reader assumes t
 set, and `ReportingMissingTranslationHandler` returns the key and logs a warning naming the language and the key, once
 per pair.
 
-The interface catalogs, `public/i18n/en.json` and `pl.json`, must hold the same keys: `catalogues.spec.ts` fails on a
-key one of them lacks. Every key referenced in code must exist in one of the two catalogs; nothing checks that at
-build time, so it is worth checking when adding a screen.
+Every key referenced in the code must exist in the catalog of VEDS; nothing checks that at build time, so it is worth
+checking when adding a screen.
 
 > [!NOTE]
 >

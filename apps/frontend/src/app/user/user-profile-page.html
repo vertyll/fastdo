@@ -1,8 +1,8 @@
-<ui-page-header [heading]="'Profile.title' | translate" />
+<ui-page-header [heading]="'interface.profile.title' | translate" />
 @if (users.user(); as user) {
   @if (form(); as current) {
     <form [formGroup]="current" (ngSubmit)="save(current)">
-      <ui-form-section [heading]="'Profile.details' | translate">
+      <ui-form-section [heading]="'interface.profile.details' | translate">
         <ui-form-grid>
           <app-image-field
             uiFormWide
@@ -10,52 +10,67 @@
             [name]="user.firstName + ' ' + user.lastName"
             [scope]="scopes.USER_AVATAR"
           />
-          <ui-field [label]="'Profile.firstName' | translate" [error]="current.controls.firstName | fieldError">
+          <ui-field
+            [label]="'interface.profile.first_name' | translate"
+            [error]="current.controls.firstName | fieldError"
+          >
             <input uiInput required autocomplete="given-name" formControlName="firstName" />
           </ui-field>
-          <ui-field [label]="'Profile.lastName' | translate" [error]="current.controls.lastName | fieldError">
+          <ui-field
+            [label]="'interface.profile.last_name' | translate"
+            [error]="current.controls.lastName | fieldError"
+          >
             <input uiInput required autocomplete="family-name" formControlName="lastName" />
           </ui-field>
-          <ui-field [label]="'Profile.phoneNumber' | translate" [error]="current.controls.phoneNumber | fieldError">
+          <ui-field
+            [label]="'interface.profile.phone_number' | translate"
+            [error]="current.controls.phoneNumber | fieldError"
+          >
             <input uiInput type="tel" autocomplete="tel" formControlName="phoneNumber" />
           </ui-field>
-          <ui-field [label]="'Profile.address' | translate" [error]="current.controls.address | fieldError">
+          <ui-field [label]="'interface.profile.address' | translate" [error]="current.controls.address | fieldError">
             <input uiInput autocomplete="address-line1" formControlName="address" />
           </ui-field>
         </ui-form-grid>
       </ui-form-section>
       <ui-form-actions>
-        <button uiButton type="submit" [loading]="saving()">{{ 'Basic.save' | translate }}</button>
+        <button uiButton type="submit" [loading]="saving()">{{ 'interface.basic.save' | translate }}</button>
       </ui-form-actions>
     </form>
   }
-  <ui-form-section [heading]="'Profile.account' | translate">
+  <ui-form-section [heading]="'interface.profile.account' | translate">
     <dl uiDetails>
-      <dt>{{ 'Auth.email' | translate }}</dt>
+      <dt>{{ 'interface.auth.email' | translate }}</dt>
       <dd>{{ user.email }}</dd>
-      <dt>{{ 'SessionInfo.roles' | translate }}</dt>
+      <dt>{{ 'interface.session_info.roles' | translate }}</dt>
       <dd>{{ user.roles | uiList: 'conjunction' : language.current() }}</dd>
       @if (user.createdAt) {
-        <dt>{{ 'Profile.memberSince' | translate }}</dt>
+        <dt>{{ 'interface.profile.member_since' | translate }}</dt>
         <dd>{{ user.createdAt | appDate }}</dd>
       }
     </dl>
   </ui-form-section>
   <ui-form-section
-    [heading]="'Profile.security' | translate"
-    [hint]="'Profile.securityHint' | translate"
-    [hintLabel]="'Profile.aboutSecurity' | translate"
+    [heading]="'interface.profile.security' | translate"
+    [hint]="'interface.profile.security_hint' | translate"
+    [hintLabel]="'interface.profile.about_security' | translate"
   >
     <div class="actions">
       <button uiButton type="button" appearance="outlined" (click)="account.changePassword()">
-        {{ 'Auth.changePassword' | translate }}
+        {{ 'interface.auth.change_password' | translate }}
       </button>
       @if (security.hasValue() && security.value(); as settings) {
         <button uiButton type="button" appearance="outlined" (click)="account.toggleSecondFactor(settings)">
-          {{ (settings.twoFactorCredentialId ? 'Auth.turnOffTwoFactor' : 'Auth.turnOnTwoFactor') | translate }}
+          {{
+            (settings.twoFactorCredentialId
+              ? 'interface.auth.turn_off_two_factor'
+              : 'interface.auth.turn_on_two_factor'
+            ) | translate
+          }}
         </button>
         <ui-badge [tone]="settings.twoFactorEnabled ? 'success' : 'neutral'">{{
-          (settings.twoFactorEnabled ? 'Profile.twoFactorOn' : 'Profile.twoFactorOff') | translate
+          (settings.twoFactorEnabled ? 'interface.profile.two_factor_on' : 'interface.profile.two_factor_off')
+            | translate
         }}</ui-badge>
       }
     </div>

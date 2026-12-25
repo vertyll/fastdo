@@ -1,16 +1,20 @@
-<ui-page-header [heading]="'Dashboard.title' | translate">{{ 'Dashboard.hint' | translate }}</ui-page-header>
+<ui-page-header [heading]="'interface.dashboard.title' | translate">{{
+  'interface.dashboard.hint' | translate
+}}</ui-page-header>
 @if (invitations().length) {
   <ui-card
     foldable
     [open]="invitations().length <= 2"
-    [heading]="'Dashboard.invitationsCount' | translate: { count: invitations().length }"
+    [heading]="'interface.dashboard.invitations_count' | translate: { count: invitations().length }"
   >
-    <span uiCardSummary class="note">{{ 'Dashboard.invitationsHint' | translate }}</span>
-    <ui-list [label]="'Dashboard.invitations' | translate">
+    <span uiCardSummary class="note">{{ 'interface.dashboard.invitations_hint' | translate }}</span>
+    <ui-list [label]="'interface.dashboard.invitations' | translate">
       @for (invitation of invitations(); track invitation.id) {
         <ui-list-item>
-          {{ invitation.projectName ?? ('Dashboard.someProject' | translate) }}
-          <span uiListNote>{{ 'Dashboard.expires' | translate: { day: invitation.expiresAt | appDate } }}</span>
+          {{ invitation.projectName ?? ('interface.dashboard.some_project' | translate) }}
+          <span uiListNote>{{
+            'interface.dashboard.expires' | translate: { day: invitation.expiresAt | appDate }
+          }}</span>
           <app-answer uiListEnd [busy]="answering() === invitation.id" (answered)="answer(invitation, $event)" />
         </ui-list-item>
       }
@@ -19,10 +23,10 @@
 }
 <div class="columns">
   <section>
-    <ui-page-header [level]="2" [heading]="'Dashboard.myTasks' | translate" />
+    <ui-page-header [level]="2" [heading]="'interface.dashboard.my_tasks' | translate" />
     @if (tasks.items(); as shown) {
-      <ui-scroll-area framed [label]="'Dashboard.myTasks' | translate">
-        <ui-list [label]="'Dashboard.myTasks' | translate">
+      <ui-scroll-area framed [label]="'interface.dashboard.my_tasks' | translate">
+        <ui-list [label]="'interface.dashboard.my_tasks' | translate">
           @for (item of shown; track item.task.id) {
             <ui-list-item>
               <app-task-type uiListStart [type]="item.task.type" />
@@ -39,19 +43,19 @@
                 }
               </span>
               <ui-badge uiListEnd [tone]="tones[item.priority]">{{
-                'Task.priorities.' + item.priority | translate
+                'interface.task.priorities.' + item.priority.toLowerCase() | translate
               }}</ui-badge>
             </ui-list-item>
           } @empty {
             <ui-list-item
-              ><span uiListNote>{{ 'Dashboard.noTasks' | translate }}</span></ui-list-item
+              ><span uiListNote>{{ 'interface.dashboard.no_tasks' | translate }}</span></ui-list-item
             >
           }
         </ui-list>
         <ui-load-more
           [loading]="tasks.loading()"
           [hasMore]="tasks.hasMore()"
-          [error]="tasks.failed() ? ('Errors.loadHeading' | translate) : undefined"
+          [error]="tasks.failed() ? ('interface.errors.load_heading' | translate) : undefined"
           (loadMore)="tasks.more()"
         />
       </ui-scroll-area>
@@ -63,28 +67,28 @@
   </section>
   <section>
     <div class="heading">
-      <h2 uiHeading>{{ 'Dashboard.projects' | translate }}</h2>
-      <a uiLink routerLink="/projects">{{ 'Dashboard.allProjects' | translate }}</a>
+      <h2 uiHeading>{{ 'interface.dashboard.projects' | translate }}</h2>
+      <a uiLink routerLink="/projects">{{ 'interface.dashboard.all_projects' | translate }}</a>
     </div>
     @if (projects.items(); as shown) {
-      <ui-scroll-area framed [label]="'Dashboard.projects' | translate">
-        <ui-list [label]="'Dashboard.projects' | translate">
+      <ui-scroll-area framed [label]="'interface.dashboard.projects' | translate">
+        <ui-list [label]="'interface.dashboard.projects' | translate">
           @for (project of shown; track project.id) {
             <ui-list-item>
               <app-avatar uiListStart [name]="project.name" [fileId]="project.iconFileId" />
               <a class="link" [routerLink]="['/projects', project.id, 'backlog']">{{ project.name }}</a>
-              <span uiListNote>{{ 'Dashboard.members' | translate: { count: project.memberCount } }}</span>
+              <span uiListNote>{{ 'interface.dashboard.members' | translate: { count: project.memberCount } }}</span>
             </ui-list-item>
           } @empty {
             <ui-list-item
-              ><span uiListNote>{{ 'Project.noneHint' | translate }}</span></ui-list-item
+              ><span uiListNote>{{ 'interface.project.none_hint' | translate }}</span></ui-list-item
             >
           }
         </ui-list>
         <ui-load-more
           [loading]="projects.loading()"
           [hasMore]="projects.hasMore()"
-          [error]="projects.failed() ? ('Errors.loadHeading' | translate) : undefined"
+          [error]="projects.failed() ? ('interface.errors.load_heading' | translate) : undefined"
           (loadMore)="projects.more()"
         />
       </ui-scroll-area>

@@ -56,10 +56,10 @@ export class LabelList {
     LABEL_COLORS.map(({ value, label }) => ({ value, label: this.translate.instant(label) })),
   );
   protected readonly stages = computed(() =>
-    translatedOptions(this.translate, 'Project.stages', Object.values(StatusStageEnum)),
+    translatedOptions(this.translate, 'interface.project.stages', Object.values(StatusStageEnum)),
   );
   protected readonly positionText = ({ index }: UiSortPlace, count: number): string =>
-    this.translate.instant('Project.placed', { place: index + 1, count });
+    this.translate.instant('interface.project.placed', { place: index + 1, count });
 
   protected readonly languages = environment.availableLanguages;
 

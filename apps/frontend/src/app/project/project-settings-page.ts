@@ -65,7 +65,7 @@ export class ProjectSettingsPage {
         }),
       )
       .subscribe({
-        next: () => this.messages.success('Project.updateSuccess'),
+        next: () => this.messages.success('interface.project.update_success'),
         error: (error: unknown) => showServerErrors(form, error),
       });
   }
@@ -74,11 +74,13 @@ export class ProjectSettingsPage {
     const project = this.space.project();
     if (
       project &&
-      (await this.confirmations.destructive('Project.delete', 'Project.deleteText', { name: project.name }))
+      (await this.confirmations.destructive('interface.project.delete', 'interface.project.delete_text', {
+        name: project.name,
+      }))
     ) {
       this.api.delete(project.id, project.version).subscribe({
         next: () => {
-          this.messages.success('Project.deleteSuccess');
+          this.messages.success('interface.project.delete_success');
           void this.router.navigate(['/projects']);
         },
         error: () => {},

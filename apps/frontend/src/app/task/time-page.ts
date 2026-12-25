@@ -97,7 +97,7 @@ export class TimePage {
     const { start, end } = this.range();
     const days = minutesByDay(this.loaded()?.days ?? [], start, end);
     return {
-      names: days.map(({ day }) => formatDate(day, 'shortDay', this.language.current())),
+      names: days.map(({ day }) => formatDate(day, 'shortDay', this.language.locale())),
       series: [
         { name: this.space.project()?.name ?? '', values: days.map(({ minutes }) => minutes / MINUTES_PER_HOUR) },
       ],

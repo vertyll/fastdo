@@ -1,9 +1,8 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
-import { heroArrowDownTray, heroArrowUpTray, heroEllipsisVertical } from '@ng-icons/heroicons/outline';
+import { heroArrowDownTray, heroArrowUpTray, heroEllipsisVertical, heroLockClosed } from '@ng-icons/heroicons/outline';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { UiAlert } from '@vertyll/ui/alert';
 import { UiBadge } from '@vertyll/ui/badge';
 import { UiButton } from '@vertyll/ui/button';
 import { UiCheckbox } from '@vertyll/ui/choice';
@@ -13,7 +12,6 @@ import { UiFilter, UiFilterBar } from '@vertyll/ui/filter';
 import { UiPageHeader } from '@vertyll/ui/layout';
 import { UiLoading } from '@vertyll/ui/loading';
 import { UiMenu, UiMenuItem, UiMenuTrigger } from '@vertyll/ui/menu';
-import { UiListPipe } from '@vertyll/ui/pipes';
 import { querySignal } from '@vertyll/ui/router';
 import { UiScrollArea } from '@vertyll/ui/scroll-area';
 import {
@@ -34,17 +32,19 @@ import { Paginator } from '../shared/components/paginator';
 import { SearchField } from '../shared/components/search-field';
 import { AppDatePipe } from '../shared/pipes/app-date-pipe';
 import { Language } from '../shared/services/language';
+import { Messages } from '../shared/services/messages';
 import { refreshable } from '../shared/services/page-refresh';
 import { latest } from '../shared/utils/latest';
 import { pageQuery } from '../shared/utils/list-query';
 import { EditTarget, TranslationForm } from './components/translation-form';
+import { RejectedImport } from './components/rejected-import';
 import { TranslationAdminApi } from './data-access/translation-admin-api';
-import { ImportReport, TranslationKeyDetails, TranslationValue } from './defs/translation.defs';
+import { TranslationKeyDetails, TranslationValue } from './defs/translation.defs';
+import { rejectionsOf } from './utils/rejections-of';
 
 const MISSING = 'missing';
-const MISSING_NAMED = 10;
 
-/** The texts of the back end, which an administrator may word differently. */
+/** Every text FastDo shows, which an administrator may word differently unless it is locked. */
 @Component({
   selector: 'app-translations-page',
   imports: [
@@ -55,14 +55,12 @@ const MISSING_NAMED = 10;
     Paginator,
     SearchField,
     TranslatePipe,
-    UiAlert,
     UiBadge,
     UiButton,
     UiCheckbox,
     UiEmptyState,
     UiFilter,
     UiFilterBar,
-    UiListPipe,
     UiLoading,
     UiPageHeader,
     UiScrollArea,
@@ -77,13 +75,14 @@ const MISSING_NAMED = 10;
     UiTableSticky,
     UiTooltip,
   ],
-  viewProviders: [provideIcons({ heroArrowDownTray, heroArrowUpTray, heroEllipsisVertical })],
+  viewProviders: [provideIcons({ heroArrowDownTray, heroArrowUpTray, heroEllipsisVertical, heroLockClosed })],
   templateUrl: './translations-page.html',
   styleUrl: './admin-page.css',
 })
 export class TranslationsPage {
   private readonly api = inject(TranslationAdminApi);
   private readonly dialogs = inject(UiDialogs);
+  private readonly messages = inject(Messages);
   private readonly translate = inject(TranslateService);
 
   protected readonly language = inject(Language);
@@ -93,7 +92,7 @@ export class TranslationsPage {
   protected readonly narrowed = computed(() => [this.find(), this.service(), this.show()].some(Boolean));
   protected readonly paging = pageQuery();
   protected readonly showOptions = computed(() => [
-    { value: MISSING, label: this.translate.instant('Admin.onlyMissing') },
+    { value: MISSING, label: this.translate.instant('interface.admin.only_missing') },
   ]);
 
   protected readonly resource = rxResource({
@@ -114,16 +113,16 @@ export class TranslationsPage {
     ...new Set(this.keys().flatMap(({ values }) => values.map(({ language }) => language))),
   ]);
 
-  protected readonly selection = rowSelection(computed(() => this.keys().map(({ key }) => key)));
+  protected readonly selection = rowSelection(
+    computed(() =>
+      this.keys()
+        .filter(({ locked }) => !locked)
+        .map(({ key }) => key),
+    ),
+  );
 
   protected readonly importing = signal(false);
   protected readonly exporting = signal(false);
-  protected readonly report = signal<ImportReport | null>(null);
-  protected readonly missingNamed = computed(() =>
-    (this.report()?.missingAfterImport ?? [])
-      .slice(0, MISSING_NAMED)
-      .map(({ key, language }) => `${key} [${language}]`),
-  );
 
   constructor() {
     refreshable(this.resource);
@@ -156,7 +155,7 @@ export class TranslationsPage {
   }
 
   protected restoreDefault(key: string, language: string): void {
-    this.api.clearOverride(key, language).subscribe({ next: () => this.resource.reload(), error: () => {} });
+    this.api.clearOverride(key, language).subscribe({ next: () => this.showChanged(), error: () => {} });
   }
 
   protected exportSpreadsheet(): void {
@@ -180,18 +179,29 @@ export class TranslationsPage {
       .importSpreadsheet(file)
       .pipe(finalize(() => this.importing.set(false)))
       .subscribe({
-        next: report => {
-          this.report.set(report);
-          this.resource.reload();
+        next: ({ updated, unchanged }) => {
+          this.messages.success('interface.admin.import_done', { updated, unchanged });
+          this.showChanged();
         },
-        error: () => {},
+        error: (error: unknown) => {
+          const rejections = rejectionsOf(error);
+          if (rejections.length > 0) {
+            this.dialogs.open(RejectedImport, { data: rejections, width: '64rem' });
+          }
+        },
       });
+  }
+
+  /** The list, and FastDo itself, with the texts just changed. */
+  private showChanged(): void {
+    this.resource.reload();
+    this.language.reload();
   }
 
   private edit(targets: readonly EditTarget[]): void {
     this.dialogs.open<boolean>(TranslationForm, { data: targets, width: '44rem' }).closed.subscribe(saved => {
       if (saved) {
-        this.resource.reload();
+        this.showChanged();
       }
     });
   }

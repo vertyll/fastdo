@@ -8,9 +8,9 @@ import { UiLink } from '@vertyll/ui/typography';
   imports: [RouterLink, TranslatePipe, UiLink],
   template: `
     <footer>
-      <span>© {{ year }} {{ 'Basic.appName' | translate }}</span>
-      <a uiLink routerLink="/terms">{{ 'Footer.terms' | translate }}</a>
-      <a uiLink routerLink="/privacy-policy">{{ 'Footer.privacyPolicy' | translate }}</a>
+      <span>© {{ year }} {{ 'interface.basic.app_name' | translate }}</span>
+      <a uiLink routerLink="/terms">{{ 'interface.footer.terms' | translate }}</a>
+      <a uiLink routerLink="/privacy-policy">{{ 'interface.footer.privacy_policy' | translate }}</a>
     </footer>
   `,
   styleUrl: './footer.css',

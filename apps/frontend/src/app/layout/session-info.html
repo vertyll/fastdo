@@ -1,14 +1,14 @@
-<ui-dialog [heading]="'SessionInfo.title' | translate">
+<ui-dialog [heading]="'interface.session_info.title' | translate">
   <dl uiDetails>
-    <dt>{{ 'Auth.email' | translate }}</dt>
+    <dt>{{ 'interface.auth.email' | translate }}</dt>
     <dd>{{ auth.session()?.email }}</dd>
-    <dt>{{ 'SessionInfo.roles' | translate }}</dt>
+    <dt>{{ 'interface.session_info.roles' | translate }}</dt>
     <dd>{{ auth.userRoles() | uiList: 'conjunction' : language.current() }}</dd>
-    <dt>{{ 'SessionInfo.browser' | translate }}</dt>
+    <dt>{{ 'interface.session_info.browser' | translate }}</dt>
     <dd>
       <ui-expandable-text buttonBeside [lines]="1" [text]="browser" />
     </dd>
-    <dt>{{ 'SessionInfo.browserLanguage' | translate }}</dt>
+    <dt>{{ 'interface.session_info.browser_language' | translate }}</dt>
     <dd>{{ browserLanguage }}</dd>
   </dl>
 </ui-dialog>

@@ -26,49 +26,59 @@ function translated<T>(read: (translate: Translate) => T): () => Signal<T> {
 /** The texts of the library's components that are the same wherever they stand. */
 export const uiTexts: Provider[] = [
   provideUiComboboxTexts(
-    translated(translate => ({ emptyText: translate('Basic.noResults'), removeLabel: translate('Basic.remove') })),
+    translated(translate => ({
+      emptyText: translate('interface.basic.no_results'),
+      removeLabel: translate('interface.basic.remove'),
+    })),
   ),
   provideUiDatePanelTexts(
     translated(translate => ({
-      previousLabel: translate('Calendar.previousMonth'),
-      nextLabel: translate('Calendar.nextMonth'),
+      previousLabel: translate('interface.calendar.previous_month'),
+      nextLabel: translate('interface.calendar.next_month'),
     })),
   ),
-  provideUiDialogTexts(translated(translate => ({ closeLabel: translate('Basic.close') }))),
+  provideUiDialogTexts(translated(translate => ({ closeLabel: translate('interface.basic.close') }))),
   provideUiExpandableTextTexts(
-    translated(translate => ({ moreLabel: translate('Basic.showMore'), lessLabel: translate('Basic.showLess') })),
+    translated(translate => ({
+      moreLabel: translate('interface.basic.show_more'),
+      lessLabel: translate('interface.basic.show_less'),
+    })),
   ),
-  provideUiFilterTexts(translated(translate => ({ emptyText: translate('Basic.noResults') }))),
+  provideUiFilterTexts(translated(translate => ({ emptyText: translate('interface.basic.no_results') }))),
   provideUiLoadMoreTexts(
-    translated(translate => ({ loadingLabel: translate('Basic.loading'), retryLabel: translate('Errors.retry') })),
+    translated(translate => ({
+      loadingLabel: translate('interface.basic.loading'),
+      retryLabel: translate('interface.errors.retry'),
+    })),
   ),
-  provideUiLoadingTexts(translated(translate => ({ label: translate('Basic.loading') }))),
+  provideUiLoadingTexts(translated(translate => ({ label: translate('interface.basic.loading') }))),
   provideUiPaginationTexts(
     translated(translate => ({
-      previousLabel: translate('Paginator.previousPage'),
-      nextLabel: translate('Paginator.nextPage'),
+      previousLabel: translate('interface.paginator.previous_page'),
+      nextLabel: translate('interface.paginator.next_page'),
     })),
   ),
   provideUiPaginatorTexts(
     translated(translate => ({
-      firstLabel: translate('Paginator.firstPage'),
-      previousLabel: translate('Paginator.previousPage'),
-      nextLabel: translate('Paginator.nextPage'),
-      lastLabel: translate('Paginator.lastPage'),
-      pageSizeLabel: translate('Paginator.itemsPerPage'),
-      pageText: (page: number, pageCount: number) => translate('Paginator.pageXOfY', { page, amountPages: pageCount }),
+      firstLabel: translate('interface.paginator.first_page'),
+      previousLabel: translate('interface.paginator.previous_page'),
+      nextLabel: translate('interface.paginator.next_page'),
+      lastLabel: translate('interface.paginator.last_page'),
+      pageSizeLabel: translate('interface.paginator.items_per_page'),
+      pageText: (page: number, pageCount: number) =>
+        translate('interface.paginator.page_x_of_y', { page, amountPages: pageCount }),
     })),
   ),
   provideUiPreviewTexts(
     translated(translate => ({
-      previousLabel: translate('Image.previous'),
-      nextLabel: translate('Image.next'),
-      zoomInLabel: translate('Image.larger'),
-      zoomOutLabel: translate('Image.smaller'),
+      previousLabel: translate('interface.image.previous'),
+      nextLabel: translate('interface.image.next'),
+      zoomInLabel: translate('interface.image.larger'),
+      zoomOutLabel: translate('interface.image.smaller'),
       positionText: (place: number, count: number) => `${place}/${count}`,
-      noPreviewText: translate('Image.unavailable'),
-      spaceKeyLabel: translate('Image.space'),
-      spaceKeyText: (held: boolean) => translate(held ? 'Image.drag' : 'Image.hold'),
+      noPreviewText: translate('interface.image.unavailable'),
+      spaceKeyLabel: translate('interface.image.space'),
+      spaceKeyText: (held: boolean) => translate(held ? 'interface.image.drag' : 'interface.image.hold'),
     })),
   ),
 ];

@@ -8,10 +8,10 @@ import { UiEmptyState } from '@vertyll/ui/empty-state';
   selector: 'app-load-failed',
   imports: [TranslatePipe, UiButton, UiEmptyState],
   template: `
-    <ui-empty-state role="alert" [heading]="'Errors.loadHeading' | translate">
-      {{ 'Errors.loadText' | translate }}
+    <ui-empty-state role="alert" [heading]="'interface.errors.load_heading' | translate">
+      {{ 'interface.errors.load_text' | translate }}
       <button uiButton type="button" appearance="outlined" (click)="retry.emit()">
-        {{ 'Errors.retry' | translate }}
+        {{ 'interface.errors.retry' | translate }}
       </button>
     </ui-empty-state>
   `,

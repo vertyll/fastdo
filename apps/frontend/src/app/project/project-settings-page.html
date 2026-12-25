@@ -2,14 +2,17 @@
 <form [formGroup]="current" (ngSubmit)="save(current)">
   <app-project-fields [form]="current" [projectId]="space.projectId()" />
   <ui-form-actions>
-    <button uiButton type="submit" [loading]="saving()">{{ 'Basic.save' | translate }}</button>
+    <button uiButton type="submit" [loading]="saving()">{{ 'interface.basic.save' | translate }}</button>
   </ui-form-actions>
 </form>
 <app-project-members />
 @if (deletes()) {
-  <ui-form-section [heading]="'Project.delete' | translate" [hint]="'Project.deleteHint' | translate">
+  <ui-form-section
+    [heading]="'interface.project.delete' | translate"
+    [hint]="'interface.project.delete_hint' | translate"
+  >
     <button uiButton class="delete" type="button" appearance="outlined" tone="danger" (click)="delete()">
-      {{ 'Project.delete' | translate }}
+      {{ 'interface.project.delete' | translate }}
     </button>
   </ui-form-section>
 }

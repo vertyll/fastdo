@@ -2,41 +2,45 @@
   <form id="sprint-form" [formGroup]="form" (ngSubmit)="save()">
     <ui-form-grid>
       @if (data.starts) {
-        <p uiFormWide>{{ 'Sprint.startHint' | translate: { name: data.sprint?.name } }}</p>
+        <p uiFormWide>{{ 'interface.sprint.start_hint' | translate: { name: data.sprint?.name } }}</p>
       } @else {
-        <ui-field uiFormWide [label]="'Sprint.name' | translate" [error]="form.controls.name | fieldError">
+        <ui-field uiFormWide [label]="'interface.sprint.name' | translate" [error]="form.controls.name | fieldError">
           <input uiInput required autocomplete="off" formControlName="name" />
         </ui-field>
-        <ui-field uiFormWide [label]="'Sprint.goal' | translate" [hint]="'Sprint.goalHint' | translate">
+        <ui-field
+          uiFormWide
+          [label]="'interface.sprint.goal' | translate"
+          [hint]="'interface.sprint.goal_hint' | translate"
+        >
           <textarea uiInput formControlName="goal"></textarea>
         </ui-field>
       }
       <ui-field
-        [label]="'Sprint.startsOn' | translate"
+        [label]="'interface.sprint.starts_on' | translate"
         [required]="data.starts"
         [error]="form.controls.startsOn | fieldError"
       >
         <ui-date-picker
           formControlName="startsOn"
-          [clearLabel]="data.starts ? undefined : ('Calendar.clear' | translate)"
-          [placeholder]="'Calendar.choose' | translate"
+          [clearLabel]="data.starts ? undefined : ('interface.calendar.clear' | translate)"
+          [placeholder]="'interface.calendar.choose' | translate"
         />
       </ui-field>
       <ui-field
-        [label]="'Sprint.endsOn' | translate"
+        [label]="'interface.sprint.ends_on' | translate"
         [required]="data.starts"
         [error]="(form.controls.endsOn | fieldError) ?? (form | fieldError)"
       >
         <ui-date-picker
           formControlName="endsOn"
-          [clearLabel]="data.starts ? undefined : ('Calendar.clear' | translate)"
-          [placeholder]="'Calendar.choose' | translate"
+          [clearLabel]="data.starts ? undefined : ('interface.calendar.clear' | translate)"
+          [placeholder]="'interface.calendar.choose' | translate"
         />
       </ui-field>
     </ui-form-grid>
   </form>
   <button uiButton uiDialogActions type="button" appearance="text" (click)="dialog.close(false)">
-    {{ 'Basic.cancel' | translate }}
+    {{ 'interface.basic.cancel' | translate }}
   </button>
   <button uiButton uiDialogActions type="submit" form="sprint-form" [loading]="saving()">
     {{ words.confirm | translate }}

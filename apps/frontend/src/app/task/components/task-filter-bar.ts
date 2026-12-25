@@ -32,7 +32,7 @@ export class TaskFilterBar {
   public readonly tasks = input.required<readonly TaskListItem[]>();
 
   protected readonly people = computed(() => [
-    { value: WITHOUT, label: this.translate.instant('Task.nobody') },
+    { value: WITHOUT, label: this.translate.instant('interface.task.nobody') },
     ...this.space.people(),
   ]);
 
@@ -50,28 +50,32 @@ export class TaskFilterBar {
     const inUse = new Map(this.tasks().flatMap(({ epic }) => (epic ? [[epic.id, epic.name] as const] : [])));
     return [
       {
-        label: 'Task.priority',
+        label: 'interface.task.priority',
         chosen: priorities,
-        options: translatedOptions(this.translate, 'Task.priorities', Object.values(TaskPriorityEnum)),
+        options: translatedOptions(this.translate, 'interface.task.priorities', Object.values(TaskPriorityEnum)),
       },
-      { label: 'Task.type', chosen: types, options: translatedOptions(this.translate, 'Task.types', WORK_TYPES) },
       {
-        label: 'Task.epic',
+        label: 'interface.task.type',
+        chosen: types,
+        options: translatedOptions(this.translate, 'interface.task.types', WORK_TYPES),
+      },
+      {
+        label: 'interface.task.epic',
         chosen: epics,
         options: [
-          { value: WITHOUT, label: this.translate.instant('Task.noEpic') },
+          { value: WITHOUT, label: this.translate.instant('interface.task.no_epic') },
           ...[...inUse].map(([value, label]) => ({ value, label })),
         ],
       },
       {
-        label: 'Task.category',
+        label: 'interface.task.category',
         chosen: categories,
         options: this.space.categories().map(({ id, name }) => ({ value: id, label: name })),
       },
     ].filter(({ options }) => options.length > 0);
   });
 
-  protected readonly due = computed(() => [{ value: YES, label: this.translate.instant('Task.overdue') }]);
+  protected readonly due = computed(() => [{ value: YES, label: this.translate.instant('interface.task.overdue') }]);
 
   protected toggle(id: string): void {
     this.filters().assignees.update(ids => (ids.includes(id) ? ids.filter(one => one !== id) : [...ids, id]));

@@ -2,12 +2,12 @@
 <ui-filter-bar>
   <app-search-field
     uiFilterSearch
-    [label]="'Task.find' | translate"
+    [label]="'interface.task.find' | translate"
     [query]="chosen.query()"
     (queryChange)="chosen.query.set($event)"
   />
   @if (faces().length > 1) {
-    <div uiFilterSearch class="faces" role="group" [attr.aria-label]="'Task.assignees' | translate">
+    <div uiFilterSearch class="faces" role="group" [attr.aria-label]="'interface.task.assignees' | translate">
       @for (person of faces(); track person.id) {
         <button
           type="button"
@@ -22,9 +22,9 @@
     </div>
   }
   <ui-filter
-    [label]="'Task.assignees' | translate"
-    [clearLabel]="'Filters.anybody' | translate"
-    [searchLabel]="'Filters.findPerson' | translate"
+    [label]="'interface.task.assignees' | translate"
+    [clearLabel]="'interface.filters.anybody' | translate"
+    [searchLabel]="'interface.filters.find_person' | translate"
     [options]="people()"
     [value]="chosen.assignees()"
     (valueChange)="chosen.assignees.set($event)"
@@ -32,8 +32,8 @@
   @for (filter of lists(); track filter.label) {
     <ui-filter
       [label]="filter.label | translate"
-      [clearLabel]="'Filters.any' | translate"
-      [searchLabel]="filter.options.length > 7 ? ('Filters.find' | translate) : undefined"
+      [clearLabel]="'interface.filters.any' | translate"
+      [searchLabel]="filter.options.length > 7 ? ('interface.filters.find' | translate) : undefined"
       [options]="filter.options"
       [value]="filter.chosen()"
       (valueChange)="filter.chosen.set($event)"
@@ -41,13 +41,13 @@
   }
   <ui-filter
     single
-    [label]="'Task.dueDate' | translate"
-    [clearLabel]="'Filters.any' | translate"
+    [label]="'interface.task.due_date' | translate"
+    [clearLabel]="'interface.filters.any' | translate"
     [options]="due()"
     [value]="chosen.overdue() ? [chosen.overdue()] : []"
     (valueChange)="chosen.overdue.set($event[0] ?? '')"
   />
   <button uiButton type="button" appearance="text" [disabled]="!chosen.narrowed()" (click)="chosen.clear()">
-    {{ 'Filters.clearFilters' | translate }}
+    {{ 'interface.filters.clear_filters' | translate }}
   </button>
 </ui-filter-bar>

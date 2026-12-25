@@ -1,9 +1,9 @@
 @if (loaded()) {
-  <ui-page-header [level]="2" [heading]="'Backlog.title' | translate">
-    {{ 'Backlog.hint' | translate }}
+  <ui-page-header [level]="2" [heading]="'interface.backlog.title' | translate">
+    {{ 'interface.backlog.hint' | translate }}
     @if (space.plans()) {
       <button uiButton uiPageActions type="button" appearance="outlined" (click)="createSprint()">
-        {{ 'Sprint.create' | translate }}
+        {{ 'interface.sprint.create' | translate }}
       </button>
     }
   </ui-page-header>
@@ -11,15 +11,15 @@
   <ui-loading [active]="backlog.isLoading()">
     <div class="lists" uiSortableGroup>
       @for (list of lists(); track list.id) {
-        @let name = list.sprint?.name ?? ('Backlog.title' | translate);
+        @let name = list.sprint?.name ?? ('interface.backlog.title' | translate);
         <section>
           <ui-page-header [level]="3" [heading]="name">
             <span class="summary">
               @if (list.sprint?.state === states.ACTIVE) {
-                <ui-badge tone="success">{{ 'Sprint.active' | translate }}</ui-badge>
+                <ui-badge tone="success">{{ 'interface.sprint.active' | translate }}</ui-badge>
               }
               <span
-                >{{ 'Backlog.count' | translate: { count: list.seen.length } }}
+                >{{ 'interface.backlog.count' | translate: { count: list.seen.length } }}
                 @if (list.estimate) {
                   · {{ list.estimate | estimate: space.unit() }}
                 }
@@ -35,7 +35,7 @@
               <ng-container ngProjectAs="[uiPageActions]">
                 @if (sprint.state === states.ACTIVE) {
                   <button uiButton type="button" appearance="outlined" (click)="complete(sprint, list.all)">
-                    {{ 'Sprint.complete' | translate }}
+                    {{ 'interface.sprint.complete' | translate }}
                   </button>
                 } @else {
                   <button
@@ -45,7 +45,7 @@
                     [disabled]="running() || !list.all.length"
                     (click)="start(sprint)"
                   >
-                    {{ 'Sprint.start' | translate }}
+                    {{ 'interface.sprint.start' | translate }}
                   </button>
                 }
                 <button
@@ -53,17 +53,19 @@
                   iconOnly
                   type="button"
                   appearance="text"
-                  [attr.aria-label]="'Sprint.actions' | translate: { name: sprint.name }"
+                  [attr.aria-label]="'interface.sprint.actions' | translate: { name: sprint.name }"
                   [uiMenuTrigger]="actions"
                 >
                   <ng-icon name="heroEllipsisVertical" size="18" />
                 </button>
                 <ng-template #actions>
                   <ui-menu>
-                    <button uiMenuItem type="button" (activated)="edit(sprint)">{{ 'Sprint.edit' | translate }}</button>
+                    <button uiMenuItem type="button" (activated)="edit(sprint)">
+                      {{ 'interface.sprint.edit' | translate }}
+                    </button>
                     @if (sprint.state === states.PLANNED) {
                       <button uiMenuItem type="button" tone="danger" (activated)="remove(sprint)">
-                        {{ 'Sprint.delete' | translate }}
+                        {{ 'interface.sprint.delete' | translate }}
                       </button>
                     }
                   </ui-menu>
@@ -86,7 +88,7 @@
                   <button
                     uiListStart
                     uiSortableHandle
-                    [attr.aria-label]="'Board.move' | translate: { name: task.name }"
+                    [attr.aria-label]="'interface.board.move' | translate: { name: task.name }"
                   ></button>
                 }
                 <app-task-row [task]="task" (changed)="patch(task.id, $event)" />
@@ -94,7 +96,12 @@
             } @empty {
               <ui-list-item>
                 <span uiListNote>{{
-                  (filters.narrowed() ? 'Task.noneFits' : list.sprint ? 'Sprint.empty' : 'Backlog.empty') | translate
+                  (filters.narrowed()
+                    ? 'interface.task.none_fits'
+                    : list.sprint
+                      ? 'interface.sprint.empty'
+                      : 'interface.backlog.empty'
+                  ) | translate
                 }}</span>
               </ui-list-item>
             }

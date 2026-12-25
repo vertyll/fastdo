@@ -12,29 +12,27 @@ export type TranslationKeyDetails = {
   key: string;
   sourceService: string;
   description: string | null;
+  /** Nobody may reword it: it changes only with the code. */
+  locked: boolean;
   values: TranslationValue[];
   missingLanguages: string[];
   createdAt: string;
   updatedAt: string;
 };
 
-export type RejectedPattern = {
-  key: string;
-  language: string;
-  reason: string;
+export type ImportResult = {
+  updated: number;
+  unchanged: number;
 };
 
-export type MissingTranslation = {
+/** What is wrong with a row of a spreadsheet, as a message of the catalogue. */
+export type RejectedTranslation = {
+  row: number;
   key: string;
-  language: string;
-};
-
-export type ImportReport = {
-  applied: number;
-  skippedUnknownKeys: string[];
-  skippedUnknownLanguages: string[];
-  rejectedPatterns: RejectedPattern[];
-  missingAfterImport: MissingTranslation[];
+  /** None when it concerns the whole row. */
+  language: string | null;
+  code: string;
+  params: Record<string, unknown>;
 };
 
 export type TranslationSearchParams = {

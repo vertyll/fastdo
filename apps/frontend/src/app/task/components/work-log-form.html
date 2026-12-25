@@ -1,17 +1,29 @@
-<ui-dialog [heading]="(data.entry ? 'WorkLog.edit' : 'WorkLog.log') | translate">
+<ui-dialog [heading]="(data.entry ? 'interface.work_log.edit' : 'interface.work_log.log') | translate">
   <form id="work-log-form" [formGroup]="form" (ngSubmit)="save()">
     <ui-form-grid>
       <ui-field
-        [label]="'WorkLog.duration' | translate"
-        [hint]="'WorkLog.durationHint' | translate"
+        [label]="'interface.work_log.duration' | translate"
+        [hint]="'interface.work_log.duration_hint' | translate"
         [error]="form.controls.minutes | fieldError"
       >
         <input uiInput required autocomplete="off" formControlName="minutes" />
       </ui-field>
-      <ui-field required [label]="'WorkLog.workedOn' | translate" [error]="form.controls.workedOn | fieldError">
-        <ui-date-picker formControlName="workedOn" [max]="today" [placeholder]="'Calendar.choose' | translate" />
+      <ui-field
+        required
+        [label]="'interface.work_log.worked_on' | translate"
+        [error]="form.controls.workedOn | fieldError"
+      >
+        <ui-date-picker
+          formControlName="workedOn"
+          [max]="today"
+          [placeholder]="'interface.calendar.choose' | translate"
+        />
       </ui-field>
-      <ui-field uiFormWide [label]="'WorkLog.description' | translate" [error]="form.controls.description | fieldError">
+      <ui-field
+        uiFormWide
+        [label]="'interface.work_log.description' | translate"
+        [error]="form.controls.description | fieldError"
+      >
         <textarea
           uiInput
           resize="vertical"
@@ -20,17 +32,17 @@
         ></textarea>
       </ui-field>
       @if (data.rules.hiddenEnabled) {
-        <label uiChoice uiFormWide [description]="'WorkLog.hiddenHint' | translate">
+        <label uiChoice uiFormWide [description]="'interface.work_log.hidden_hint' | translate">
           <input type="checkbox" uiSwitch formControlName="hidden" />
-          {{ 'WorkLog.hiddenEntry' | translate }}
+          {{ 'interface.work_log.hidden_entry' | translate }}
         </label>
       }
     </ui-form-grid>
   </form>
   <button uiButton uiDialogActions type="button" appearance="text" (click)="dialog.close(false)">
-    {{ 'Basic.cancel' | translate }}
+    {{ 'interface.basic.cancel' | translate }}
   </button>
   <button uiButton uiDialogActions type="submit" form="work-log-form" [loading]="saving()">
-    {{ 'Basic.save' | translate }}
+    {{ 'interface.basic.save' | translate }}
   </button>
 </ui-dialog>
