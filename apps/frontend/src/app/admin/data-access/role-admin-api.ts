@@ -11,11 +11,11 @@ import { AdminUser, CreateRolePayload, PermissionModule, Role, RoleScope, Update
 export class RoleAdminApi extends HttpApi {
   public getRoles(scope?: RoleScope): Observable<Role[]> {
     const params = scope ? new HttpParams().set('scope', scope) : undefined;
-    return this.http.get<Role[]>(`${this.baseUrl}/roles`, { params });
+    return this.listOf('/roles', params);
   }
 
   public getPermissionModules(): Observable<PermissionModule[]> {
-    return this.http.get<PermissionModule[]>(`${this.baseUrl}/permissions/modules`);
+    return this.listOf('/permissions/modules');
   }
 
   public createRole(payload: CreateRolePayload): Observable<Role> {

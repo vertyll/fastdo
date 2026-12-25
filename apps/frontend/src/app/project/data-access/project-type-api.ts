@@ -8,6 +8,6 @@ import { ProjectType } from '../defs/project.defs';
 })
 export class ProjectTypeApi extends HttpApi {
   public getAll(): Observable<ProjectType[]> {
-    return this.http.get<ProjectType[]>(`${this.baseUrl}/project-types`);
+    return this.listOf('/project-types');
   }
 }

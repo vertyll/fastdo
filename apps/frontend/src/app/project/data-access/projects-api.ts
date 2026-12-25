@@ -54,7 +54,7 @@ export class ProjectsApi extends HttpApi {
 
   /** What the signed-in person may do in the project. */
   public getPermissions(projectId: string): Observable<string[]> {
-    return this.http.get<string[]>(`${this.baseUrl}${PROJECTS}/${projectId}/users/me/permissions`);
+    return this.listOf(`${PROJECTS}/${projectId}/users/me/permissions`);
   }
 
   public changeMemberRole(member: ProjectMember, roleId: string): Observable<ProjectMember> {
@@ -77,7 +77,7 @@ export class ProjectsApi extends HttpApi {
   }
 
   public getMyInvitations(): Observable<ProjectInvitation[]> {
-    return this.http.get<ProjectInvitation[]>(`${this.baseUrl}${PROJECTS}/invitations/me`);
+    return this.listOf(`${PROJECTS}/invitations/me`);
   }
 
   public acceptInvitation(body: { invitationId: string }): Observable<void> {

@@ -9,7 +9,7 @@ import { referenceTo } from '../../shared/utils/object-reference';
 })
 export class SprintApi extends HttpApi {
   public getAll(projectId: string): Observable<Sprint[]> {
-    return this.http.get<Sprint[]>(`${this.baseUrl}/tasks/project/${projectId}/sprints`);
+    return this.listOf(`/tasks/project/${projectId}/sprints`);
   }
 
   public create(projectId: string, payload: SprintPayload): Observable<Sprint> {

@@ -3,6 +3,11 @@ export interface ApiPaginatedResponse<T> {
   pagination: PaginationMeta;
 }
 
+/** A whole list, for one that stays short. */
+export interface ApiListResponse<T> {
+  items: T[];
+}
+
 export type PaginationMeta = {
   total: number;
   page: number;

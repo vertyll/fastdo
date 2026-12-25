@@ -8,6 +8,6 @@ import { ProjectRole } from '../defs/project.defs';
 })
 export class ProjectRoleApi extends HttpApi {
   public getAll(): Observable<ProjectRole[]> {
-    return this.http.get<ProjectRole[]>(`${this.baseUrl}/project-roles`);
+    return this.listOf('/project-roles');
   }
 }
