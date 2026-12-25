@@ -4,7 +4,7 @@ Authentication is **not** implemented here. VEDS uses the BFF token-handler patt
 authorization-code flow with PKCE and keeps the tokens in its own Redis-backed session, handing the browser nothing
 but an `HttpOnly` cookie.
 
-What follows from that, and is worth knowing before changing anything in `src/app/auth`:
+What follows from that, and is worth knowing before changing anything in `src/app/core/auth`:
 
 - **There is no login form.** Signing in is a redirect to `/auth/authorize`; Keycloak collects the credentials. It
   always carries `return_to`, the page the reader is on, so they come back to it: from the sign-in button, from a page
