@@ -1,10 +1,9 @@
-@for (language of shown(); track language) {
+@for (value of shown(); track value.language) {
   <app-translation-text
     [key]="key()"
-    [language]="language"
-    [value]="valueIn(language)"
+    [value]="value"
     [knownArguments]="knownArguments()"
-    [begun]="isBegun(language)"
+    [begun]="isBegun(value.language)"
     (kept)="keep($event)"
   />
 }
@@ -14,9 +13,9 @@
   </button>
   <ng-template #add>
     <ui-menu>
-      @for (language of missing(); track language) {
-        <button uiMenuItem type="button" (activated)="begin(language)">
-          {{ 'interface.preferences.languages.' + language | translate }}
+      @for (value of missing(); track value.language) {
+        <button uiMenuItem type="button" (activated)="begin(value.language)">
+          {{ 'interface.preferences.languages.' + value.language | translate }}
         </button>
       }
     </ui-menu>

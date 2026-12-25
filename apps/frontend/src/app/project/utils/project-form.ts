@@ -1,13 +1,6 @@
 import { FormArray, FormControl, FormGroup, FormRecord, Validators } from '@angular/forms';
 import { environment } from '../../../environments/environment';
-import {
-  EstimationUnitEnum,
-  Project,
-  ProjectCategory,
-  ProjectStatus,
-  StatusStageEnum,
-  Translation,
-} from '../defs/project.defs';
+import { EstimationUnitEnum, ProjectDraft, StatusStageEnum, Translation } from '../defs/project.defs';
 
 const LEAST_NAME = 3;
 const MOST_NAME = 255;
@@ -37,11 +30,8 @@ export type ProjectForm = FormGroup<{
   categories: FormArray<LabelForm>;
 }>;
 
-export function projectForm(
-  project?: Project,
-  statuses: readonly ProjectStatus[] = [],
-  categories: readonly ProjectCategory[] = [],
-): ProjectForm {
+export function projectForm(draft?: ProjectDraft): ProjectForm {
+  const { project, statuses = [], categories = [] } = draft ?? {};
   return new FormGroup({
     name: text(project?.name ?? '', LEAST_NAME, MOST_NAME),
     description: new FormControl(project?.description ?? '', {

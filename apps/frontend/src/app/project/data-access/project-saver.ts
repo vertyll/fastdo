@@ -1,6 +1,12 @@
 import { inject, Injectable } from '@angular/core';
 import { concat, defaultIfEmpty, EMPTY, last, map, Observable, of, switchMap, toArray } from 'rxjs';
-import { CreateProjectPayload, Project, ProjectCategory, ProjectDetails, ProjectStatus } from '../defs/project.defs';
+import {
+  CreateProjectPayload,
+  Project,
+  ProjectCategoryDraft,
+  ProjectDraft,
+  ProjectStatusDraft,
+} from '../defs/project.defs';
 import { LabelForm, ProjectForm, StatusForm, translationsOf } from '../utils/project-form';
 import { ProjectCategoryApi } from './project-category-api';
 import { ProjectStatusApi } from './project-status-api';
@@ -21,7 +27,7 @@ export class ProjectSaver {
     return this.projects.add(payloadOf(form));
   }
 
-  public update(form: ProjectForm, { project }: ProjectDetails): Observable<Project> {
+  public update(form: ProjectForm, { project }: ProjectDraft): Observable<Project> {
     return this.projects.update(project.id, payloadOf(form), project.version);
   }
 
@@ -29,7 +35,7 @@ export class ProjectSaver {
   public saveLabels(
     projectId: string,
     form: ProjectForm,
-    existing: Pick<ProjectDetails, 'statuses' | 'categories'>,
+    existing: Pick<ProjectDraft, 'statuses' | 'categories'>,
   ): Observable<void> {
     const { statuses, categories } = form.controls;
     return concat(
@@ -44,7 +50,7 @@ export class ProjectSaver {
   private saveCategories(
     projectId: string,
     forms: readonly LabelForm[],
-    existing: readonly ProjectCategory[],
+    existing: readonly ProjectCategoryDraft[],
   ): Observable<unknown> {
     const saved = forms.map(form => {
       const { id, names, color } = form.getRawValue();
@@ -62,7 +68,7 @@ export class ProjectSaver {
   private saveStatuses(
     projectId: string,
     forms: readonly StatusForm[],
-    existing: readonly ProjectStatus[],
+    existing: readonly ProjectStatusDraft[],
   ): Observable<unknown> {
     const saved = forms.map(form => {
       const { id, names, color, stage } = form.getRawValue();
@@ -109,7 +115,7 @@ function missingFrom<T extends { readonly id: string }>(
   return existing.filter(({ id }) => !kept.has(id));
 }
 
-function sameOrder(ids: readonly string[], existing: readonly ProjectStatus[]): boolean {
+function sameOrder(ids: readonly string[], existing: readonly ProjectStatusDraft[]): boolean {
   const before = [...existing].sort((one, other) => one.position - other.position);
   return ids.length === before.length && ids.every((id, index) => id === before[index].id);
 }

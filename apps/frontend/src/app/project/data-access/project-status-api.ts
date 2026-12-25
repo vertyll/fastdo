@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { HttpApi } from '../../shared/services/http-api';
-import { ProjectStatus, StatusStageEnum, Translation } from '../defs/project.defs';
+import { ProjectStatusDraft, StatusStageEnum, Translation } from '../defs/project.defs';
 
 export type StatusPayload = {
   color: string;
@@ -18,8 +18,8 @@ export class ProjectStatusApi extends HttpApi {
     return `${this.baseUrl}/projects/${projectId}/statuses`;
   }
 
-  public create(projectId: string, payload: StatusPayload): Observable<ProjectStatus> {
-    return this.http.post<ProjectStatus>(this.path(projectId), payload);
+  public create(projectId: string, payload: StatusPayload): Observable<ProjectStatusDraft> {
+    return this.http.post<ProjectStatusDraft>(this.path(projectId), payload);
   }
 
   public update(
@@ -27,8 +27,8 @@ export class ProjectStatusApi extends HttpApi {
     statusId: string,
     payload: StatusPayload,
     version: number | null,
-  ): Observable<ProjectStatus> {
-    return this.http.put<ProjectStatus>(`${this.path(projectId)}/${statusId}`, payload, {
+  ): Observable<ProjectStatusDraft> {
+    return this.http.put<ProjectStatusDraft>(`${this.path(projectId)}/${statusId}`, payload, {
       headers: this.ifMatch(version),
     });
   }

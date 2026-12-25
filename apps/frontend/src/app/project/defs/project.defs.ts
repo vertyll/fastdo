@@ -74,9 +74,11 @@ export type ProjectCategory = {
   language: string;
   color: string;
   isActive: boolean;
-  translations: Translation[];
   version: number | null;
 };
+
+/** A category as a form gets it: its texts in every language, beside those the reader reads. */
+export type ProjectCategoryDraft = ProjectCategory & { translations: Translation[] };
 
 /** How far along a task with a status is: a status in `DONE` completes it. */
 export enum StatusStageEnum {
@@ -92,10 +94,18 @@ export type ProjectStatus = {
   language: string;
   color: string;
   isActive: boolean;
-  translations: Translation[];
   version: number | null;
   stage: StatusStageEnum;
   position: number;
+};
+
+export type ProjectStatusDraft = ProjectStatus & { translations: Translation[] };
+
+/** What the settings of a project are filled from. */
+export type ProjectDraft = {
+  project: Project;
+  categories: ProjectCategoryDraft[];
+  statuses: ProjectStatusDraft[];
 };
 
 export type ProjectRole = {

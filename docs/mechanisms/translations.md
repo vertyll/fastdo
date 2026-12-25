@@ -35,6 +35,10 @@ ready to render. A name that is missing in that language comes in another one, s
 which, in its `language`, and the name is shown with it as the `lang` attribute, for a screen reader to pronounce it
 right.
 
+A form needs every language, so the project settings load theirs from `GET /projects/{projectId}/form`, where each
+category and status has its `translations`. That form is not fetched again when the language changes, which would lose
+what has been typed.
+
 > [!WARNING]
 >
 > Server-resolved text does not change when the user switches language — it was fetched under the old header. A

@@ -39,13 +39,7 @@ import { pageQuery } from '../shared/utils/list-query';
 import { EditTranslations } from './components/edit-translations';
 import { RejectedImport } from './components/rejected-import';
 import { TranslationAdminApi } from './data-access/translation-admin-api';
-import {
-  TRANSLATION_STATUSES,
-  TranslationKeyDetails,
-  TranslationStatus,
-  TranslationValue,
-} from './defs/translation.defs';
-import { languagesOf } from './utils/languages-of';
+import { TRANSLATION_STATUSES, TranslationKeyDetails, TranslationStatus } from './defs/translation.defs';
 import { rejectionsOf } from './utils/rejections-of';
 
 const STATUS_LABELS: Record<TranslationStatus, string> = {
@@ -119,7 +113,7 @@ export class TranslationsPage {
   private readonly keys = computed(() => this.page()?.items ?? []);
 
   /** The languages of the texts, a column for each. */
-  protected readonly languages = computed(() => [...new Set(this.keys().flatMap(languagesOf))]);
+  protected readonly languages = computed(() => this.keys()[0]?.translations.map(({ language }) => language) ?? []);
 
   protected readonly selection = rowSelection(
     computed(() =>
@@ -134,10 +128,6 @@ export class TranslationsPage {
 
   constructor() {
     refreshable(this.resource);
-  }
-
-  protected valueIn(entry: TranslationKeyDetails, language: string): TranslationValue | undefined {
-    return entry.values.find(value => value.language === language);
   }
 
   protected choose(filter: { set(value: string): void }, value: string): void {

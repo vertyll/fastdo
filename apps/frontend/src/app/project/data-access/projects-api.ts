@@ -7,6 +7,7 @@ import {
   GetAllProjectsSearchParams,
   Project,
   ProjectDetails,
+  ProjectDraft,
   ProjectInvitation,
   ProjectListItem,
   ProjectMember,
@@ -44,6 +45,11 @@ export class ProjectsApi extends HttpApi {
 
   public getByIdWithDetails(projectId: string): Observable<ProjectDetails> {
     return this.http.get<ProjectDetails>(`${this.baseUrl}${PROJECTS}/${projectId}/details`);
+  }
+
+  /** What the settings are filled from, with the statuses and the categories in every language. */
+  public getForm(projectId: string): Observable<ProjectDraft> {
+    return this.http.get<ProjectDraft>(`${this.baseUrl}${PROJECTS}/${projectId}/form`);
   }
 
   /** What the signed-in person may do in the project. */

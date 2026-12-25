@@ -1,10 +1,15 @@
-@let current = form();
-<form [formGroup]="current" (ngSubmit)="save(current)">
-  <app-project-fields [form]="current" [projectId]="space.projectId()" />
-  <ui-form-actions>
-    <button uiButton type="submit" [loading]="saving()">{{ 'interface.basic.save' | translate }}</button>
-  </ui-form-actions>
-</form>
+@if (form(); as current) {
+  <form [formGroup]="current" (ngSubmit)="save(current)">
+    <app-project-fields [form]="current" [projectId]="space.projectId()" />
+    <ui-form-actions>
+      <button uiButton type="submit" [loading]="saving()">{{ 'interface.basic.save' | translate }}</button>
+    </ui-form-actions>
+  </form>
+} @else if (resource.error()) {
+  <app-load-failed (retry)="resource.reload()" />
+} @else {
+  <ui-loading active />
+}
 <app-project-members />
 @if (deletes()) {
   <ui-form-section

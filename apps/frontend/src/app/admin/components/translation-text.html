@@ -7,12 +7,12 @@
   >
     <textarea #field uiInput rows="2" [lang]="language()" formControlName="text"></textarea>
   </ui-field>
-  @if (value()?.isOutdated) {
+  @if (value().overriddenDefault !== null) {
     <ui-alert tone="warning" [heading]="'interface.admin.outdatedHeading' | translate">
       <p>
         {{
           'interface.admin.outdatedWas'
-            | translate: { text: value()?.overriddenDefault || ('interface.admin.noText' | translate) }
+            | translate: { text: value().overriddenDefault || ('interface.admin.noText' | translate) }
         }}
       </p>
       <p>
@@ -32,7 +32,7 @@
     <button uiButton type="submit" size="small" [disabled]="!changed()" [loading]="saving()">
       {{ 'interface.basic.save' | translate }}
     </button>
-    @if (value()?.isOverridden && !value()?.isOutdated) {
+    @if (value().customized && value().overriddenDefault === null) {
       <button uiButton type="button" size="small" appearance="text" [loading]="restoring()" (click)="restore()">
         {{ (default() ? 'interface.admin.restoreDefault' : 'interface.admin.removeTranslation') | translate }}
       </button>

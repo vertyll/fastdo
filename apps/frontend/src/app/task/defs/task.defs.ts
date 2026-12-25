@@ -1,3 +1,4 @@
+import { ApiPaginatedResponse } from '../../shared/defs/api-response.defs';
 import { CommentVisibilityEnum } from '../../shared/enums/comment-visibility.enum';
 import { TaskPriorityEnum } from '../../shared/enums/task-priority.enum';
 import { TaskTypeEnum } from '../../shared/enums/task-type.enum';
@@ -210,10 +211,7 @@ export type GetAllTasksSearchParams = {
 export type WorkLogVisibility = 'ALL' | 'HIDDEN' | 'VISIBLE';
 
 export type WorkLogPage = {
-  content: WorkLogEntry[];
-  page: number;
-  size: number;
-  totalElements: number;
+  entries: ApiPaginatedResponse<WorkLogEntry>;
   totalMinutes: number;
 };
 

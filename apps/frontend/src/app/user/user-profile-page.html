@@ -59,12 +59,12 @@
       @if (security.hasValue() && security.value(); as settings) {
         <button uiButton type="button" appearance="outlined" (click)="account.toggleSecondFactor(settings)">
           {{
-            (settings.twoFactorCredentialId ? 'interface.auth.turnOffTwoFactor' : 'interface.auth.turnOnTwoFactor')
+            (settings.twoFactor.credentialId ? 'interface.auth.turnOffTwoFactor' : 'interface.auth.turnOnTwoFactor')
               | translate
           }}
         </button>
-        <ui-badge [tone]="settings.twoFactorEnabled ? 'success' : 'neutral'">{{
-          (settings.twoFactorEnabled ? 'interface.profile.twoFactorOn' : 'interface.profile.twoFactorOff') | translate
+        <ui-badge [tone]="settings.twoFactor.enabled ? 'success' : 'neutral'">{{
+          (settings.twoFactor.enabled ? 'interface.profile.twoFactorOn' : 'interface.profile.twoFactorOff') | translate
         }}</ui-badge>
       }
     </div>

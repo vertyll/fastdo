@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { HttpApi } from '../../shared/services/http-api';
-import { ProjectCategory, Translation } from '../defs/project.defs';
+import { ProjectCategoryDraft, Translation } from '../defs/project.defs';
 
 export type CategoryPayload = {
   color: string;
@@ -17,8 +17,8 @@ export class ProjectCategoryApi extends HttpApi {
     return `${this.baseUrl}/projects/${projectId}/categories`;
   }
 
-  public create(projectId: string, payload: CategoryPayload): Observable<ProjectCategory> {
-    return this.http.post<ProjectCategory>(this.path(projectId), payload);
+  public create(projectId: string, payload: CategoryPayload): Observable<ProjectCategoryDraft> {
+    return this.http.post<ProjectCategoryDraft>(this.path(projectId), payload);
   }
 
   public update(
@@ -26,8 +26,8 @@ export class ProjectCategoryApi extends HttpApi {
     categoryId: string,
     payload: CategoryPayload,
     version: number | null,
-  ): Observable<ProjectCategory> {
-    return this.http.put<ProjectCategory>(`${this.path(projectId)}/${categoryId}`, payload, {
+  ): Observable<ProjectCategoryDraft> {
+    return this.http.put<ProjectCategoryDraft>(`${this.path(projectId)}/${categoryId}`, payload, {
       headers: this.ifMatch(version),
     });
   }

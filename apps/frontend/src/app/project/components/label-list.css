@@ -29,3 +29,12 @@
 .controls > .name {
   flex-grow: 2;
 }
+
+/* Wide enough for the longest name of a color beside its swatch, and of a stage. */
+.controls > .color {
+  flex-basis: 11rem;
+}
+
+.controls > .stage {
+  flex-basis: 8.75rem;
+}

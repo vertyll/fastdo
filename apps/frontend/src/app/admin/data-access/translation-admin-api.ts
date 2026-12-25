@@ -35,10 +35,10 @@ export class TranslationAdminApi extends HttpApi {
     });
   }
 
-  public override(key: string, language: string, value: string, version: number | null): Observable<TranslationValue> {
+  public override(key: string, language: string, text: string, version: number | null): Observable<TranslationValue> {
     return this.http.put<TranslationValue>(
       `${this.baseUrl}${ADMIN_TRANSLATIONS}/keys/${encodeURIComponent(key)}/languages/${language}`,
-      { value },
+      { text },
       { headers: this.ifMatch(version) },
     );
   }

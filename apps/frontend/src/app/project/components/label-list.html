@@ -33,7 +33,7 @@
               <input uiInput required autocomplete="off" [formControl]="row.controls.names.controls[code]" />
             </ui-field>
           }
-          <ui-field [label]="'interface.project.labelColor' | translate">
+          <ui-field class="color" [label]="'interface.project.labelColor' | translate">
             <ui-color-picker
               formControlName="color"
               [colors]="colors()"
@@ -41,7 +41,7 @@
             />
           </ui-field>
           @if (kind() === 'status') {
-            <ui-field [label]="'interface.project.stage' | translate">
+            <ui-field class="stage" [label]="'interface.project.stage' | translate">
               <ui-select formControlName="stage" [options]="stages()" />
             </ui-field>
           }

@@ -40,8 +40,7 @@ export class TranslationText {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   public readonly key = input.required<string>();
-  public readonly language = input.required<string>();
-  public readonly value = input<TranslationValue>();
+  public readonly value = input.required<TranslationValue>();
   /** The arguments the code fills the text in with, such as `name` of `{name}`. */
   public readonly knownArguments = input.required<ReadonlySet<string>>();
   /** Whether the language has just been added, so what follows is typing its text. */
@@ -62,8 +61,9 @@ export class TranslationText {
   protected readonly confirming = signal(false);
   protected readonly restoring = signal(false);
 
-  private readonly current = computed(() => this.value()?.effectiveValue ?? '');
-  protected readonly default = computed(() => this.value()?.defaultValue ?? '');
+  protected readonly language = computed(() => this.value().language);
+  private readonly current = computed(() => this.value().text);
+  protected readonly default = computed(() => this.value().defaultText);
   protected readonly changed = computed(() => this.typed() !== this.current());
   protected readonly hint = computed(() =>
     this.default()
@@ -103,7 +103,7 @@ export class TranslationText {
   }
 
   private override(text: string, busy: WritableSignal<boolean>): void {
-    const change = this.api.override(this.key(), this.language(), text, this.value()?.version ?? null);
+    const change = this.api.override(this.key(), this.language(), text, this.value().version);
     this.keep(change, busy, 'interface.admin.translationSaved');
   }
 

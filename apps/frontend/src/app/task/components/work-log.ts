@@ -75,7 +75,7 @@ export class WorkLog {
     stream: ({ params }) => this.api.getWorkLog(params.taskId, params.page, PAGE_SIZE, params.visibility),
   });
   protected readonly log = latest(this.resource);
-  protected readonly pages = computed(() => Math.ceil((this.log()?.totalElements ?? 0) / PAGE_SIZE));
+  protected readonly pages = computed(() => this.log()?.entries.pagination.totalPages ?? 0);
 
   protected async edit(entry: WorkLogEntry): Promise<void> {
     if (await this.dialogs.edit(entry, this.rules())) {

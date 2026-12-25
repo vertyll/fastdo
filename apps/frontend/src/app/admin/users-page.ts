@@ -59,8 +59,8 @@ export class UsersPage {
     stream: ({ params }) => this.api.getUsers(params.page, params.size, params.find || undefined),
   });
   private readonly page = latest(this.resource);
-  protected readonly users = computed(() => this.page()?.content);
-  protected readonly total = computed(() => this.page()?.totalElements ?? 0);
+  protected readonly users = computed(() => this.page()?.items);
+  protected readonly total = computed(() => this.page()?.pagination.total ?? 0);
 
   constructor() {
     refreshable(this.resource);

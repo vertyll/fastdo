@@ -1,14 +1,13 @@
 export type TranslationValue = {
   language: string;
-  defaultValue: string | null;
-  overrideValue: string | null;
-  effectiveValue: string | null;
-  isOverridden: boolean;
-  /** The default the override was written against. */
+  /** Empty where there is none yet. */
+  text: string;
+  defaultText: string;
+  /** Whether an administrator has worded it differently from the default. */
+  customized: boolean;
+  /** The default it was written against, once there is another; it may have been empty. */
   overriddenDefault: string | null;
-  /** Whether the default has changed since. */
-  isOutdated: boolean;
-  updatedAt: string;
+  updatedAt: string | null;
   version: number | null;
 };
 
@@ -18,8 +17,8 @@ export type TranslationKeyDetails = {
   description: string | null;
   /** Nobody may reword it: it changes only with the code. */
   locked: boolean;
-  values: TranslationValue[];
-  missingLanguages: string[];
+  /** One for every language the back end serves. */
+  translations: TranslationValue[];
   createdAt: string;
   updatedAt: string;
 };
