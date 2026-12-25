@@ -9,9 +9,6 @@ LICENSE
 ### Dependencies & build outputs ###
 **/node_modules/
 **/.angular/
-**/.next/
-**/.nuxt/
-**/.output/
 **/.turbo/
 **/dist/
 **/out/
