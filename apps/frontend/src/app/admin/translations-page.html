@@ -22,7 +22,7 @@
   </button>
 </ui-page-header>
 <input #spreadsheet hidden type="file" accept=".xlsx" (change)="importSpreadsheet($event)" />
-<ui-filter-bar>
+<ui-filter-bar shape="field">
   <app-search-field
     uiFilterSearch
     [label]="'interface.admin.searchKeys' | translate"
@@ -30,6 +30,9 @@
     (queryChange)="choose(find, $event)"
   />
   <app-search-field
+    [uiFilterControl]="'interface.admin.sourceService' | translate"
+    [uiFilterChoices]="service() ? [{ value: service(), label: service() }] : []"
+    (uiFilterRemoved)="choose(service, '')"
     [label]="'interface.admin.sourceService' | translate"
     [query]="service()"
     (queryChange)="choose(service, $event)"
@@ -42,9 +45,6 @@
     [value]="show() ? [show()] : []"
     (valueChange)="choose(show, $event[0] ?? '')"
   />
-  <button uiButton type="button" appearance="text" [disabled]="!narrowed()" (click)="clear()">
-    {{ 'interface.filters.clearFilters' | translate }}
-  </button>
 </ui-filter-bar>
 @if (page(); as found) {
   <ui-table-bar [countText]="'interface.admin.found' | translate: { count: found.pagination.total }">

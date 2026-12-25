@@ -131,11 +131,6 @@ export class ProjectListPage {
     this.paging.set(1);
   }
 
-  protected clear(): void {
-    [this.find, this.type, this.owner].forEach(filter => filter.set(''));
-    this.paging.set(1);
-  }
-
   protected edits(project: ProjectListItem): boolean {
     return project.permissions.includes(ProjectRolePermissionEnum.EDIT_PROJECT);
   }

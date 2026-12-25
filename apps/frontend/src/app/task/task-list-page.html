@@ -1,4 +1,4 @@
-<ui-filter-bar>
+<ui-filter-bar customizable layout="panel" shape="field" [(order)]="filterOrder">
   <app-search-field
     uiFilterSearch
     [label]="'interface.task.find' | translate"
@@ -8,6 +8,7 @@
   @for (filter of filters(); track filter.key) {
     <ui-filter
       single
+      [name]="filter.key"
       [label]="filter.key | translate"
       [clearLabel]="'interface.filters.any' | translate"
       [searchLabel]="filter.options.length > 7 ? ('interface.filters.find' | translate) : undefined"
@@ -16,12 +17,23 @@
       (valueChange)="choose(filter.chosen, $event[0] ?? '')"
     />
   }
-  <button uiButton type="button" appearance="text" [disabled]="!narrowed()" (click)="clear()">
-    {{ 'interface.filters.clearFilters' | translate }}
-  </button>
 </ui-filter-bar>
 @if (page(); as found) {
   <ui-table-bar [countText]="'interface.task.found' | translate: { count: found.pagination.total }">
+    <button
+      uiButton
+      iconOnly
+      type="button"
+      size="small"
+      appearance="text"
+      [attr.aria-label]="'interface.task.customizeTable' | translate"
+      [uiTooltip]="'interface.task.customizeTable' | translate"
+      [heading]="'interface.task.customizeTable' | translate"
+      [uiArrangeTrigger]="allColumns()"
+      [(order)]="columnOrder"
+    >
+      <ng-icon name="heroAdjustmentsHorizontal" size="18" />
+    </button>
     @if (space.plans()) {
       <button
         uiButton
@@ -63,22 +75,17 @@
                   />
                 </th>
               }
-              <th scope="col" uiTableSort="name" [sort]="sorting.sort()" (sortChange)="sorting.set($event)">
-                {{ 'interface.task.name' | translate }}
-              </th>
-              <th scope="col">{{ 'interface.task.status' | translate }}</th>
-              <th scope="col" uiTableSort="priority" [sort]="sorting.sort()" (sortChange)="sorting.set($event)">
-                {{ 'interface.task.priority' | translate }}
-              </th>
-              <th scope="col">{{ 'interface.task.assignees' | translate }}</th>
-              <th scope="col" uiTableCell="number">{{ 'interface.task.estimateShort' | translate }}</th>
-              <th scope="col" uiTableCell="number">{{ 'interface.task.time' | translate }}</th>
-              <th scope="col" uiTableSort="due" [sort]="sorting.sort()" (sortChange)="sorting.set($event)">
-                {{ 'interface.task.dueDate' | translate }}
-              </th>
-              <th scope="col" uiTableSort="updated" [sort]="sorting.sort()" (sortChange)="sorting.set($event)">
-                {{ 'interface.task.dateModification' | translate }}
-              </th>
+              @for (column of columns(); track column.id) {
+                @if (sortable(column.id)) {
+                  <th scope="col" [uiTableSort]="column.id" [sort]="sorting.sort()" (sortChange)="sorting.set($event)">
+                    {{ column.label }}
+                  </th>
+                } @else if (column.number) {
+                  <th scope="col" uiTableCell="number">{{ column.label }}</th>
+                } @else {
+                  <th scope="col">{{ column.label }}</th>
+                }
+              }
               @if (space.plans() || logs()) {
                 <th scope="col" uiTableCell="actions" uiTableSticky="end">
                   {{ 'interface.basic.actions' | translate }}
@@ -100,34 +107,54 @@
                     />
                   </td>
                 }
-                <th scope="row">
-                  <span class="name">
-                    <app-task-type [type]="task.type" />
-                    <span class="muted">#{{ task.number }}</span>
-                    <a [routerLink]="['/projects', task.projectId, 'tasks', task.id]" [uiTooltip]="task.name">{{
-                      task.name
-                    }}</a>
-                  </span>
-                </th>
-                <td>
-                  @if (task.statusName) {
-                    <app-color-label [color]="task.statusColor">{{ task.statusName }}</app-color-label>
+                @for (column of columns(); track column.id) {
+                  @switch (column.id) {
+                    @case ('name') {
+                      <th scope="row">
+                        <span class="name">
+                          <app-task-type [type]="task.type" />
+                          <span class="muted">#{{ task.number }}</span>
+                          <a [routerLink]="['/projects', task.projectId, 'tasks', task.id]" [uiTooltip]="task.name">{{
+                            task.name
+                          }}</a>
+                        </span>
+                      </th>
+                    }
+                    @case ('status') {
+                      <td>
+                        @if (task.statusName) {
+                          <app-color-label [color]="task.statusColor">{{ task.statusName }}</app-color-label>
+                        }
+                      </td>
+                    }
+                    @case ('priority') {
+                      <td>
+                        <ui-badge [tone]="tones[task.priority]">{{
+                          'interface.task.priorities.' + task.priority | translate
+                        }}</ui-badge>
+                      </td>
+                    }
+                    @case ('assignees') {
+                      <td><app-task-assignees [task]="task" (changed)="resource.reload()" /></td>
+                    }
+                    @case ('estimate') {
+                      <td uiTableCell="number">
+                        @if (estimate(task); as amount) {
+                          {{ amount | estimate: space.unit() }}
+                        }
+                      </td>
+                    }
+                    @case ('time') {
+                      <td uiTableCell="number">{{ task.workedMinutes | duration }}</td>
+                    }
+                    @case ('due') {
+                      <td [class.overdue]="overdue(task)">{{ task.dueDate | appDate }}</td>
+                    }
+                    @case ('updated') {
+                      <td>{{ task.updatedAt | appDate }}</td>
+                    }
                   }
-                </td>
-                <td>
-                  <ui-badge [tone]="tones[task.priority]">{{
-                    'interface.task.priorities.' + task.priority | translate
-                  }}</ui-badge>
-                </td>
-                <td><app-task-assignees [task]="task" (changed)="resource.reload()" /></td>
-                <td uiTableCell="number">
-                  @if (estimate(task); as amount) {
-                    {{ amount | estimate: space.unit() }}
-                  }
-                </td>
-                <td uiTableCell="number">{{ task.workedMinutes | duration }}</td>
-                <td [class.overdue]="overdue(task)">{{ task.dueDate | appDate }}</td>
-                <td>{{ task.updatedAt | appDate }}</td>
+                }
                 @if (space.plans() || logs()) {
                   <td uiTableCell="actions" uiTableSticky="end">
                     <ui-table-actions>

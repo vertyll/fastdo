@@ -77,7 +77,6 @@ export class RolesPage {
 
   protected readonly find = querySignal('find', { replaceUrl: true });
   protected readonly scope = querySignal('scope', { isValid: value => SCOPES.some(scope => scope.value === value) });
-  protected readonly narrowed = computed(() => this.find() !== '' || this.scope() !== '');
   protected readonly scopes = computed(() =>
     SCOPES.map(({ value, key }) => ({ value, label: this.translate.instant(key) })),
   );
@@ -126,11 +125,6 @@ export class RolesPage {
   protected narrow(scope: string): void {
     this.scope.set(scope);
     this.paging.set(1);
-  }
-
-  protected clear(): void {
-    this.search('');
-    this.scope.set('');
   }
 
   protected edit(role: Role | null): void {

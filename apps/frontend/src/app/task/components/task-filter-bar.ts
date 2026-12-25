@@ -1,6 +1,5 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { UiButton } from '@vertyll/ui/button';
 import { UiFilter, UiFilterBar } from '@vertyll/ui/filter';
 import { UiTooltip } from '@vertyll/ui/tooltip';
 import { ProjectSpace } from '../../project/project-space';
@@ -10,6 +9,7 @@ import { TaskPriorityEnum } from '../../shared/enums/task-priority.enum';
 import { TaskListItem } from '../defs/task.defs';
 import { TaskFilters, WITHOUT, YES } from '../utils/task-filters';
 import { WORK_TYPES } from '../utils/task-looks';
+import { customOrder } from '../../shared/utils/custom-order';
 import { translatedOptions } from '../../shared/utils/translated-options';
 
 /** More faces than this would push the filters off their line. */
@@ -18,7 +18,7 @@ const MOST_FACES = 5;
 /** The bar above a board or a backlog that narrows its tasks. */
 @Component({
   selector: 'app-task-filters',
-  imports: [Avatar, SearchField, TranslatePipe, UiButton, UiFilter, UiFilterBar, UiTooltip],
+  imports: [Avatar, SearchField, TranslatePipe, UiFilter, UiFilterBar, UiTooltip],
   templateUrl: './task-filter-bar.html',
   styleUrl: './task-filter-bar.css',
 })
@@ -30,6 +30,8 @@ export class TaskFilterBar {
 
   /** The tasks that are narrowed; the epics to choose from are theirs. */
   public readonly tasks = input.required<readonly TaskListItem[]>();
+
+  protected readonly order = customOrder('task_filters');
 
   protected readonly people = computed(() => [
     { value: WITHOUT, label: this.translate.instant('interface.task.nobody') },
@@ -50,16 +52,19 @@ export class TaskFilterBar {
     const inUse = new Map(this.tasks().flatMap(({ epic }) => (epic ? [[epic.id, epic.name] as const] : [])));
     return [
       {
+        name: 'priorities',
         label: 'interface.task.priority',
         chosen: priorities,
         options: translatedOptions(this.translate, 'interface.task.priorities', Object.values(TaskPriorityEnum)),
       },
       {
+        name: 'types',
         label: 'interface.task.type',
         chosen: types,
         options: translatedOptions(this.translate, 'interface.task.types', WORK_TYPES),
       },
       {
+        name: 'epics',
         label: 'interface.task.epic',
         chosen: epics,
         options: [
@@ -68,6 +73,7 @@ export class TaskFilterBar {
         ],
       },
       {
+        name: 'categories',
         label: 'interface.task.category',
         chosen: categories,
         options: this.space.categories().map(({ id, name }) => ({ value: id, label: name })),

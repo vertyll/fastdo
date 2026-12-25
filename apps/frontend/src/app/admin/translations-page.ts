@@ -8,7 +8,7 @@ import { UiButton } from '@vertyll/ui/button';
 import { UiCheckbox } from '@vertyll/ui/choice';
 import { UiDialogs } from '@vertyll/ui/dialog';
 import { UiEmptyState } from '@vertyll/ui/empty-state';
-import { UiFilter, UiFilterBar } from '@vertyll/ui/filter';
+import { UiFilter, UiFilterBar, UiFilterControl } from '@vertyll/ui/filter';
 import { UiPageHeader } from '@vertyll/ui/layout';
 import { UiLoading } from '@vertyll/ui/loading';
 import { UiMenu, UiMenuItem, UiMenuTrigger } from '@vertyll/ui/menu';
@@ -71,6 +71,7 @@ const STATUS_LABELS: Record<TranslationStatus, string> = {
     UiEmptyState,
     UiFilter,
     UiFilterBar,
+    UiFilterControl,
     UiLoading,
     UiPageHeader,
     UiScrollArea,
@@ -99,7 +100,6 @@ export class TranslationsPage {
   protected readonly find = querySignal('find', { replaceUrl: true });
   protected readonly service = querySignal('service', { replaceUrl: true });
   protected readonly show = querySignal('show', { isValid: value => statusOf(value) !== undefined });
-  protected readonly narrowed = computed(() => [this.find(), this.service(), this.show()].some(Boolean));
   protected readonly paging = pageQuery();
   protected readonly showOptions = computed(() =>
     TRANSLATION_STATUSES.map(value => ({ value, label: this.translate.instant(STATUS_LABELS[value]) })),
@@ -142,11 +142,6 @@ export class TranslationsPage {
 
   protected choose(filter: { set(value: string): void }, value: string): void {
     filter.set(value);
-    this.paging.set(1);
-  }
-
-  protected clear(): void {
-    [this.find, this.service, this.show].forEach(filter => filter.set(''));
     this.paging.set(1);
   }
 

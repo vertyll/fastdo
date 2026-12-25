@@ -4,7 +4,7 @@
     {{ 'interface.admin.newRole' | translate }}
   </button>
 </ui-page-header>
-<ui-filter-bar>
+<ui-filter-bar shape="field">
   <app-search-field
     uiFilterSearch
     [label]="'interface.admin.searchRoles' | translate"
@@ -19,9 +19,6 @@
     [value]="scope() ? [scope()] : []"
     (valueChange)="narrow($event[0] ?? '')"
   />
-  <button uiButton type="button" appearance="text" [disabled]="!narrowed()" (click)="clear()">
-    {{ 'interface.filters.clearFilters' | translate }}
-  </button>
 </ui-filter-bar>
 @if (loaded()) {
   <ui-table-bar [countText]="'interface.admin.found' | translate: { count: roles().length }" />

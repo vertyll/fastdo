@@ -1,5 +1,5 @@
 @let chosen = filters();
-<ui-filter-bar>
+<ui-filter-bar customizable layout="panel" shape="field" [(order)]="order">
   <app-search-field
     uiFilterSearch
     [label]="'interface.task.find' | translate"
@@ -22,6 +22,7 @@
     </div>
   }
   <ui-filter
+    name="assignees"
     [label]="'interface.task.assignees' | translate"
     [clearLabel]="'interface.filters.anybody' | translate"
     [searchLabel]="'interface.filters.findPerson' | translate"
@@ -29,8 +30,9 @@
     [value]="chosen.assignees()"
     (valueChange)="chosen.assignees.set($event)"
   />
-  @for (filter of lists(); track filter.label) {
+  @for (filter of lists(); track filter.name) {
     <ui-filter
+      [name]="filter.name"
       [label]="filter.label | translate"
       [clearLabel]="'interface.filters.any' | translate"
       [searchLabel]="filter.options.length > 7 ? ('interface.filters.find' | translate) : undefined"
@@ -41,13 +43,11 @@
   }
   <ui-filter
     single
+    name="due"
     [label]="'interface.task.dueDate' | translate"
     [clearLabel]="'interface.filters.any' | translate"
     [options]="due()"
     [value]="chosen.overdue() ? [chosen.overdue()] : []"
     (valueChange)="chosen.overdue.set($event[0] ?? '')"
   />
-  <button uiButton type="button" appearance="text" [disabled]="!chosen.narrowed()" (click)="chosen.clear()">
-    {{ 'interface.filters.clearFilters' | translate }}
-  </button>
 </ui-filter-bar>

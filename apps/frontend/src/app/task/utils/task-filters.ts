@@ -21,7 +21,6 @@ export interface TaskFilters {
   readonly overdue: WritableSignal<string>;
   readonly narrowed: Signal<boolean>;
   readonly fits: Signal<(task: TaskListItem) => boolean>;
-  clear(): void;
 }
 
 /** Called where `inject` may be. */
@@ -55,11 +54,6 @@ export function taskFilters(): TaskFilters {
       };
       return task => fitsFilters(task, chosen);
     }),
-    clear: () => {
-      query.set('');
-      overdue.set('');
-      lists.forEach(chosen => chosen.set([]));
-    },
   };
 }
 

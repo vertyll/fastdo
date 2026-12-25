@@ -2,8 +2,9 @@ import { Component, computed, inject } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
-import { heroEllipsisVertical } from '@ng-icons/heroicons/outline';
+import { heroAdjustmentsHorizontal, heroEllipsisVertical } from '@ng-icons/heroicons/outline';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { arranged, type UiArrangeItem, UiArrangeTrigger } from '@vertyll/ui/arrange-list';
 import { UiBadge } from '@vertyll/ui/badge';
 import { UiButton } from '@vertyll/ui/button';
 import { UiCheckbox } from '@vertyll/ui/choice';
@@ -42,6 +43,7 @@ import { Language } from '../shared/services/language';
 import { Messages } from '../shared/services/messages';
 import { refreshable } from '../shared/services/page-refresh';
 import { latest } from '../shared/utils/latest';
+import { customOrder } from '../shared/utils/custom-order';
 import { keepFilters, keepWithinPages, pageQuery, sortQuery } from '../shared/utils/list-query';
 import { TaskAssignees } from './components/task-assignees';
 import { TaskType } from './components/task-type';
@@ -61,6 +63,22 @@ const SORT_FIELDS: Record<string, TaskSortFieldEnum> = {
   updated: TaskSortFieldEnum.UPDATED_AT,
 };
 
+/** A column a person puts in its place or hides; the name of the task always shows. */
+interface Column extends UiArrangeItem {
+  readonly number?: boolean;
+}
+
+const COLUMNS: readonly { readonly id: string; readonly key: string; readonly number?: boolean }[] = [
+  { id: 'name', key: 'interface.task.name' },
+  { id: 'status', key: 'interface.task.status' },
+  { id: 'priority', key: 'interface.task.priority' },
+  { id: 'assignees', key: 'interface.task.assignees' },
+  { id: 'estimate', key: 'interface.task.estimateShort', number: true },
+  { id: 'time', key: 'interface.task.time', number: true },
+  { id: 'due', key: 'interface.task.dueDate' },
+  { id: 'updated', key: 'interface.task.dateModification' },
+];
+
 /** Every task of a project, in a table. */
 @Component({
   selector: 'app-task-list-page',
@@ -78,6 +96,7 @@ const SORT_FIELDS: Record<string, TaskSortFieldEnum> = {
     TaskAssignees,
     TaskType,
     TranslatePipe,
+    UiArrangeTrigger,
     UiBadge,
     UiButton,
     UiCheckbox,
@@ -98,7 +117,7 @@ const SORT_FIELDS: Record<string, TaskSortFieldEnum> = {
     UiTableSticky,
     UiTooltip,
   ],
-  viewProviders: [provideIcons({ heroEllipsisVertical })],
+  viewProviders: [provideIcons({ heroAdjustmentsHorizontal, heroEllipsisVertical })],
   templateUrl: './task-list-page.html',
   styleUrl: './task-list-page.css',
 })
@@ -136,6 +155,21 @@ export class TaskListPage {
     this.sprint,
   ];
   protected readonly narrowed = computed(() => this.narrowings.some(value => value() !== ''));
+
+  protected readonly filterOrder = customOrder('task_list_filters');
+  protected readonly columnOrder = customOrder('task_list_columns');
+
+  protected readonly allColumns = computed<readonly Column[]>(() =>
+    COLUMNS.map(({ id, key, number }) => ({
+      id,
+      label: this.translate.instant(key),
+      number,
+      required: id === 'name',
+    })),
+  );
+  protected readonly columns = computed(() =>
+    arranged(this.allColumns(), this.columnOrder()).filter(({ hidden }) => !hidden),
+  );
 
   protected readonly plan = rxResource({
     params: () => this.space.projectId(),
@@ -228,9 +262,8 @@ export class TaskListPage {
     this.paging.set(1);
   }
 
-  protected clear(): void {
-    this.narrowings.forEach(filter => filter.set(''));
-    this.paging.set(1);
+  protected sortable(column: string): boolean {
+    return column in SORT_FIELDS;
   }
 
   protected overdue(task: TaskListItem): boolean {

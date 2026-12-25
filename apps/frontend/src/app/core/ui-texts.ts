@@ -1,10 +1,12 @@
 import { computed, inject, type Provider, type Signal } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import {
+  provideUiArrangeTexts,
   provideUiComboboxTexts,
   provideUiDatePanelTexts,
   provideUiDialogTexts,
   provideUiExpandableTextTexts,
+  provideUiFilterBarTexts,
   provideUiFilterTexts,
   provideUiLoadMoreTexts,
   provideUiLoadingTexts,
@@ -25,6 +27,16 @@ function translated<T>(read: (translate: Translate) => T): () => Signal<T> {
 
 /** The texts of the library's components that are the same wherever they stand. */
 export const uiTexts: Provider[] = [
+  provideUiArrangeTexts(
+    translated(translate => ({
+      resetLabel: translate('interface.arrange.restoreDefault'),
+      doneLabel: translate('interface.arrange.done'),
+      moveText: (name: string) => translate('interface.arrange.move', { name }),
+      showText: (name: string) => translate('interface.arrange.show', { name }),
+      hideText: (name: string) => translate('interface.arrange.hide', { name }),
+      positionText: (position: number, count: number) => translate('interface.arrange.position', { position, count }),
+    })),
+  ),
   provideUiComboboxTexts(
     translated(translate => ({
       emptyText: translate('interface.basic.noResults'),
@@ -42,6 +54,15 @@ export const uiTexts: Provider[] = [
     translated(translate => ({
       moreLabel: translate('interface.basic.showMore'),
       lessLabel: translate('interface.basic.showLess'),
+    })),
+  ),
+  provideUiFilterBarTexts(
+    translated(translate => ({
+      filtersLabel: translate('interface.filters.label'),
+      clearAllLabel: translate('interface.filters.clearFilters'),
+      doneLabel: translate('interface.filters.showResults'),
+      removeText: (filter: string) => translate('interface.filters.remove', { filter }),
+      customizeLabel: translate('interface.filters.customize'),
     })),
   ),
   provideUiFilterTexts(translated(translate => ({ emptyText: translate('interface.basic.noResults') }))),

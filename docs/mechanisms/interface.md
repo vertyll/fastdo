@@ -13,8 +13,13 @@ the search field of a list.
 
 ## What scrolls and what wraps
 
-On a phone what is one line stays one: tabs, filters, the columns of the board and tables are moved sideways. Texts and
-cards wrap. Filters stay in one line at every width, so a list never moves when one is chosen.
+On a phone what is one line stays one: tabs, the columns of the board and tables are moved sideways. Texts and cards
+wrap.
+
+Every list has the same `ui-filter-bar`. On a phone its filters wait in a drawer under the "Filters" button, and the
+chosen ones stand under the search. On a wider screen a few filters stand in a line beside the search, while the many
+of the board, the backlog and the task list open in a panel under the same button. Those filters, and the columns of
+the task list, can be put in another order or hidden; `customOrder` keeps that in the browser.
 
 A table scrolls sideways rather than wrap its cells. A cell that holds sentences, such as a description, is a
 `uiTableCell` of `text`, and wraps:

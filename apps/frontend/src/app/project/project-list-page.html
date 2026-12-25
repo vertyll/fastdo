@@ -4,7 +4,7 @@
     <ng-icon name="heroPlus" size="18" />{{ 'interface.project.addProject' | translate }}
   </a>
 </ui-page-header>
-<ui-filter-bar>
+<ui-filter-bar shape="field">
   <app-search-field
     uiFilterSearch
     [label]="'interface.project.find' | translate"
@@ -27,9 +27,6 @@
     [value]="owner() ? [owner()] : []"
     (valueChange)="choose(owner, $event[0] ?? '')"
   />
-  <button uiButton type="button" appearance="text" [disabled]="!narrowed()" (click)="clear()">
-    {{ 'interface.filters.clearFilters' | translate }}
-  </button>
 </ui-filter-bar>
 @if (page(); as found) {
   <ui-table-bar [countText]="'interface.project.found' | translate: { count: found.pagination.total }" />
