@@ -64,7 +64,7 @@
                       @for (permission of role.permissions.slice(0, mostPermissions); track permission) {
                         <ui-badge shape="code">{{ permission }}</ui-badge>
                       } @empty {
-                        {{ 'interface.admin.roleGrantsNothing' | translate }}
+                        -
                       }
                       @if (role.permissions.length > mostPermissions) {
                         <button uiButton class="more" type="button" appearance="text" (click)="edit(role)">

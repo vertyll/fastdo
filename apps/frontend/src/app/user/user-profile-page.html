@@ -40,7 +40,7 @@
       <dt>{{ 'interface.auth.email' | translate }}</dt>
       <dd>{{ user.email }}</dd>
       <dt>{{ 'interface.sessionInfo.roles' | translate }}</dt>
-      <dd>{{ user.roles | uiList: 'conjunction' : language.current() }}</dd>
+      <dd>{{ (user.roles | uiList: 'conjunction' : language.current()) || '-' }}</dd>
       @if (user.createdAt) {
         <dt>{{ 'interface.profile.memberSince' | translate }}</dt>
         <dd>{{ user.createdAt | appDate }}</dd>

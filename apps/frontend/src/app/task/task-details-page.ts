@@ -117,9 +117,7 @@ export class TaskDetailsPage {
   protected readonly statusId = linkedSignal(() => this.details()?.task.status?.id ?? null);
   private readonly status = computed(() => this.space.statuses().find(({ id }) => id === this.statusId()));
   protected readonly statusColor = computed(() => this.status()?.color ?? null);
-  protected readonly statusName = computed(
-    () => this.status()?.name ?? this.translate.instant('interface.project.noStatus'),
-  );
+  protected readonly statusName = computed(() => this.status()?.name ?? '-');
 
   /** The language the name is in, which is another one than the page's where the project has no name in that. */
   protected readonly statusLanguage = computed(() => this.status()?.language);

@@ -3,7 +3,7 @@
     <dt>{{ 'interface.auth.email' | translate }}</dt>
     <dd>{{ auth.session()?.email }}</dd>
     <dt>{{ 'interface.sessionInfo.roles' | translate }}</dt>
-    <dd>{{ auth.userRoles() | uiList: 'conjunction' : language.current() }}</dd>
+    <dd>{{ (auth.userRoles() | uiList: 'conjunction' : language.current()) || '-' }}</dd>
     <dt>{{ 'interface.sessionInfo.browser' | translate }}</dt>
     <dd>
       <ui-expandable-text buttonBeside [lines]="1" [text]="browser" />

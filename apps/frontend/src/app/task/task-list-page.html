@@ -126,6 +126,8 @@
                           <app-color-label [attr.lang]="status.language" [color]="status.color">{{
                             status.name
                           }}</app-color-label>
+                        } @else {
+                          -
                         }
                       </td>
                     }
@@ -143,6 +145,8 @@
                       <td uiTableCell="number">
                         @if (estimate(task); as amount) {
                           {{ amount | estimate: space.unit() }}
+                        } @else {
+                          -
                         }
                       </td>
                     }
@@ -150,7 +154,7 @@
                       <td uiTableCell="number">{{ task.workedMinutes | duration }}</td>
                     }
                     @case ('due') {
-                      <td [class.overdue]="overdue(task)">{{ task.dueDate | appDate }}</td>
+                      <td [class.overdue]="overdue(task)">{{ (task.dueDate | appDate) || '-' }}</td>
                     }
                     @case ('updated') {
                       <td>{{ task.updatedAt | appDate }}</td>

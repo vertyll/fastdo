@@ -124,20 +124,20 @@ export class TaskFormPage {
   protected readonly priorities = computed(() =>
     translatedOptions(this.translate, 'interface.task.priorities', Object.values(TaskPriorityEnum)),
   );
-  protected readonly statuses = computed(() => this.withNothing('interface.project.noStatus', this.space.statuses()));
+  protected readonly statuses = computed(() => this.withNothing('-', this.space.statuses()));
   protected readonly categories = computed(() =>
     this.space.categories().map(({ id, name }) => ({ value: id, label: name })),
   );
-  protected readonly epics = computed(() => this.withNothing('interface.task.noEpic', this.loaded()?.plan.epics ?? []));
+  protected readonly epics = computed(() => this.withNothing('-', this.loaded()?.plan.epics ?? []));
   protected readonly accessRoles = computed(() =>
-    this.withNothing('interface.task.noAccessRole', this.loaded()?.roles ?? []),
+    this.withNothing(this.translate.instant('interface.task.noAccessRole') as string, this.loaded()?.roles ?? []),
   );
 
   /** Open sprints, and the one the task is in though it has ended. */
   protected readonly sprints = computed(() => {
     const { plan, details } = this.loaded() ?? {};
     return this.withNothing(
-      'interface.task.noSprint',
+      '-',
       (plan?.sprints ?? []).filter(
         ({ id, state }) => state !== SprintStateEnum.COMPLETED || id === details?.task.sprint?.id,
       ),
@@ -248,11 +248,8 @@ export class TaskFormPage {
     };
   }
 
-  private withNothing(key: string, items: readonly { id: string; name: string }[]): UiOption[] {
-    return [
-      { value: NOTHING, label: this.translate.instant(key) },
-      ...items.map(({ id, name }) => ({ value: id, label: name })),
-    ];
+  private withNothing(label: string, items: readonly { id: string; name: string }[]): UiOption[] {
+    return [{ value: NOTHING, label }, ...items.map(({ id, name }) => ({ value: id, label: name }))];
   }
 
   private valuesOf(task: Task): typeof this.form.value {

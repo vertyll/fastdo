@@ -25,7 +25,7 @@ describe('CatalogueLoader', () => {
 
     http
       .expectOne(`${environment.apiUrl}/translations/pl`)
-      .flush({ language: 'pl', version: '1', entries: { 'interface.basic.save': 'Zapisz' } });
+      .flush({ language: 'pl', entries: { 'interface.basic.save': 'Zapisz' } });
 
     expect(await texts).toEqual({ 'interface.basic.save': 'Zapisz' });
   });

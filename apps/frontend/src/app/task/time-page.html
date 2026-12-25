@@ -64,7 +64,7 @@
                   >
                 </td>
                 <td uiTableCell="text">
-                  {{ item.entry.description }}
+                  {{ item.entry.description || '-' }}
                   @if (item.entry.hidden) {
                     <ui-badge>{{ 'interface.workLog.hidden' | translate }}</ui-badge>
                   }

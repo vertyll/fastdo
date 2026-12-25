@@ -95,7 +95,7 @@
             @if (page.assignees.length === 1) {
               {{ page.assignees[0].displayName }}
             } @else if (!page.assignees.length) {
-              <span class="muted">{{ 'interface.task.nobody' | translate }}</span>
+              <span class="muted">-</span>
             }
           </span>
         </dd>
@@ -109,7 +109,7 @@
               <span class="note">{{ 'interface.task.overdue' | translate }}</span>
             }
           } @else {
-            <span class="muted">{{ 'interface.task.notSet' | translate }}</span>
+            <span class="muted">-</span>
           }
         </dd>
       </div>
@@ -128,27 +128,31 @@
           <dt>{{ 'interface.task.storyPoints' | translate }}</dt>
           <dd>
             @if (task.storyPoints === null) {
-              <span class="muted">{{ 'interface.task.notSet' | translate }}</span>
+              <span class="muted">-</span>
             } @else {
               {{ task.storyPoints }}
             }
           </dd>
         </div>
       }
-      @if (page.sprint; as sprint) {
+      @if (task.type !== types.EPIC) {
         <div>
           <dt>{{ 'interface.task.sprint' | translate }}</dt>
-          <dd>{{ sprint.name }}</dd>
+          <dd>
+            @if (page.sprint; as sprint) {
+              {{ sprint.name }}
+            } @else {
+              <span class="muted">-</span>
+            }
+          </dd>
         </div>
-      }
-      @if (task.type !== types.EPIC) {
         <div>
           <dt>{{ 'interface.task.epic' | translate }}</dt>
           <dd>
             @if (page.epic; as epic) {
               <a [routerLink]="[project, 'tasks', epic.id]">{{ epic.name }}</a>
             } @else {
-              <span class="muted">{{ 'interface.task.noEpic' | translate }}</span>
+              <span class="muted">-</span>
             }
           </dd>
         </div>
@@ -159,7 +163,7 @@
     @if (task.description) {
       <app-linked-text class="description" [text]="task.description" />
     } @else {
-      <p class="muted">{{ 'interface.task.noDescription' | translate }}</p>
+      <p class="muted">-</p>
     }
     @if (task.attachments.length) {
       <div class="files">
