@@ -66,13 +66,13 @@ Counted nouns use a plural, because Polish needs four forms:
 
 The form that edits a text checks what VEDS checks too, with `IcuPattern`: the syntax, every plural form of the
 language and no argument that no default of the key uses; leaving one out is fine. A text VEDS would refuse is not
-sent. An imported spreadsheet is
-checked by VEDS alone, which takes all of it or nothing; the page lists every row that is wrong.
+sent. An imported spreadsheet is checked by VEDS alone, which takes all of it or nothing; the page lists every row that
+is wrong.
 
 ## A missing key renders as the key
 
 Not a fallback. A fallback substitutes another language and the reader assumes the text is finished; a bare
-`Task.priorityMedium` on screen is visible, greppable and names exactly what has to be added. No fallback language is
+`interface.task.type` on screen is visible, greppable and names exactly what has to be added. No fallback language is
 set, and `ReportingMissingTranslationHandler` returns the key and logs a warning naming the language and the key, once
 per pair.
 

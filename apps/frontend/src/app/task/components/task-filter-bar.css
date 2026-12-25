@@ -2,7 +2,7 @@
   display: block;
 }
 
-/* Gives way, so that the filters stay in one line where they can. */
+/* Gives way, so that the faces and the button of the filters stay beside it where they can. */
 app-search-field {
   flex: 1 1 10rem;
   min-width: 10rem;

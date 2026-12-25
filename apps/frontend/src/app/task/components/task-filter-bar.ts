@@ -12,7 +12,7 @@ import { WORK_TYPES } from '../utils/task-looks';
 import { customOrder } from '../../shared/utils/custom-order';
 import { translatedOptions } from '../../shared/utils/translated-options';
 
-/** More faces than this would push the filters off their line. */
+/** More faces than this would push the button of the filters to another line. */
 const MOST_FACES = 5;
 
 /** The bar above a board or a backlog that narrows its tasks. */
