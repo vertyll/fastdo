@@ -53,6 +53,7 @@ export type ProjectType = {
   id: string;
   code: ProjectTypeCodeEnum;
   name: string;
+  language: string;
   description: string | null;
   isActive: boolean;
   version: number | null;
@@ -68,7 +69,7 @@ export type ProjectCategory = {
   id: string;
   projectId: string;
   name: string;
-  nameLanguage: string;
+  language: string;
   color: string;
   isActive: boolean;
   translations: Translation[];
@@ -86,7 +87,7 @@ export type ProjectStatus = {
   id: string;
   projectId: string;
   name: string;
-  nameLanguage: string;
+  language: string;
   color: string;
   isActive: boolean;
   translations: Translation[];
@@ -99,10 +100,19 @@ export type ProjectRole = {
   id: string;
   code: string;
   name: string;
+  language: string;
   description: string | null;
   permissions: string[];
   isActive: boolean;
   version: number | null;
+};
+
+export type ProjectMemberRole = {
+  id: string;
+  code: string;
+  name: string;
+  language: string;
+  permissions: string[];
 };
 
 export type ProjectMember = {
@@ -112,10 +122,7 @@ export type ProjectMember = {
   email: string;
   displayName: string;
   avatarFileId: string | null;
-  roleId: string;
-  roleCode: string;
-  rolePermissions: string[];
-  roleName: string;
+  role: ProjectMemberRole;
   assignedAt: string;
   version: number | null;
 };
@@ -129,8 +136,7 @@ export enum InvitationStatusEnum {
 
 export type ProjectInvitation = {
   id: string;
-  projectId: string;
-  projectName: string | null;
+  project: { id: string; name: string | null };
   inviteeEmail: string;
   inviterId: string;
   roleId: string;

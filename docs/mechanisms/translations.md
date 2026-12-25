@@ -30,9 +30,10 @@ them for an administrator too.
 | Data labels     | finished text            | the server  | `Accept-Language` on the request |
 
 A status or category name is text somebody typed, so it has no key to look up; the server resolves it against
-`Accept-Language`, which `languageInterceptor` sets to the picked language, and returns `statusName` ready to render. A
-name that is missing in that language comes in another one, so it is shown with the language it is in,
-`statusNameLanguage` or `nameLanguage`, as its `lang` attribute, and a screen reader pronounces it right.
+`Accept-Language`, which `languageInterceptor` sets to the picked language, and returns its `name`
+ready to render. A name that is missing in that language comes in another one, so the status, category or role also says
+which, in its `language`, and the name is shown with it as the `lang` attribute, for a screen reader to pronounce it
+right.
 
 > [!WARNING]
 >

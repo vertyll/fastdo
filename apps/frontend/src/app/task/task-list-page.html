@@ -122,9 +122,9 @@
                     }
                     @case ('status') {
                       <td>
-                        @if (task.statusName) {
-                          <app-color-label [attr.lang]="task.statusNameLanguage" [color]="task.statusColor">{{
-                            task.statusName
+                        @if (task.status; as status) {
+                          <app-color-label [attr.lang]="status.language" [color]="status.color">{{
+                            status.name
                           }}</app-color-label>
                         }
                       </td>

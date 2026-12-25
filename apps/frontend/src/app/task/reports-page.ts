@@ -90,8 +90,8 @@ export class ReportsPage {
 
   protected readonly statusShares = computed(() =>
     shares(
-      (this.summary()?.byStatus ?? []).map(({ name, tasks }) => ({
-        name: name ?? this.text('interface.project.noStatus'),
+      (this.summary()?.byStatus ?? []).map(({ status, tasks }) => ({
+        name: status?.name ?? this.text('interface.project.noStatus'),
         value: tasks,
       })),
       this.text('interface.reports.others'),

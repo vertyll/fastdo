@@ -129,8 +129,7 @@ export class BoardPage {
     const statuses = this.space.statuses();
     const known = new Set(statuses.map(status => status.id));
     const keys = statuses.map(status => status.id);
-    const keyOf = (task: TaskListItem): string =>
-      task.statusId !== null && known.has(task.statusId) ? task.statusId : NONE;
+    const keyOf = (task: TaskListItem): string => (task.status && known.has(task.status.id) ? task.status.id : NONE);
     const all = groupTasks(this.tasks(), keys, keyOf);
     const fits = this.filters.fits();
     const columnOf = (id: string, status?: ProjectStatus): BoardColumn => {
@@ -139,7 +138,7 @@ export class BoardPage {
       return {
         id,
         name: status?.name ?? '',
-        language: status?.nameLanguage ?? null,
+        language: status?.language ?? null,
         color: status?.color ?? null,
         all: tasks,
         seen,
@@ -171,10 +170,14 @@ export class BoardPage {
       return;
     }
     const before = taskAfter(task, target, to.index);
-    const statusId = target.id === NONE ? null : target.id;
-    this.tasks.update(tasks => placeTask(tasks, { ...task, statusId }, before));
+    const status = this.space.statuses().find(({ id }) => id === target.id) ?? null;
+    this.tasks.update(tasks => placeTask(tasks, { ...task, status }, before));
     this.tasksApi
-      .place(task.id, { statusId, sprintId: task.sprintId, beforeTaskId: before?.id ?? null }, task.version)
+      .place(
+        task.id,
+        { statusId: status?.id ?? null, sprintId: task.sprintId, beforeTaskId: before?.id ?? null },
+        task.version,
+      )
       .subscribe({
         next: ({ version, completedAt }) => this.patch(task.id, { version, completedAt }),
         error: () => this.board.reload(),

@@ -52,7 +52,16 @@ export type TaskUserView = {
 export type TaskCategoryView = {
   id: string;
   name: string;
-  nameLanguage: string;
+  /** The language the name is in, which is another one than the page's where nobody wrote it in that. */
+  language: string;
+  color: string;
+};
+
+export type TaskStatusView = {
+  id: string;
+  name: string;
+  /** The language the name is in, as in `TaskCategoryView`. */
+  language: string;
   color: string;
 };
 
@@ -68,10 +77,7 @@ export type TaskListItem = {
   storyPoints: number | null;
   estimateMinutes: number | null;
   dueDate: string | null;
-  statusId: string | null;
-  statusName: string | null;
-  statusNameLanguage: string | null;
-  statusColor: string | null;
+  status: TaskStatusView | null;
   categories: TaskCategoryView[];
   assignees: TaskUserView[];
   completedAt: string | null;
@@ -85,13 +91,10 @@ export type TaskListItem = {
 /** A task of the signed-in person, from any project. */
 export type AssignedTask = {
   task: TaskReference;
-  projectId: string;
-  projectName: string;
+  project: { id: string; name: string };
   priority: TaskPriorityEnum;
   dueDate: string | null;
-  statusName: string | null;
-  statusNameLanguage: string | null;
-  statusColor: string | null;
+  status: TaskStatusView | null;
 };
 
 export enum TaskLinkTypeEnum {
@@ -110,8 +113,7 @@ export type TaskLink = {
 
 export type TaskDetails = {
   task: Task;
-  statusName: string | null;
-  statusColor: string | null;
+  status: TaskStatusView | null;
   epic: TaskReference | null;
   sprint: Sprint | null;
   links: TaskLink[];

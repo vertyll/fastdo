@@ -20,10 +20,7 @@ function task(id: string, changes: Partial<TaskListItem> = {}): TaskListItem {
     storyPoints: null,
     estimateMinutes: null,
     dueDate: null,
-    statusId: null,
-    statusName: null,
-    statusNameLanguage: null,
-    statusColor: null,
+    status: null,
     categories: [],
     assignees: [],
     completedAt: null,
@@ -40,8 +37,9 @@ const [a, b, c] = ['a', 'b', 'c'].map(id => task(id));
 
 describe('groupTasks', () => {
   it('keeps the order in each list, and an empty one for a key nobody has', () => {
-    const tasks = [task('1', { statusId: 'open' }), task('2'), task('3', { statusId: 'open' })];
-    const groups = groupTasks(tasks, ['open', 'done'], ({ statusId }) => statusId ?? '');
+    const status = { id: 'open', name: 'Open', language: 'en', color: '#3b82f6' };
+    const tasks = [task('1', { status }), task('2'), task('3', { status })];
+    const groups = groupTasks(tasks, ['open', 'done'], ({ status }) => status?.id ?? '');
 
     expect(groups['open'].map(({ id }) => id)).toEqual(['1', '3']);
     expect(groups['done']).toEqual([]);

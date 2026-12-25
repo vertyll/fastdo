@@ -9,7 +9,7 @@ import { TaskTypeEnum } from '../../shared/enums/task-type.enum';
 import { Task } from '../defs/task.defs';
 import { TaskLabels } from './task-labels';
 
-const DESIGN = { id: 'c1', name: 'Design', nameLanguage: 'en', color: '#3b82f6' };
+const DESIGN = { id: 'c1', name: 'Design', language: 'en', color: '#3b82f6' };
 const TASK = {
   id: 't1',
   name: 'Pay by card',

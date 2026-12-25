@@ -10,10 +10,8 @@
   @if (inEpic() ? null : item.epic; as epic) {
     <ui-badge tone="primary">{{ epic.name }}</ui-badge>
   }
-  @if (item.statusName) {
-    <app-color-label [attr.lang]="item.statusNameLanguage" [color]="item.statusColor">{{
-      item.statusName
-    }}</app-color-label>
+  @if (item.status; as status) {
+    <app-color-label [attr.lang]="status.language" [color]="status.color">{{ status.name }}</app-color-label>
   }
   <ui-badge [tone]="tones[item.priority]">{{ 'interface.task.priorities.' + item.priority | translate }}</ui-badge>
   @if (item.dueDate) {

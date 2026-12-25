@@ -104,7 +104,7 @@ export class ProjectMembers {
 
   /** The role of each member as it is chosen: made anew with the members, so a refused change goes back. */
   private readonly memberRoles = computed(
-    () => new Map(this.space.members().map(member => [member, new FormControl(member.roleId, { nonNullable: true })])),
+    () => new Map(this.space.members().map(member => [member, new FormControl(member.role.id, { nonNullable: true })])),
   );
 
   protected readonly form = new FormGroup({
@@ -185,7 +185,7 @@ export class ProjectMembers {
   }
 
   private changeRole(member: ProjectMember, roleId: string): void {
-    if (roleId !== member.roleId) {
+    if (roleId !== member.role.id) {
       this.api
         .changeMemberRole(member, roleId)
         .pipe(finalize(() => this.space.reload()))

@@ -15,7 +15,9 @@
     </ui-breadcrumb>
     <span class="labels">
       @if (!plans()) {
-        <app-color-label [attr.lang]="statusLanguage()" [color]="page.statusColor">{{ statusName() }}</app-color-label>
+        <app-color-label [attr.lang]="statusLanguage()" [color]="page.status?.color ?? null">{{
+          statusName()
+        }}</app-color-label>
       }
       <app-task-labels [task]="task" [categories]="page.categories" [plans]="plans()" (changed)="resource.reload()" />
     </span>
@@ -40,7 +42,7 @@
                 [checked]="choice.id === statusId()"
                 (activated)="changeStatus(choice.id)"
               >
-                <app-color-label [attr.lang]="choice.nameLanguage" [color]="choice.color">{{
+                <app-color-label [attr.lang]="choice.language" [color]="choice.color">{{
                   choice.name
                 }}</app-color-label>
               </button>

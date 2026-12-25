@@ -40,7 +40,7 @@
               </button>
             </ng-container>
           } @else {
-            <span uiListEnd>{{ member.roleName }}</span>
+            <span uiListEnd [attr.lang]="member.role.language">{{ member.role.name }}</span>
           }
         </ui-list-item>
       } @empty {

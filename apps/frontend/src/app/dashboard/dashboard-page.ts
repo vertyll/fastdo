@@ -106,9 +106,9 @@ export class DashboardPage {
     return isOverdue(dueDate, task.completed, today());
   }
 
-  protected answer({ id, projectId }: ProjectInvitation, accept: boolean): void {
+  protected answer({ id, project }: ProjectInvitation, accept: boolean): void {
     this.answers
-      .answer(id, projectId, accept)
+      .answer(id, project.id, accept)
       .subscribe({ next: () => this.notifications.refreshNotifications(), error: () => {} });
   }
 }

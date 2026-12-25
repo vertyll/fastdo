@@ -11,7 +11,7 @@
     <ui-list [label]="'interface.dashboard.invitations' | translate">
       @for (invitation of invitations(); track invitation.id) {
         <ui-list-item>
-          {{ invitation.projectName ?? ('interface.dashboard.someProject' | translate) }}
+          {{ invitation.project.name ?? ('interface.dashboard.someProject' | translate) }}
           <span uiListNote>{{
             'interface.dashboard.expires' | translate: { day: invitation.expiresAt | appDate }
           }}</span>
@@ -30,14 +30,14 @@
           @for (item of shown; track item.task.id) {
             <ui-list-item>
               <app-task-type uiListStart [type]="item.task.type" />
-              <a class="link" [routerLink]="['/projects', item.projectId, 'tasks', item.task.id]">{{
+              <a class="link" [routerLink]="['/projects', item.project.id, 'tasks', item.task.id]">{{
                 item.task.name
               }}</a>
               <span uiListNote class="facts">
-                <span>{{ item.projectName }} · #{{ item.task.number }}</span>
-                @if (item.statusName) {
-                  <app-color-label [attr.lang]="item.statusNameLanguage" [color]="item.statusColor">{{
-                    item.statusName
+                <span>{{ item.project.name }} · #{{ item.task.number }}</span>
+                @if (item.status; as status) {
+                  <app-color-label [attr.lang]="status.language" [color]="status.color">{{
+                    status.name
                   }}</app-color-label>
                 }
                 @if (item.dueDate) {

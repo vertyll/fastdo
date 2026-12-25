@@ -151,7 +151,7 @@ export class BacklogPage {
     }
     this.tasks.update(tasks => placeTask(tasks, { ...task, sprintId }, before));
     this.tasksApi
-      .place(task.id, { statusId: task.statusId, sprintId, beforeTaskId: before?.id ?? null }, task.version)
+      .place(task.id, { statusId: task.status?.id ?? null, sprintId, beforeTaskId: before?.id ?? null }, task.version)
       .subscribe({
         next: ({ version }) => {
           this.patch(task.id, { version });
