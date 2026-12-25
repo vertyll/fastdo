@@ -1,0 +1,13 @@
+:host {
+  display: block;
+}
+
+app-translation-text + app-translation-text {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ui-color-border);
+}
+
+app-translation-text + .add {
+  margin-top: 1rem;
+}

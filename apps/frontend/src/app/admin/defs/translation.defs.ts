@@ -4,6 +4,10 @@ export type TranslationValue = {
   overrideValue: string | null;
   effectiveValue: string | null;
   isOverridden: boolean;
+  /** The default the override was written against. */
+  overriddenDefault: string | null;
+  /** Whether the default has changed since. */
+  isOutdated: boolean;
   updatedAt: string;
   version: number | null;
 };
@@ -35,10 +39,14 @@ export type RejectedTranslation = {
   params: Record<string, unknown>;
 };
 
+/** What to look for in the catalogue; a key is found when any of its languages is so. */
+export const TRANSLATION_STATUSES = ['MISSING', 'OUTDATED', 'OVERRIDDEN'] as const;
+export type TranslationStatus = (typeof TRANSLATION_STATUSES)[number];
+
 export type TranslationSearchParams = {
   searchTerm?: string;
   sourceService?: string;
-  onlyMissing?: boolean;
+  status?: TranslationStatus;
   page?: number;
   size?: number;
 };

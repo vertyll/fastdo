@@ -76,9 +76,13 @@ Not a fallback. A fallback substitutes another language and the reader assumes t
 set, and `ReportingMissingTranslationHandler` returns the key and logs a warning naming the language and the key, once
 per pair.
 
-VEDS starts with a key that has a text in one language only. The translations page marks the missing text, can list only
-such keys, and gives the form a field for every language, so an administrator fills it in there. The field may stay
-empty only while the language has no default.
+VEDS starts with a key that has a text in one language only. The translations page marks the missing text and can list
+only such keys. The form shows the languages that have a text, and "Add a language" offers the rest of those VEDS
+serves; a new language comes only with the code. Each text is saved, and given back its default, on its own.
+
+An override whose default VEDS has changed since is marked as outdated and has a filter too. The form then shows the old
+default and the new one, and the administrator keeps the override or takes the new default, as [VEDS
+describes](https://github.com/vertyll/veds/blob/main/docs/mechanisms/translations.md#outdated-overrides).
 
 Every key referenced in the code must exist in the catalog of VEDS, in one language at least; nothing checks that at
 build time, so it is worth checking when adding a screen.

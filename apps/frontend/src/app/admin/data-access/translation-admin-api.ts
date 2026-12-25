@@ -26,8 +26,8 @@ export class TranslationAdminApi extends HttpApi {
     if (search.sourceService) {
       params = params.set('sourceService', search.sourceService);
     }
-    if (search.onlyMissing) {
-      params = params.set('onlyMissing', true);
+    if (search.status) {
+      params = params.set('status', search.status);
     }
 
     return this.http.get<ApiPaginatedResponse<TranslationKeyDetails>>(`${this.baseUrl}${ADMIN_TRANSLATIONS}/keys`, {

@@ -1,0 +1,19 @@
+<ui-dialog
+  [heading]="
+    single
+      ? ('interface.admin.edit_of' | translate: { key: single })
+      : ('interface.admin.edit_selected_title' | translate)
+  "
+>
+  @for (entry of entries; track entry.key) {
+    <section>
+      @if (!single) {
+        <h3>{{ entry.key }}</h3>
+      }
+      <app-key-texts [entry]="entry" />
+    </section>
+  }
+  <button uiButton uiDialogActions type="button" appearance="text" (click)="dialog.close()">
+    {{ 'interface.basic.close' | translate }}
+  </button>
+</ui-dialog>

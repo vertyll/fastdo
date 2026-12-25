@@ -36,13 +36,23 @@ import { Messages } from '../shared/services/messages';
 import { refreshable } from '../shared/services/page-refresh';
 import { latest } from '../shared/utils/latest';
 import { pageQuery } from '../shared/utils/list-query';
-import { EditTarget, TranslationForm } from './components/translation-form';
+import { EditTranslations } from './components/edit-translations';
 import { RejectedImport } from './components/rejected-import';
 import { TranslationAdminApi } from './data-access/translation-admin-api';
-import { TranslationKeyDetails, TranslationValue } from './defs/translation.defs';
+import {
+  TRANSLATION_STATUSES,
+  TranslationKeyDetails,
+  TranslationStatus,
+  TranslationValue,
+} from './defs/translation.defs';
+import { languagesOf } from './utils/languages-of';
 import { rejectionsOf } from './utils/rejections-of';
 
-const MISSING = 'missing';
+const STATUS_LABELS: Record<TranslationStatus, string> = {
+  MISSING: 'interface.admin.missing',
+  OUTDATED: 'interface.admin.outdated',
+  OVERRIDDEN: 'interface.admin.overridden',
+};
 
 /** Every text FastDo shows, which an administrator may word differently unless it is locked. */
 @Component({
@@ -88,18 +98,18 @@ export class TranslationsPage {
   protected readonly language = inject(Language);
   protected readonly find = querySignal('find', { replaceUrl: true });
   protected readonly service = querySignal('service', { replaceUrl: true });
-  protected readonly show = querySignal('show', { isValid: value => value === MISSING });
+  protected readonly show = querySignal('show', { isValid: value => statusOf(value) !== undefined });
   protected readonly narrowed = computed(() => [this.find(), this.service(), this.show()].some(Boolean));
   protected readonly paging = pageQuery();
-  protected readonly showOptions = computed(() => [
-    { value: MISSING, label: this.translate.instant('interface.admin.only_missing') },
-  ]);
+  protected readonly showOptions = computed(() =>
+    TRANSLATION_STATUSES.map(value => ({ value, label: this.translate.instant(STATUS_LABELS[value]) })),
+  );
 
   protected readonly resource = rxResource({
     params: () => ({
       searchTerm: this.find().trim() || undefined,
       sourceService: this.service().trim() || undefined,
-      onlyMissing: this.show() === MISSING,
+      status: statusOf(this.show()),
       page: this.paging.page() - 1,
       size: this.paging.size(),
     }),
@@ -141,15 +151,11 @@ export class TranslationsPage {
   }
 
   protected editOne(entry: TranslationKeyDetails): void {
-    this.edit(targetsOf(entry));
+    this.edit([entry]);
   }
 
   protected editSelected(): void {
-    this.edit(
-      this.keys()
-        .filter(({ key }) => this.selection.ids().has(key))
-        .flatMap(targetsOf),
-    );
+    this.edit(this.keys().filter(({ key }) => this.selection.ids().has(key)));
   }
 
   protected restoreDefault(key: string, language: string): void {
@@ -196,29 +202,11 @@ export class TranslationsPage {
     this.language.reload();
   }
 
-  private edit(targets: readonly EditTarget[]): void {
-    this.dialogs.open<boolean>(TranslationForm, { data: targets, width: '44rem' }).closed.subscribe(saved => {
-      if (saved) {
-        this.showChanged();
-      }
-    });
+  private edit(entries: readonly TranslationKeyDetails[]): void {
+    this.dialogs.open(EditTranslations, { data: entries, width: '44rem' }).closed.subscribe(() => this.showChanged());
   }
 }
 
-function languagesOf({ values, missingLanguages }: TranslationKeyDetails): string[] {
-  const languages = new Set([...values.map(({ language }) => language), ...missingLanguages]);
-  return [...languages].sort((a, b) => a.localeCompare(b));
-}
-
-function targetsOf(entry: TranslationKeyDetails): EditTarget[] {
-  return languagesOf(entry).map(language => {
-    const value = entry.values.find(value => value.language === language);
-    return {
-      key: entry.key,
-      language,
-      defaultValue: value?.defaultValue ?? null,
-      effectiveValue: value?.effectiveValue ?? null,
-      version: value?.version ?? null,
-    };
-  });
+function statusOf(value: string): TranslationStatus | undefined {
+  return TRANSLATION_STATUSES.find(status => status === value);
 }

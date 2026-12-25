@@ -117,7 +117,9 @@
                       } @else {
                         <ui-badge tone="warning">{{ 'interface.admin.missing' | translate }}</ui-badge>
                       }
-                      @if (valueIn(entry, code)?.isOverridden) {
+                      @if (valueIn(entry, code)?.isOutdated) {
+                        <ui-badge tone="warning">{{ 'interface.admin.outdated' | translate }}</ui-badge>
+                      } @else if (valueIn(entry, code)?.isOverridden) {
                         <ui-badge tone="primary">{{ 'interface.admin.overridden' | translate }}</ui-badge>
                       }
                     </div>
@@ -157,7 +159,10 @@
                         @if (value.isOverridden) {
                           <button uiMenuItem type="button" (activated)="restoreDefault(entry.key, value.language)">
                             {{
-                              'interface.admin.restore_default_in'
+                              (value.defaultValue
+                                ? 'interface.admin.restore_default_in'
+                                : 'interface.admin.remove_translation_in'
+                              )
                                 | translate
                                   : { language: ('interface.preferences.languages.' + value.language | translate) }
                             }}

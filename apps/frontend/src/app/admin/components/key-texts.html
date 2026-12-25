@@ -1,0 +1,24 @@
+@for (language of shown(); track language) {
+  <app-translation-text
+    [key]="key()"
+    [language]="language"
+    [value]="valueIn(language)"
+    [knownArguments]="knownArguments()"
+    [begun]="isBegun(language)"
+    (kept)="keep($event)"
+  />
+}
+@if (missing().length) {
+  <button uiButton type="button" size="small" appearance="outlined" class="add" [uiMenuTrigger]="add">
+    <ng-icon name="heroPlus" size="18" />{{ 'interface.admin.add_language' | translate }}
+  </button>
+  <ng-template #add>
+    <ui-menu>
+      @for (language of missing(); track language) {
+        <button uiMenuItem type="button" (activated)="begin(language)">
+          {{ 'interface.preferences.languages.' + language | translate }}
+        </button>
+      }
+    </ui-menu>
+  </ng-template>
+}
