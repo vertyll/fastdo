@@ -26,7 +26,7 @@
             @let name = column.name || ('interface.project.noStatus' | translate);
             <section class="column">
               <h3>
-                <app-color-label [color]="column.color">{{ name }}</app-color-label>
+                <app-color-label [attr.lang]="column.language" [color]="column.color">{{ name }}</app-color-label>
                 <ui-badge shape="count">{{ column.seen.length }}</ui-badge>
                 @if (column.estimate) {
                   <span class="points">{{ column.estimate | estimate: space.unit() }}</span>

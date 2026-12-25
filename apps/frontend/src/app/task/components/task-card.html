@@ -11,7 +11,9 @@
       <ui-badge tone="primary">{{ epic.name }}</ui-badge>
     }
     @for (category of item.categories; track category.id) {
-      <app-color-label [color]="category.color">{{ category.name }}</app-color-label>
+      <app-color-label [attr.lang]="category.nameLanguage" [color]="category.color">{{
+        category.name
+      }}</app-color-label>
     }
   </div>
 }

@@ -70,6 +70,7 @@ export type TaskListItem = {
   dueDate: string | null;
   statusId: string | null;
   statusName: string | null;
+  statusNameLanguage: string | null;
   statusColor: string | null;
   categories: TaskCategoryView[];
   assignees: TaskUserView[];
@@ -89,6 +90,7 @@ export type AssignedTask = {
   priority: TaskPriorityEnum;
   dueDate: string | null;
   statusName: string | null;
+  statusNameLanguage: string | null;
   statusColor: string | null;
 };
 

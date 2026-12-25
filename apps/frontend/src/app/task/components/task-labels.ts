@@ -73,7 +73,7 @@ export class TaskLabels {
   protected readonly searches = computed(() => this.everything().length > FEW);
 
   /** The categories of the project, and those the task has though the project dropped them. */
-  protected readonly everything = computed<readonly Pick<TaskCategoryView, 'id' | 'name' | 'color'>[]>(() => {
+  protected readonly everything = computed<readonly TaskCategoryView[]>(() => {
     const known = this.space.categories();
     const ids = new Set(known.map(({ id }) => id));
     return [...known, ...this.categories().filter(({ id }) => !ids.has(id))];

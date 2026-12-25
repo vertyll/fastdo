@@ -22,6 +22,7 @@ function task(id: string, changes: Partial<TaskListItem> = {}): TaskListItem {
     dueDate: null,
     statusId: null,
     statusName: null,
+    statusNameLanguage: null,
     statusColor: null,
     categories: [],
     assignees: [],

@@ -121,6 +121,9 @@ export class TaskDetailsPage {
     () => this.status()?.name ?? this.translate.instant('interface.project.noStatus'),
   );
 
+  /** The language the name is in, which is another one than the page's where the project has no name in that. */
+  protected readonly statusLanguage = computed(() => this.status()?.nameLanguage);
+
   /** An epic opens on its tasks, any other task on what was said about it. */
   protected readonly tab = linkedSignal<string | undefined>(() =>
     this.details()?.task.type === TaskTypeEnum.EPIC ? 'tasks' : 'comments',

@@ -15,7 +15,7 @@
     </ui-breadcrumb>
     <span class="labels">
       @if (!plans()) {
-        <app-color-label [color]="page.statusColor">{{ statusName() }}</app-color-label>
+        <app-color-label [attr.lang]="statusLanguage()" [color]="page.statusColor">{{ statusName() }}</app-color-label>
       }
       <app-task-labels [task]="task" [categories]="page.categories" [plans]="plans()" (changed)="resource.reload()" />
     </span>
@@ -28,7 +28,7 @@
           [attr.aria-label]="('interface.task.status' | translate) + ': ' + statusName()"
           [uiMenuTrigger]="stages"
         >
-          <app-color-label [color]="statusColor()">{{ statusName() }}</app-color-label>
+          <app-color-label [attr.lang]="statusLanguage()" [color]="statusColor()">{{ statusName() }}</app-color-label>
           <ng-icon name="heroChevronDown" size="16" />
         </button>
         <ng-template #stages>
@@ -40,7 +40,9 @@
                 [checked]="choice.id === statusId()"
                 (activated)="changeStatus(choice.id)"
               >
-                <app-color-label [color]="choice.color">{{ choice.name }}</app-color-label>
+                <app-color-label [attr.lang]="choice.nameLanguage" [color]="choice.color">{{
+                  choice.name
+                }}</app-color-label>
               </button>
             }
           </ui-menu>

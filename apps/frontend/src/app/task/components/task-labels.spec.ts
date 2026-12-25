@@ -60,5 +60,6 @@ describe('TaskLabels', () => {
 
     expect(host.querySelector('button')).toBeNull();
     expect(host.textContent).toContain('Design');
+    expect(host.querySelector('app-color-label')?.getAttribute('lang')).toBe('en');
   });
 });

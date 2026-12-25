@@ -20,6 +20,7 @@ import {
 import { addDays, today } from '@vertyll/ui/utilities';
 import { map, switchMap } from 'rxjs';
 import { BoardSkeleton } from './components/board-skeleton';
+import { ProjectStatus } from '../project/defs/project.defs';
 import { ProjectSpace } from '../project/project-space';
 import { ColorLabel } from '../shared/components/color-label';
 import { LoadFailed } from '../shared/components/load-failed';
@@ -50,6 +51,7 @@ const MOST_TASKS = 500;
 interface BoardColumn extends TaskGroup {
   readonly id: string;
   readonly name: string;
+  readonly language: string | null;
   readonly color: string | null;
   readonly estimate: number;
 }
@@ -131,13 +133,21 @@ export class BoardPage {
       task.statusId !== null && known.has(task.statusId) ? task.statusId : NONE;
     const all = groupTasks(this.tasks(), keys, keyOf);
     const fits = this.filters.fits();
-    const columnOf = (id: string, name: string, color: string | null): BoardColumn => {
+    const columnOf = (id: string, status?: ProjectStatus): BoardColumn => {
       const tasks = all[id] ?? [];
       const seen = tasks.filter(fits);
-      return { id, name, color, all: tasks, seen, estimate: estimatesOf(seen, this.space.unit()) };
+      return {
+        id,
+        name: status?.name ?? '',
+        language: status?.nameLanguage ?? null,
+        color: status?.color ?? null,
+        all: tasks,
+        seen,
+        estimate: estimatesOf(seen, this.space.unit()),
+      };
     };
-    const withoutStatus = all[NONE]?.length || !statuses.length ? [columnOf(NONE, '', null)] : [];
-    return [...withoutStatus, ...statuses.map(({ id, name, color }) => columnOf(id, name, color))];
+    const withoutStatus = all[NONE]?.length || !statuses.length ? [columnOf(NONE)] : [];
+    return [...withoutStatus, ...statuses.map(status => columnOf(status.id, status))];
   });
 
   protected readonly positionText = ({ list, index }: UiSortPlace, count: number): string =>

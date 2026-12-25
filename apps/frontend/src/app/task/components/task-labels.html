@@ -48,7 +48,9 @@
   <ui-popover [label]="'interface.task.categories' | translate" [open]="open()" (openChange)="handleOpen($event)">
     <button uiPopoverTrigger class="change" type="button">
       @for (category of shown(); track category.id) {
-        <app-color-label [color]="category.color">{{ category.name }}</app-color-label>
+        <app-color-label [attr.lang]="category.nameLanguage" [color]="category.color">{{
+          category.name
+        }}</app-color-label>
       } @empty {
         <span class="none">{{ 'interface.task.addCategory' | translate }}</span>
       }
@@ -67,7 +69,9 @@
           <li>
             <label uiChoice controlAtEnd>
               <input type="checkbox" uiCheckbox [checked]="chosen().has(category.id)" (change)="toggle(category.id)" />
-              <app-color-label [color]="category.color">{{ category.name }}</app-color-label>
+              <app-color-label [attr.lang]="category.nameLanguage" [color]="category.color">{{
+                category.name
+              }}</app-color-label>
             </label>
           </li>
         } @empty {
@@ -78,6 +82,6 @@
   </ui-popover>
 } @else {
   @for (category of shown(); track category.id) {
-    <app-color-label [color]="category.color">{{ category.name }}</app-color-label>
+    <app-color-label [attr.lang]="category.nameLanguage" [color]="category.color">{{ category.name }}</app-color-label>
   }
 }

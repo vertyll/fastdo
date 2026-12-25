@@ -36,7 +36,9 @@
               <span uiListNote class="facts">
                 <span>{{ item.projectName }} · #{{ item.task.number }}</span>
                 @if (item.statusName) {
-                  <app-color-label [color]="item.statusColor">{{ item.statusName }}</app-color-label>
+                  <app-color-label [attr.lang]="item.statusNameLanguage" [color]="item.statusColor">{{
+                    item.statusName
+                  }}</app-color-label>
                 }
                 @if (item.dueDate) {
                   <span [class.overdue]="overdue(item)">{{ item.dueDate | appDate }}</span>
