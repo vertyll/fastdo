@@ -28,7 +28,7 @@ export class EpicTasks {
   public readonly plans = input.required<boolean>();
 
   protected readonly resource = rxResource({
-    params: () => ({ projectId: this.epic().projectId, epicId: this.epic().id, language: this.language.current() }),
+    params: () => ({ projectId: this.epic().project.id, epicId: this.epic().id, language: this.language.current() }),
     stream: ({ params: { projectId, epicId } }) =>
       this.api.getAllByProjectId(projectId, {
         epicId,

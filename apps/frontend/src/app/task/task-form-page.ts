@@ -30,6 +30,7 @@ import { Sprint, SprintStateEnum } from './defs/sprint.defs';
 import { Task, TaskDetails, UpdateTaskPayload } from './defs/task.defs';
 import { SprintDialogs } from './sprint-dialogs';
 import { translatedOptions } from '../shared/utils/translated-options';
+import { referencesTo, referenceTo } from '../shared/utils/object-reference';
 
 const MOST_NAME = 255;
 
@@ -138,7 +139,7 @@ export class TaskFormPage {
     return this.withNothing(
       'interface.task.noSprint',
       (plan?.sprints ?? []).filter(
-        ({ id, state }) => state !== SprintStateEnum.COMPLETED || id === details?.task.sprintId,
+        ({ id, state }) => state !== SprintStateEnum.COMPLETED || id === details?.task.sprint?.id,
       ),
     );
   });
@@ -187,19 +188,19 @@ export class TaskFormPage {
       .subscribe({
         next: task => {
           this.messages.success(this.taskId() ? 'interface.task.updated' : 'interface.task.added');
-          void this.router.navigate(['/projects', task.projectId, 'tasks', task.id]);
+          void this.router.navigate(['/projects', task.project.id, 'tasks', task.id]);
         },
         error: (error: unknown) => showServerErrors(this.form, error),
       });
   }
 
   /** Asks when the task comes into the sprint that runs, or leaves it. */
-  private agreesToScope({ name, sprintId, storyPoints, estimateMinutes }: UpdateTaskPayload): Promise<boolean> {
+  private agreesToScope({ name, sprint, storyPoints, estimateMinutes }: UpdateTaskPayload): Promise<boolean> {
     const { plan, details } = this.loaded() ?? {};
     const sprintOf = (id: string | null | undefined): Sprint | null => plan?.sprints.find(one => one.id === id) ?? null;
     return this.sprintDialogs.confirmScope(
-      sprintOf(details?.task.sprintId),
-      sprintOf(sprintId),
+      sprintOf(details?.task.sprint?.id),
+      sprintOf(sprint?.id),
       { name, storyPoints: storyPoints ?? null, estimateMinutes: estimateMinutes ?? null },
       this.space.unit(),
     );
@@ -230,19 +231,20 @@ export class TaskFormPage {
   }
 
   private payload(): UpdateTaskPayload {
-    const value = this.form.getRawValue();
+    const { statusId, epicId, sprintId, accessRoleId, assigneeIds, categoryIds, attachmentIds, ...value } =
+      this.form.getRawValue();
     return {
       ...value,
       name: value.name.trim(),
       description: value.description.trim() || null,
-      statusId: value.statusId || null,
-      epicId: value.epicId || null,
-      sprintId: value.sprintId || null,
-      accessRoleId: value.accessRoleId || null,
+      status: referenceTo(statusId),
+      epic: referenceTo(epicId),
+      sprint: referenceTo(sprintId),
+      accessRole: referenceTo(accessRoleId),
       estimateMinutes: parseDuration(value.estimateMinutes),
-      assigneeIds: [...value.assigneeIds],
-      categoryIds: [...value.categoryIds],
-      attachmentIds: [...value.attachmentIds],
+      assignees: referencesTo(assigneeIds),
+      categories: referencesTo(categoryIds),
+      attachments: referencesTo(attachmentIds),
     };
   }
 
@@ -259,16 +261,16 @@ export class TaskFormPage {
       description: task.description ?? '',
       type: task.type,
       priority: task.priority,
-      statusId: task.statusId ?? NOTHING,
-      assigneeIds: task.assigneeIds,
-      categoryIds: task.categoryIds,
-      epicId: task.epicId ?? NOTHING,
-      sprintId: task.sprintId ?? NOTHING,
+      statusId: task.status?.id ?? NOTHING,
+      assigneeIds: task.assignees.map(({ id }) => id),
+      categoryIds: task.categories.map(({ id }) => id),
+      epicId: task.epic?.id ?? NOTHING,
+      sprintId: task.sprint?.id ?? NOTHING,
       storyPoints: task.storyPoints,
       estimateMinutes: task.estimateMinutes ? formatDuration(task.estimateMinutes) : '',
       dueDate: task.dueDate,
-      accessRoleId: task.accessRoleId ?? NOTHING,
-      attachmentIds: task.attachmentIds,
+      accessRoleId: task.accessRole?.id ?? NOTHING,
+      attachmentIds: task.attachments.map(({ id }) => id),
     };
   }
 }

@@ -22,6 +22,7 @@ import { Messages } from '../shared/services/messages';
 import { showInvalid, showServerErrors } from '../shared/utils/form-errors';
 import { CurrentUser } from './data-access/current-user';
 import { User } from './defs/user.defs';
+import { referenceTo } from '../shared/utils/object-reference';
 
 type ProfileForm = FormGroup<{
   firstName: FormControl<string>;
@@ -89,7 +90,7 @@ export class UserProfilePage {
         phoneNumber: phoneNumber.trim() || null,
         address: address.trim() || null,
         // Left out, the picture stays as it is.
-        ...(form.controls.avatarFileId.dirty && { avatarFileId }),
+        ...(form.controls.avatarFileId.dirty && { avatar: referenceTo(avatarFileId) }),
       })
       .pipe(finalize(() => this.saving.set(false)))
       .subscribe({
@@ -105,6 +106,6 @@ function profileForm(user: User): ProfileForm {
     lastName: new FormControl(user.lastName, { nonNullable: true, validators: Validators.required }),
     phoneNumber: new FormControl(user.phoneNumber ?? '', { nonNullable: true }),
     address: new FormControl(user.address ?? '', { nonNullable: true }),
-    avatarFileId: new FormControl(user.avatarFileId),
+    avatarFileId: new FormControl(user.avatar?.id ?? null),
   });
 }

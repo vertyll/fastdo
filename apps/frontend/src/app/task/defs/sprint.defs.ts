@@ -1,3 +1,5 @@
+import { ObjectReference } from '../../shared/utils/object-reference';
+
 export enum SprintStateEnum {
   PLANNED = 'PLANNED',
   ACTIVE = 'ACTIVE',
@@ -14,7 +16,7 @@ export type SprintOutcome = {
 
 export type Sprint = {
   id: string;
-  projectId: string;
+  project: ObjectReference;
   name: string;
   goal: string | null;
   startsOn: string | null;

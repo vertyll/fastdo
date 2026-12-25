@@ -12,6 +12,7 @@ import { showInvalid, showServerErrors } from '../../shared/utils/form-errors';
 import { TasksApi } from '../data-access/tasks-api';
 import { TaskComment } from '../defs/task.defs';
 import { translatedOptions } from '../../shared/utils/translated-options';
+import { referencesTo } from '../../shared/utils/object-reference';
 
 /** Writes a comment, or changes one. */
 @Component({
@@ -47,8 +48,8 @@ export class CommentForm implements OnInit {
   public ngOnInit(): void {
     const comment = this.comment();
     if (comment) {
-      const { content, attachmentIds, visibility } = comment;
-      this.form.setValue({ content, attachmentIds, visibility });
+      const { content, attachments, visibility } = comment;
+      this.form.setValue({ content, attachmentIds: attachments.map(({ id }) => id), visibility });
     }
   }
 
@@ -58,7 +59,7 @@ export class CommentForm implements OnInit {
       return;
     }
     const { content, attachmentIds, visibility } = this.form.getRawValue();
-    const payload = { content: content.trim(), attachmentIds: [...attachmentIds], visibility };
+    const payload = { content: content.trim(), attachments: referencesTo(attachmentIds), visibility };
     const comment = this.comment();
     this.saving.set(true);
     (comment

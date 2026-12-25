@@ -15,7 +15,7 @@ export class WorkLogDialogs {
   }
 
   public edit(entry: WorkLogEntry, rules: WorkLogRules): Promise<boolean> {
-    return this.open({ taskId: entry.taskId, entry, rules });
+    return this.open({ taskId: entry.task.id, entry, rules });
   }
 
   private async open(data: WorkLogFormData): Promise<boolean> {

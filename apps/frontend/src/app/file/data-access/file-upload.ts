@@ -17,8 +17,7 @@ export class FileUpload {
         originalName: file.name,
         contentType: file.type,
         declaredSizeBytes: file.size,
-        scope,
-        scopeId: scopeId ?? null,
+        scope: { type: scope, id: scopeId ?? null },
       })
       .pipe(
         switchMap(ticket =>
@@ -29,7 +28,7 @@ export class FileUpload {
               observe: 'events',
               reportUploadProgress: true,
             })
-            .pipe(switchMap(event => this.stepOf(event, ticket.fileId, file.size))),
+            .pipe(switchMap(event => this.stepOf(event, ticket.file.id, file.size))),
         ),
       );
   }

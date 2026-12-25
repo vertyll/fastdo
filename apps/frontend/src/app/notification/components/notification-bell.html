@@ -62,7 +62,7 @@
             @if (answerable().has(notification.id)) {
               <app-answer
                 uiNotificationAction
-                [busy]="answering() === notification.subjectId"
+                [busy]="answering() === notification.subject?.id"
                 (answered)="answer(notification, $event)"
               />
             }

@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { HttpApi } from '../../shared/services/http-api';
 import { Burndown, Sprint, SprintPayload } from '../defs/sprint.defs';
+import { referenceTo } from '../../shared/utils/object-reference';
 
 @Injectable({
   providedIn: 'root',
@@ -31,7 +32,7 @@ export class SprintApi extends HttpApi {
   public complete(sprint: Sprint, nextSprintId: string | null): Observable<Sprint> {
     return this.http.post<Sprint>(
       `${this.addressOf(sprint)}/complete`,
-      { nextSprintId },
+      { nextSprint: referenceTo(nextSprintId) },
       { headers: this.ifMatch(sprint.version) },
     );
   }

@@ -12,6 +12,7 @@ import {
   ProjectMember,
   UpdateProjectPayload,
 } from '../defs/project.defs';
+import { referenceTo } from '../../shared/utils/object-reference';
 
 const PROJECTS = '/projects';
 
@@ -52,20 +53,20 @@ export class ProjectsApi extends HttpApi {
 
   public changeMemberRole(member: ProjectMember, roleId: string): Observable<ProjectMember> {
     return this.http.put<ProjectMember>(
-      `${this.baseUrl}${PROJECTS}/${member.projectId}/users/${member.id}`,
-      { roleId },
+      `${this.baseUrl}${PROJECTS}/${member.project.id}/users/${member.id}`,
+      { role: { id: roleId } },
       { headers: this.ifMatch(member.version) },
     );
   }
 
   public removeMember(member: ProjectMember): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}${PROJECTS}/${member.projectId}/users/${member.id}`);
+    return this.http.delete<void>(`${this.baseUrl}${PROJECTS}/${member.project.id}/users/${member.id}`);
   }
 
   public invite(projectId: string, email: string, roleId: string | null): Observable<ProjectInvitation> {
     return this.http.post<ProjectInvitation>(`${this.baseUrl}${PROJECTS}/${projectId}/invitations`, {
       email,
-      roleId,
+      role: referenceTo(roleId),
     });
   }
 

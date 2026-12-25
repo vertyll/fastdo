@@ -16,7 +16,7 @@
           [uiTooltip]="person.displayName"
           (click)="toggle(person.id)"
         >
-          <app-avatar [name]="person.displayName" [fileId]="person.avatarFileId" />
+          <app-avatar [name]="person.displayName" [fileId]="person.avatar?.id ?? null" />
         </button>
       }
     </div>

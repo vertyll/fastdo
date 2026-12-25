@@ -5,6 +5,7 @@ import { LabelForm, ProjectForm, StatusForm, translationsOf } from '../utils/pro
 import { ProjectCategoryApi } from './project-category-api';
 import { ProjectStatusApi } from './project-status-api';
 import { ProjectsApi } from './projects-api';
+import { referenceTo } from '../../shared/utils/object-reference';
 
 /**
  * Saves the form of a project. The server keeps statuses and categories apart from the project, so each that was added,
@@ -91,12 +92,12 @@ function payloadOf(form: ProjectForm): CreateProjectPayload {
   return {
     name: name.trim(),
     description: description.trim() || null,
-    typeId: typeId || null,
+    type: referenceTo(typeId),
     estimationUnit,
     hiddenWorkLogEnabled,
     workLogDescriptionRequired,
     // Left out, the picture stays as it is.
-    ...(form.controls.iconFileId.dirty && { iconFileId }),
+    ...(form.controls.iconFileId.dirty && { icon: referenceTo(iconFileId) }),
   };
 }
 

@@ -20,6 +20,7 @@ import {
   WorkLogPayload,
   WorkLogVisibility,
 } from '../defs/task.defs';
+import { referencesTo, referenceTo } from '../../shared/utils/object-reference';
 
 const TASKS = '/tasks';
 
@@ -103,7 +104,7 @@ export class TasksApi extends HttpApi {
   public changeStatus(taskId: string, statusId: string | null, version: number | null): Observable<Task> {
     return this.http.patch<Task>(
       `${this.baseUrl}${TASKS}/${taskId}/status`,
-      { statusId },
+      { status: referenceTo(statusId) },
       { headers: this.ifMatch(version) },
     );
   }
@@ -117,7 +118,7 @@ export class TasksApi extends HttpApi {
   public changeAssignees(taskId: string, assigneeIds: string[], version: number | null): Observable<Task> {
     return this.http.put<Task>(
       `${this.baseUrl}${TASKS}/${taskId}/assignees`,
-      { assigneeIds },
+      { assignees: referencesTo(assigneeIds) },
       { headers: this.ifMatch(version) },
     );
   }
@@ -129,7 +130,7 @@ export class TasksApi extends HttpApi {
   }
 
   public link(taskId: string, targetTaskId: string, type: TaskLinkTypeEnum): Observable<unknown> {
-    return this.http.post(`${this.baseUrl}${TASKS}/${taskId}/links`, { targetTaskId, type });
+    return this.http.post(`${this.baseUrl}${TASKS}/${taskId}/links`, { target: { id: targetTaskId }, type });
   }
 
   public unlink(linkId: string): Observable<void> {

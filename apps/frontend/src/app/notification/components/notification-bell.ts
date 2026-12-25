@@ -117,10 +117,10 @@ export class NotificationBell {
   }
 
   protected answer(notification: NotificationDto, accept: boolean): void {
-    if (notification.subjectId === null || this.answering() !== null) {
+    if (notification.subject === null || this.answering() !== null) {
       return;
     }
-    this.invitations.answer(notification.subjectId, notification.projectId, accept).subscribe({
+    this.invitations.answer(notification.subject.id, notification.project?.id ?? null, accept).subscribe({
       next: () => {
         this.state.refreshNotifications();
         this.open.set(false);

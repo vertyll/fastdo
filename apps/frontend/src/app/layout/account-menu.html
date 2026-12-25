@@ -4,7 +4,7 @@
   [attr.aria-label]="'interface.navbar.account' | translate: { name: name() }"
   [uiMenuTrigger]="account"
 >
-  <app-avatar [name]="name()" [fileId]="user()?.avatarFileId ?? null" />
+  <app-avatar [name]="name()" [fileId]="user()?.avatar?.id ?? null" />
 </button>
 <ng-template #account>
   <ui-menu>

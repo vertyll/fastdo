@@ -2,7 +2,7 @@
 <div class="name">
   <app-task-type [type]="item.type" />
   <span class="number">#{{ item.number }}</span>
-  <a [class.completed]="item.completedAt" [routerLink]="['/projects', item.projectId, 'tasks', item.id]">{{
+  <a [class.completed]="item.completedAt" [routerLink]="['/projects', item.project.id, 'tasks', item.id]">{{
     item.name
   }}</a>
 </div>

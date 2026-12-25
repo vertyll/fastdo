@@ -114,7 +114,7 @@ export class TaskDetailsPage {
   });
 
   /** The status as chosen, before the server has answered. */
-  protected readonly statusId = linkedSignal(() => this.details()?.task.statusId ?? null);
+  protected readonly statusId = linkedSignal(() => this.details()?.task.status?.id ?? null);
   private readonly status = computed(() => this.space.statuses().find(({ id }) => id === this.statusId()));
   protected readonly statusColor = computed(() => this.status()?.color ?? null);
   protected readonly statusName = computed(
@@ -141,7 +141,7 @@ export class TaskDetailsPage {
     this.api.changeStatus(task.id, statusId, task.version).subscribe({
       next: () => this.resource.reload(),
       error: () => {
-        this.statusId.set(task.statusId);
+        this.statusId.set(task.status?.id ?? null);
         this.resource.reload();
       },
     });
@@ -157,7 +157,7 @@ export class TaskDetailsPage {
 
   protected async link(): Promise<void> {
     const details = this.details();
-    if (details && (await this.links.add(details.task.projectId, details.task.id, details.links))) {
+    if (details && (await this.links.add(details.task.project.id, details.task.id, details.links))) {
       this.resource.reload();
       this.tab.set('links');
     }
@@ -174,7 +174,7 @@ export class TaskDetailsPage {
       this.api.delete(task.id, task.version).subscribe({
         next: () => {
           this.messages.success('interface.task.deleted', { count: 1 });
-          void this.router.navigate(['/projects', task.projectId]);
+          void this.router.navigate(['/projects', task.project.id]);
         },
         error: () => {},
       });

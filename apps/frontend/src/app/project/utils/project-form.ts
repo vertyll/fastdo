@@ -48,11 +48,11 @@ export function projectForm(
       nonNullable: true,
       validators: Validators.maxLength(MOST_DESCRIPTION),
     }),
-    typeId: new FormControl(project?.typeId ?? '', { nonNullable: true }),
+    typeId: new FormControl(project?.type?.id ?? '', { nonNullable: true }),
     estimationUnit: new FormControl(project?.estimationUnit ?? EstimationUnitEnum.STORY_POINTS, { nonNullable: true }),
     hiddenWorkLogEnabled: new FormControl(project?.hiddenWorkLogEnabled ?? false, { nonNullable: true }),
     workLogDescriptionRequired: new FormControl(project?.workLogDescriptionRequired ?? false, { nonNullable: true }),
-    iconFileId: new FormControl(project?.iconFileId ?? null),
+    iconFileId: new FormControl(project?.icon?.id ?? null),
     statuses: new FormArray(
       statuses.map(({ id, translations, color, stage }) =>
         statusForm({ id, names: namesOf(translations), color, stage }),

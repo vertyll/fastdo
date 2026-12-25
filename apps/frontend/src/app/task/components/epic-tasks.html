@@ -15,7 +15,7 @@
   <a
     uiButton
     appearance="outlined"
-    [routerLink]="['/projects', epic().projectId, 'tasks', 'new']"
+    [routerLink]="['/projects', epic().project.id, 'tasks', 'new']"
     [queryParams]="{ epic: epic().id }"
     >{{ 'interface.task.addTask' | translate }}</a
   >

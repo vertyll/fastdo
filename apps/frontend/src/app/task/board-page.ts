@@ -40,6 +40,7 @@ import { SprintDialogs } from './sprint-dialogs';
 import { groupTasks, NONE, placeTask, taskAfter, TaskGroup } from './utils/board';
 import { estimatesOf } from './utils/estimates';
 import { taskFilters } from './utils/task-filters';
+import { referenceTo } from '../shared/utils/object-reference';
 
 /** How long a finished task stays on a board without a sprint. */
 const DONE_SHOWN_FOR_DAYS = 14;
@@ -175,7 +176,7 @@ export class BoardPage {
     this.tasksApi
       .place(
         task.id,
-        { statusId: status?.id ?? null, sprintId: task.sprintId, beforeTaskId: before?.id ?? null },
+        { status: referenceTo(status?.id ?? null), sprint: task.sprint, before: referenceTo(before?.id ?? null) },
         task.version,
       )
       .subscribe({

@@ -30,14 +30,16 @@
               <label uiChoice controlAtEnd>
                 <input type="checkbox" uiCheckbox [checked]="has(person.id)" (change)="toggle(person.id)" />
                 <span class="person"
-                  ><app-avatar [name]="person.displayName" [fileId]="person.avatarFileId" />{{
+                  ><app-avatar [name]="person.displayName" [fileId]="person.avatar?.id ?? null" />{{
                     person.displayName
                   }}</span
                 >
               </label>
             } @else {
               <span class="person"
-                ><app-avatar [name]="person.displayName" [fileId]="person.avatarFileId" />{{ person.displayName }}</span
+                ><app-avatar [name]="person.displayName" [fileId]="person.avatar?.id ?? null" />{{
+                  person.displayName
+                }}</span
               >
             }
           </li>

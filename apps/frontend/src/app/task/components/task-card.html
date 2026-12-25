@@ -4,7 +4,7 @@
   <span class="number">#{{ item.number }}</span>
   <span class="end"><ng-content /></span>
 </div>
-<a class="name" [routerLink]="['/projects', item.projectId, 'tasks', item.id]">{{ item.name }}</a>
+<a class="name" [routerLink]="['/projects', item.project.id, 'tasks', item.id]">{{ item.name }}</a>
 @if (item.epic || item.categories.length) {
   <div class="labels">
     @if (item.epic; as epic) {

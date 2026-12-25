@@ -10,13 +10,13 @@ import { fitsFilters, WITHOUT } from './task-filters';
 function task(id: string, changes: Partial<TaskListItem> = {}): TaskListItem {
   return {
     id,
-    projectId: 'p1',
+    project: { id: 'p1' },
     number: 1,
     name: `Task ${id}`,
     priority: TaskPriorityEnum.MEDIUM,
     type: TaskTypeEnum.TASK,
     epic: null,
-    sprintId: null,
+    sprint: null,
     storyPoints: null,
     estimateMinutes: null,
     dueDate: null,
@@ -106,7 +106,7 @@ describe('fitsFilters', () => {
   });
 
   it('finds the tasks nobody has', () => {
-    const taken = task('1', { assignees: [{ id: 'u1', displayName: 'Ada', avatarFileId: null }] });
+    const taken = task('1', { assignees: [{ id: 'u1', displayName: 'Ada', avatar: null }] });
 
     expect(fitsFilters(a, { ...none, assignees: [WITHOUT] })).toBe(true);
     expect(fitsFilters(taken, { ...none, assignees: [WITHOUT] })).toBe(false);

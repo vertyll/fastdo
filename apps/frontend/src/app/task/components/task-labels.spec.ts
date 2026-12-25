@@ -15,8 +15,8 @@ const TASK = {
   name: 'Pay by card',
   type: TaskTypeEnum.STORY,
   priority: TaskPriorityEnum.HIGH,
-  sprintId: 's1',
-  categoryIds: ['c1'],
+  sprint: { id: 's1' },
+  categories: [{ id: 'c1' }],
   version: 3,
 } as Task;
 
@@ -50,8 +50,8 @@ describe('TaskLabels', () => {
       name: 'Pay by card',
       type: 'STORY',
       priority: 'LOW',
-      sprintId: 's1',
-      categoryIds: ['c1'],
+      sprint: { id: 's1' },
+      categories: [{ id: 'c1' }],
     });
   });
 

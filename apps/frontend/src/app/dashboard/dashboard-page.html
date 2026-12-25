@@ -77,7 +77,7 @@
         <ui-list [label]="'interface.dashboard.projects' | translate">
           @for (project of shown; track project.id) {
             <ui-list-item>
-              <app-avatar uiListStart [name]="project.name" [fileId]="project.iconFileId" />
+              <app-avatar uiListStart [name]="project.name" [fileId]="project.icon?.id ?? null" />
               <a class="link" [routerLink]="['/projects', project.id, 'backlog']">{{ project.name }}</a>
               <span uiListNote>{{ 'interface.dashboard.members' | translate: { count: project.memberCount } }}</span>
             </ui-list-item>

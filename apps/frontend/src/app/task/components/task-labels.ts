@@ -18,6 +18,7 @@ import { PRIORITY_TONES, WORK_TYPES } from '../utils/task-looks';
 import { payloadOf } from '../utils/task-payload';
 import { TaskType } from './task-type';
 import { toggled } from '../../shared/utils/toggled';
+import { referencesTo } from '../../shared/utils/object-reference';
 
 /** So many categories are seen at a glance, without a search. */
 const FEW = 7;
@@ -108,7 +109,7 @@ export class TaskLabels {
     const before = this.categories();
     const chosen = this.chosen();
     if (!open && (chosen.size !== before.length || before.some(({ id }) => !chosen.has(id)))) {
-      this.save({ categoryIds: [...chosen] });
+      this.save({ categories: referencesTo([...chosen]) });
     }
   }
 

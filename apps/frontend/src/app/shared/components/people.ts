@@ -1,11 +1,12 @@
 import { Component, computed, input } from '@angular/core';
 import { UiTooltip } from '@vertyll/ui/tooltip';
 import { Avatar } from './avatar';
+import { ObjectReference } from '../utils/object-reference';
 
 export interface Person {
   readonly id: string;
   readonly displayName: string;
-  readonly avatarFileId: string | null;
+  readonly avatar: ObjectReference | null;
 }
 
 const SHOWN = 3;

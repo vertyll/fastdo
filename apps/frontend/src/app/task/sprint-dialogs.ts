@@ -24,11 +24,11 @@ export class SprintDialogs {
   }
 
   public edit(sprint: Sprint): Promise<boolean> {
-    return this.openForm({ projectId: sprint.projectId, sprint, starts: false });
+    return this.openForm({ projectId: sprint.project.id, sprint, starts: false });
   }
 
   public start(sprint: Sprint): Promise<boolean> {
-    return this.openForm({ projectId: sprint.projectId, sprint, starts: true });
+    return this.openForm({ projectId: sprint.project.id, sprint, starts: true });
   }
 
   /** Ends a sprint, given all those of its project and its own tasks. */

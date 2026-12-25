@@ -114,7 +114,7 @@
                         <span class="name">
                           <app-task-type [type]="task.type" />
                           <span class="muted">#{{ task.number }}</span>
-                          <a [routerLink]="['/projects', task.projectId, 'tasks', task.id]" [uiTooltip]="task.name">{{
+                          <a [routerLink]="['/projects', task.project.id, 'tasks', task.id]" [uiTooltip]="task.name">{{
                             task.name
                           }}</a>
                         </span>
@@ -179,7 +179,7 @@
                           </button>
                         }
                         @if (space.plans()) {
-                          <a uiMenuItem [routerLink]="['/projects', task.projectId, 'tasks', task.id, 'edit']">
+                          <a uiMenuItem [routerLink]="['/projects', task.project.id, 'tasks', task.id, 'edit']">
                             {{ 'interface.basic.edit' | translate }}
                           </a>
                           <button uiMenuItem type="button" tone="danger" (activated)="delete(task)">

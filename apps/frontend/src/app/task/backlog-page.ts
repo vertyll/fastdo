@@ -40,6 +40,7 @@ import { SprintDialogs } from './sprint-dialogs';
 import { groupTasks, NONE, placeTask, taskAfter, TaskGroup } from './utils/board';
 import { estimatesOf } from './utils/estimates';
 import { taskFilters } from './utils/task-filters';
+import { referenceTo } from '../shared/utils/object-reference';
 
 const MOST_TASKS = 500;
 
@@ -115,7 +116,7 @@ export class BacklogPage {
 
   protected readonly lists = computed(() => {
     const sprints = this.loaded()?.sprints ?? [];
-    const all = groupTasks(this.tasks(), [...sprints.map(({ id }) => id), NONE], task => task.sprintId ?? NONE);
+    const all = groupTasks(this.tasks(), [...sprints.map(({ id }) => id), NONE], task => task.sprint?.id ?? NONE);
     const fits = this.filters.fits();
     const listOf = (id: string, sprint: Sprint | null): BacklogList => {
       const seen = all[id].filter(fits);
@@ -144,18 +145,22 @@ export class BacklogPage {
       return;
     }
     const before = taskAfter(task, target, to.index);
-    const sprintId = target.sprint?.id ?? null;
+    const sprint = referenceTo(target.sprint?.id ?? null);
     const source = lists.find(({ id }) => id === from.list)?.sprint ?? null;
     if (!(await this.dialogs.confirmScope(source, target.sprint, task, this.space.unit()))) {
       return;
     }
-    this.tasks.update(tasks => placeTask(tasks, { ...task, sprintId }, before));
+    this.tasks.update(tasks => placeTask(tasks, { ...task, sprint }, before));
     this.tasksApi
-      .place(task.id, { statusId: task.status?.id ?? null, sprintId, beforeTaskId: before?.id ?? null }, task.version)
+      .place(
+        task.id,
+        { status: referenceTo(task.status?.id ?? null), sprint, before: referenceTo(before?.id ?? null) },
+        task.version,
+      )
       .subscribe({
         next: ({ version }) => {
           this.patch(task.id, { version });
-          if (sprintId !== task.sprintId) {
+          if (sprint?.id !== task.sprint?.id) {
             this.messages.success('interface.sprint.taskMoved', { name: this.nameOf(target.id) });
           }
         },
@@ -174,8 +179,8 @@ export class BacklogPage {
       .add(this.space.projectId(), {
         name,
         priority: TaskPriorityEnum.MEDIUM,
-        sprintId: sprint?.id ?? null,
-        statusId: this.space.statuses()[0]?.id ?? null,
+        sprint: referenceTo(sprint?.id ?? null),
+        status: referenceTo(this.space.statuses()[0]?.id ?? null),
       })
       .subscribe({ next: () => this.backlog.reload(), error: () => {} });
   }

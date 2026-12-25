@@ -2,7 +2,7 @@
   @for (comment of comments(); track comment.id) {
     @let own = comment.author.id === userId();
     <li>
-      <app-avatar [name]="comment.author.displayName" [fileId]="comment.author.avatarFileId" />
+      <app-avatar [name]="comment.author.displayName" [fileId]="comment.author.avatar?.id ?? null" />
       <div class="body">
         <div class="head">
           <span class="who"
@@ -52,8 +52,8 @@
           />
         } @else {
           <app-linked-text [text]="comment.content" />
-          @for (id of comment.attachmentIds; track id) {
-            <app-attachment [fileId]="id" />
+          @for (file of comment.attachments; track file.id) {
+            <app-attachment [fileId]="file.id" />
           }
         }
       </div>

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { minutesByDay, minutesByPerson } from './time-report';
 
-const ada = { id: 'u1', displayName: 'Ada', avatarFileId: null };
-const alan = { id: 'u2', displayName: 'Alan', avatarFileId: null };
+const ada = { id: 'u1', displayName: 'Ada', avatar: null };
+const alan = { id: 'u2', displayName: 'Alan', avatar: null };
 const worked = [
   { author: ada, workedOn: '2026-12-01', minutes: 60 },
   { author: alan, workedOn: '2026-12-01', minutes: 30 },

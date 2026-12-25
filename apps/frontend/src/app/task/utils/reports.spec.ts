@@ -5,7 +5,7 @@ import { idealLine, shares, velocityOf } from './reports';
 function sprint(name: string, completedAt: string | null, completedPoints = 0): Sprint {
   return {
     id: name,
-    projectId: 'p1',
+    project: { id: 'p1' },
     name,
     goal: null,
     startsOn: null,

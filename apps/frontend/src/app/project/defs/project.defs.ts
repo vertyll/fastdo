@@ -1,3 +1,5 @@
+import { ObjectReference } from '../../shared/utils/object-reference';
+
 /** What a project estimates its tasks in. */
 export enum EstimationUnitEnum {
   STORY_POINTS = 'STORY_POINTS',
@@ -9,9 +11,9 @@ export type Project = {
   name: string;
   description: string | null;
   isActive: boolean;
-  typeId: string | null;
-  iconFileId: string | null;
-  ownerId: string;
+  type: ObjectReference | null;
+  icon: ObjectReference | null;
+  owner: ObjectReference;
   createdAt: string;
   updatedAt: string;
   version: number | null;
@@ -26,8 +28,8 @@ export type ProjectListItem = {
   name: string;
   description: string | null;
   isActive: boolean;
-  iconFileId: string | null;
-  typeId: string | null;
+  icon: ObjectReference | null;
+  type: ObjectReference | null;
   memberCount: number;
   createdAt: string;
   version: number | null;
@@ -41,7 +43,7 @@ export type ProjectDetails = {
   categories: ProjectCategory[];
   statuses: ProjectStatus[];
   permissions: string[];
-  currentUserId: string;
+  currentUser: ObjectReference;
 };
 
 export enum ProjectTypeCodeEnum {
@@ -67,7 +69,7 @@ export type Translation = {
 
 export type ProjectCategory = {
   id: string;
-  projectId: string;
+  project: ObjectReference;
   name: string;
   language: string;
   color: string;
@@ -85,7 +87,7 @@ export enum StatusStageEnum {
 
 export type ProjectStatus = {
   id: string;
-  projectId: string;
+  project: ObjectReference;
   name: string;
   language: string;
   color: string;
@@ -115,13 +117,17 @@ export type ProjectMemberRole = {
   permissions: string[];
 };
 
-export type ProjectMember = {
+export type ProjectMemberUser = {
   id: string;
-  projectId: string;
-  userId: string;
   email: string;
   displayName: string;
-  avatarFileId: string | null;
+  avatar: ObjectReference | null;
+};
+
+export type ProjectMember = {
+  id: string;
+  project: ObjectReference;
+  user: ProjectMemberUser;
   role: ProjectMemberRole;
   assignedAt: string;
   version: number | null;
@@ -138,8 +144,8 @@ export type ProjectInvitation = {
   id: string;
   project: { id: string; name: string | null };
   inviteeEmail: string;
-  inviterId: string;
-  roleId: string;
+  inviter: ObjectReference;
+  role: ObjectReference;
   status: InvitationStatusEnum;
   expiresAt: string;
   createdAt: string;
@@ -149,8 +155,8 @@ export type ProjectInvitation = {
 export type CreateProjectPayload = {
   name: string;
   description?: string | null;
-  typeId?: string | null;
-  iconFileId?: string | null;
+  type?: ObjectReference | null;
+  icon?: ObjectReference | null;
   hiddenWorkLogEnabled: boolean;
   workLogDescriptionRequired: boolean;
   estimationUnit: EstimationUnitEnum;

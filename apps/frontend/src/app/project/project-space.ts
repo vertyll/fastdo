@@ -43,10 +43,10 @@ export class ProjectSpace {
   public readonly members = computed(() => this.details()?.members ?? []);
   /** The members to choose from, by the name they are known by. */
   public readonly people = computed<readonly UiOption[]>(() =>
-    this.members().map(({ userId, displayName, email }) => ({
-      value: userId,
-      label: displayName || email,
-      description: email,
+    this.members().map(({ user }) => ({
+      value: user.id,
+      label: user.displayName || user.email,
+      description: user.email,
     })),
   );
   public readonly statuses = computed<readonly ProjectStatus[]>(() =>

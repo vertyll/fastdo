@@ -1,4 +1,5 @@
 import { RoleEnum } from '../../shared/enums/role.enum';
+import { ObjectReference } from '../../shared/utils/object-reference';
 
 export type User = {
   id: number;
@@ -8,7 +9,7 @@ export type User = {
   email: string;
   roles: RoleEnum[];
   permissions: string[];
-  avatarFileId: string | null;
+  avatar: ObjectReference | null;
   phoneNumber: string | null;
   address: string | null;
   createdAt: string | null;
@@ -19,7 +20,7 @@ export type User = {
 export type UpdateProfilePayload = {
   firstName: string;
   lastName: string;
-  avatarFileId?: string | null;
+  avatar?: ObjectReference | null;
   phoneNumber?: string | null;
   address?: string | null;
 };

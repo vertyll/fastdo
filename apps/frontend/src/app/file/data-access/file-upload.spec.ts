@@ -16,7 +16,7 @@ describe('FileUpload', () => {
       .subscribe(step => steps.push(step));
     http
       .expectOne(({ url }) => url.endsWith('/files/upload-ticket'))
-      .flush({ fileId: 'f1', uploadUrl: 'https://storage.example/f1' });
+      .flush({ file: { id: 'f1' }, uploadUrl: 'https://storage.example/f1' });
     const sent = http.expectOne('https://storage.example/f1');
     sent.event({ type: HttpEventType.UploadProgress, loaded: 2, total: 8 });
     sent.flush(null);

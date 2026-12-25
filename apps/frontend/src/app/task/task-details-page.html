@@ -1,6 +1,6 @@
 @if (details(); as page) {
   @let task = page.task;
-  @let project = '/projects/' + task.projectId;
+  @let project = '/projects/' + task.project.id;
   <ui-page-header [heading]="task.name">
     <ui-breadcrumb uiPageAbove [label]="'interface.basic.breadcrumb' | translate">
       <ui-breadcrumb-item
@@ -161,10 +161,10 @@
     } @else {
       <p class="muted">{{ 'interface.task.noDescription' | translate }}</p>
     }
-    @if (task.attachmentIds.length) {
+    @if (task.attachments.length) {
       <div class="files">
-        @for (id of task.attachmentIds; track id) {
-          <app-attachment [fileId]="id" />
+        @for (file of task.attachments; track file.id) {
+          <app-attachment [fileId]="file.id" />
         }
       </div>
     }

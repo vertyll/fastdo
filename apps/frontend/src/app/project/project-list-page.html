@@ -52,14 +52,14 @@
               <tr>
                 <th scope="row">
                   <span class="name">
-                    <app-avatar [name]="project.name" [fileId]="project.iconFileId" />
+                    <app-avatar [name]="project.name" [fileId]="project.icon?.id ?? null" />
                     <span>
                       <a class="link" [routerLink]="['/projects', project.id, 'backlog']">{{ project.name }}</a>
                       <span class="description">{{ project.description }}</span>
                     </span>
                   </span>
                 </th>
-                <td>{{ project.typeId ? typeNames().get(project.typeId) : '' }}</td>
+                <td>{{ project.type ? typeNames().get(project.type.id) : '' }}</td>
                 <td>{{ project.memberCount }}</td>
                 <td>{{ project.createdAt | appDate }}</td>
                 <td uiTableCell="actions" uiTableSticky="end">

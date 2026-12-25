@@ -8,7 +8,7 @@
         ><span aria-current="page">{{ project.name }}</span></ui-breadcrumb-item
       >
     </ui-breadcrumb>
-    <app-avatar uiPageStart [name]="project.name" [fileId]="project.iconFileId" />
+    <app-avatar uiPageStart [name]="project.name" [fileId]="project.icon?.id ?? null" />
     {{ project.description }}
     @if (space.plans()) {
       <a uiButton uiPageActions [routerLink]="['/projects', project.id, 'tasks', 'new']">

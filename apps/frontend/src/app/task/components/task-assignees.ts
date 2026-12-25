@@ -55,10 +55,10 @@ export class TaskAssignees {
 
   /** The members, and those who have the task though they have left. */
   private readonly everybody = computed<readonly Person[]>(() => {
-    const members = this.space.members().map(({ userId, displayName, email, avatarFileId }) => ({
-      id: userId,
+    const members = this.space.members().map(({ user: { id, displayName, email, avatar } }) => ({
+      id,
       displayName: displayName || email,
-      avatarFileId,
+      avatar,
     }));
     const known = new Set(members.map(({ id }) => id));
     return [...members, ...this.task().assignees.filter(({ id }) => !known.has(id))];

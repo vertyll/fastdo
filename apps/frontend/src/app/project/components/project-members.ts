@@ -85,7 +85,7 @@ export class ProjectMembers {
     const query = this.query().trim().toLocaleLowerCase();
     return this.space
       .members()
-      .filter(({ displayName, email }) => `${displayName} ${email}`.toLocaleLowerCase().includes(query));
+      .filter(({ user: { displayName, email } }) => `${displayName} ${email}`.toLocaleLowerCase().includes(query));
   });
   private readonly count = linkedSignal({ source: this.query, computation: () => PART });
   protected readonly shown = computed(() => this.found().slice(0, this.count()));
@@ -138,7 +138,7 @@ export class ProjectMembers {
 
   /** The owner keeps the project, and nobody changes their own role. */
   protected changes(member: ProjectMember): boolean {
-    return this.manages() && member.userId !== this.auth.userId() && member.userId !== this.space.project()?.ownerId;
+    return this.manages() && member.user.id !== this.auth.userId() && member.user.id !== this.space.project()?.owner.id;
   }
 
   protected roleOf(member: ProjectMember): FormControl<string> {
@@ -146,7 +146,7 @@ export class ProjectMembers {
   }
 
   protected async remove(member: ProjectMember): Promise<void> {
-    const name = member.displayName || member.email;
+    const name = member.user.displayName || member.user.email;
     if (
       await this.confirmations.destructive(
         'interface.project.removeMember',
@@ -195,7 +195,7 @@ export class ProjectMembers {
 
   private newcomer({ value }: AbstractControl<string>): ValidationErrors | null {
     const email = value.trim().toLowerCase();
-    const member = this.space.members().some(known => known.email.toLowerCase() === email);
+    const member = this.space.members().some(known => known.user.email.toLowerCase() === email);
     return member ? { member: 'interface.project.alreadyMember' } : null;
   }
 }

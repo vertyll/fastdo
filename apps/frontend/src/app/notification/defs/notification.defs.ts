@@ -1,12 +1,13 @@
 import { NotificationTypeEnum } from './notification-type.enum';
+import { ObjectReference } from '../../shared/utils/object-reference';
 
 export interface NotificationDto {
   id: string;
   type: NotificationTypeEnum;
   messageKey: string;
   params: Record<string, string>;
-  projectId: string | null;
-  subjectId: string | null;
+  project: ObjectReference | null;
+  subject: ObjectReference | null;
   isRead: boolean;
   readAt: string | null;
   createdAt: string;

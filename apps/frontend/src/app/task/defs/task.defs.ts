@@ -2,12 +2,13 @@ import { CommentVisibilityEnum } from '../../shared/enums/comment-visibility.enu
 import { TaskPriorityEnum } from '../../shared/enums/task-priority.enum';
 import { TaskTypeEnum } from '../../shared/enums/task-type.enum';
 import { Sprint } from './sprint.defs';
+import { ObjectReference } from '../../shared/utils/object-reference';
 
 /** How a task stands in the plan of its project; `null` where it was not planned. An epic has no epic or sprint. */
 export type TaskPlan = {
   type: TaskTypeEnum;
-  epicId: string | null;
-  sprintId: string | null;
+  epic: ObjectReference | null;
+  sprint: ObjectReference | null;
   storyPoints: number | null;
   estimateMinutes: number | null;
   dueDate: string | null;
@@ -24,18 +25,18 @@ export type TaskReference = {
 
 export type Task = TaskPlan & {
   id: string;
-  projectId: string;
+  project: ObjectReference;
   number: number;
   name: string;
   description: string | null;
   priority: TaskPriorityEnum;
   workedMinutes: number;
-  statusId: string | null;
-  categoryIds: string[];
-  assigneeIds: string[];
-  accessRoleId: string | null;
-  attachmentIds: string[];
-  createdBy: string;
+  status: ObjectReference | null;
+  categories: ObjectReference[];
+  assignees: ObjectReference[];
+  accessRole: ObjectReference | null;
+  attachments: ObjectReference[];
+  createdBy: ObjectReference;
   isActive: boolean;
   completedAt: string | null;
   createdAt: string;
@@ -46,7 +47,7 @@ export type Task = TaskPlan & {
 export type TaskUserView = {
   id: string;
   displayName: string;
-  avatarFileId: string | null;
+  avatar: ObjectReference | null;
 };
 
 export type TaskCategoryView = {
@@ -67,13 +68,13 @@ export type TaskStatusView = {
 
 export type TaskListItem = {
   id: string;
-  projectId: string;
+  project: ObjectReference;
   number: number;
   name: string;
   priority: TaskPriorityEnum;
   type: TaskTypeEnum;
   epic: TaskReference | null;
-  sprintId: string | null;
+  sprint: ObjectReference | null;
   storyPoints: number | null;
   estimateMinutes: number | null;
   dueDate: string | null;
@@ -127,7 +128,7 @@ export type TaskDetails = {
 
 export type WorkLogEntry = {
   id: string;
-  taskId: string;
+  task: ObjectReference;
   author: TaskUserView;
   minutes: number;
   workedOn: string;
@@ -147,10 +148,10 @@ export type WorkLogPayload = {
 
 export type TaskComment = {
   id: string;
-  taskId: string;
+  task: ObjectReference;
   author: TaskUserView;
   content: string;
-  attachmentIds: string[];
+  attachments: ObjectReference[];
   visibility: CommentVisibilityEnum;
   createdAt: string;
   updatedAt: string;
@@ -161,11 +162,11 @@ export type CreateTaskPayload = Partial<TaskPlan> & {
   name: string;
   description?: string | null;
   priority: TaskPriorityEnum;
-  statusId?: string | null;
-  categoryIds?: string[];
-  assigneeIds?: string[];
-  accessRoleId?: string | null;
-  attachmentIds?: string[];
+  status?: ObjectReference | null;
+  categories?: ObjectReference[];
+  assignees?: ObjectReference[];
+  accessRole?: ObjectReference | null;
+  attachments?: ObjectReference[];
 };
 
 // Mirrors the back-end, which models UpdateTaskRequest separately from CreateTaskRequest.
@@ -173,7 +174,7 @@ export type UpdateTaskPayload = CreateTaskPayload; // NOSONAR
 
 export type CommentPayload = {
   content: string;
-  attachmentIds: string[];
+  attachments: ObjectReference[];
   visibility: CommentVisibilityEnum;
 };
 
@@ -218,7 +219,7 @@ export type WorkLogPage = {
 
 /** Where a task was put: its status and sprint, and the task it stands before, or `null` at the end. */
 export type TaskPlacement = {
-  statusId: string | null;
-  sprintId: string | null;
-  beforeTaskId: string | null;
+  status: ObjectReference | null;
+  sprint: ObjectReference | null;
+  before: ObjectReference | null;
 };
