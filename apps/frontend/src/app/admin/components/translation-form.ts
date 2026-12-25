@@ -8,13 +8,13 @@ import {
   ValidationErrors,
   Validators,
 } from '@angular/forms';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { UiButton } from '@vertyll/ui/button';
 import { UiDialog } from '@vertyll/ui/dialog';
 import { UiField, UiInput } from '@vertyll/ui/field';
 import { catchError, finalize, forkJoin, map, of } from 'rxjs';
 import { IcuPattern } from '../../core/i18n/icu-pattern';
-import { FieldErrorPipe } from '../../shared/pipes/field-error-pipe';
+import { FieldErrorPipe, OwnError } from '../../shared/pipes/field-error-pipe';
 import { Messages } from '../../shared/services/messages';
 import { showInvalid } from '../../shared/utils/form-errors';
 import { TranslationAdminApi } from '../data-access/translation-admin-api';
@@ -38,7 +38,6 @@ export interface EditTarget {
 export class TranslationForm {
   private readonly api = inject(TranslationAdminApi);
   private readonly messages = inject(Messages);
-  private readonly translate = inject(TranslateService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   protected readonly targets = inject<readonly EditTarget[]>(DIALOG_DATA);
@@ -52,7 +51,10 @@ export class TranslationForm {
       target =>
         new FormControl(target.effectiveValue ?? '', {
           nonNullable: true,
-          validators: [Validators.required, control => this.checkPattern(control, target)],
+          validators: [
+            ...(target.defaultValue ? [Validators.required] : []),
+            control => this.checkPattern(control, target),
+          ],
         }),
     ),
   );
@@ -64,7 +66,7 @@ export class TranslationForm {
     }
     const changed = this.targets.flatMap((target, index) => {
       const control = this.form.at(index);
-      return control.dirty ? [{ ...target, value: control.value }] : [];
+      return control.value === (target.effectiveValue ?? '') ? [] : [{ ...target, value: control.value }];
     });
     if (changed.length === 0) {
       this.dialog.close(false);
@@ -73,7 +75,7 @@ export class TranslationForm {
     this.saving.set(true);
     // Each text is saved on its own, so one that is refused does not hold back the others.
     const saves = changed.map(({ key, language, value, version }) =>
-      this.api.override(key, language, value, version).pipe(
+      (value.trim() ? this.api.override(key, language, value, version) : this.api.clearOverride(key, language)).pipe(
         map(() => true),
         catchError(() => of(false)),
       ),
@@ -98,18 +100,23 @@ export class TranslationForm {
     }
     const forms = pattern.requiredPluralForms();
     if (forms) {
-      return { forms: this.translate.instant('interface.admin.plural_forms', { forms }) };
+      return { forms: { key: 'interface.admin.plural_forms', params: { forms } } satisfies OwnError };
     }
     const names = this.unknownIn(pattern, target);
-    return names ? { unknown: this.translate.instant('interface.admin.unknown_placeholders', { names }) } : null;
+    return names
+      ? { unknown: { key: 'interface.admin.unknown_placeholders', params: { names } } satisfies OwnError }
+      : null;
   }
 
-  private unknownIn(pattern: IcuPattern, { defaultValue, language }: EditTarget): string {
-    const original = defaultValue === null ? null : IcuPattern.parse(defaultValue, language);
-    if (!original) {
-      return '';
-    }
-    const known = original.arguments();
+  /** The code fills in the same arguments whatever the language, so those of every default are known in each. */
+  private unknownIn(pattern: IcuPattern, { key }: EditTarget): string {
+    const known = new Set(
+      this.targets
+        .filter(target => target.key === key)
+        .flatMap(({ defaultValue, language }) => [
+          ...(IcuPattern.parse(defaultValue ?? '', language)?.arguments() ?? []),
+        ]),
+    );
     return [...pattern.arguments()]
       .filter(name => !known.has(name))
       .sort((a, b) => a.localeCompare(b))

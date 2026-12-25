@@ -39,10 +39,6 @@ p {
   overflow-wrap: anywhere;
 }
 
-.missing {
-  color: var(--ui-color-danger);
-}
-
 .select {
   width: 1px;
 }

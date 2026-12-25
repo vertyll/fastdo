@@ -13,12 +13,15 @@
             ? ('interface.preferences.languages.' + target.language | translate)
             : target.key + ' [' + target.language + ']'
         "
+        [required]="!!target.defaultValue"
         [hint]="
-          target.defaultValue ? ('interface.admin.default_is' | translate: { text: target.defaultValue }) : undefined
+          target.defaultValue
+            ? ('interface.admin.default_is' | translate: { text: target.defaultValue })
+            : ('interface.admin.no_default' | translate)
         "
         [error]="form.at(index) | fieldError"
       >
-        <textarea uiInput required rows="2" [formControl]="form.at(index)"></textarea>
+        <textarea uiInput rows="2" [lang]="target.language" [formControl]="form.at(index)"></textarea>
       </ui-field>
     }
   </form>

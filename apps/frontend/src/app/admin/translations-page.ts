@@ -109,9 +109,7 @@ export class TranslationsPage {
   private readonly keys = computed(() => this.page()?.items ?? []);
 
   /** The languages of the texts, a column for each. */
-  protected readonly languages = computed(() => [
-    ...new Set(this.keys().flatMap(({ values }) => values.map(({ language }) => language))),
-  ]);
+  protected readonly languages = computed(() => [...new Set(this.keys().flatMap(languagesOf))]);
 
   protected readonly selection = rowSelection(
     computed(() =>
@@ -142,15 +140,15 @@ export class TranslationsPage {
     this.paging.set(1);
   }
 
-  protected editOne({ key, values }: TranslationKeyDetails): void {
-    this.edit(values.map(value => targetOf(key, value)));
+  protected editOne(entry: TranslationKeyDetails): void {
+    this.edit(targetsOf(entry));
   }
 
   protected editSelected(): void {
     this.edit(
       this.keys()
         .filter(({ key }) => this.selection.ids().has(key))
-        .flatMap(({ key, values }) => values.map(value => targetOf(key, value))),
+        .flatMap(targetsOf),
     );
   }
 
@@ -207,6 +205,20 @@ export class TranslationsPage {
   }
 }
 
-function targetOf(key: string, { language, defaultValue, effectiveValue, version }: TranslationValue): EditTarget {
-  return { key, language, defaultValue, effectiveValue, version };
+function languagesOf({ values, missingLanguages }: TranslationKeyDetails): string[] {
+  const languages = new Set([...values.map(({ language }) => language), ...missingLanguages]);
+  return [...languages].sort((a, b) => a.localeCompare(b));
+}
+
+function targetsOf(entry: TranslationKeyDetails): EditTarget[] {
+  return languagesOf(entry).map(language => {
+    const value = entry.values.find(value => value.language === language);
+    return {
+      key: entry.key,
+      language,
+      defaultValue: value?.defaultValue ?? null,
+      effectiveValue: value?.effectiveValue ?? null,
+      version: value?.version ?? null,
+    };
+  });
 }

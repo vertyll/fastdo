@@ -13,6 +13,9 @@ the FastDo that uses it; until then the label renders as its key.
 While the catalog cannot be loaded there is nothing to render, so FastDo says so in both languages and offers to try
 again. That message is the only text written in the code.
 
+The catalog comes with an `ETag` and `Cache-Control: no-cache`: the browser asks each time whether the texts have
+changed, and gets an empty `304` when they have not.
+
 ### Texts nobody edits
 
 The terms of use, the privacy policy and their date, `interface.legal.*`, are locked: they change only with the code
@@ -62,7 +65,8 @@ Counted nouns use a plural, because Polish needs four forms:
 ```
 
 The form that edits a text checks what VEDS checks too, with `IcuPattern`: the syntax, every plural form of the
-language and no argument the default does not use. A text VEDS would refuse is not sent. An imported spreadsheet is
+language and no argument that no default of the key uses; leaving one out is fine. A text VEDS would refuse is not
+sent. An imported spreadsheet is
 checked by VEDS alone, which takes all of it or nothing; the page lists every row that is wrong.
 
 ## A missing key renders as the key
@@ -72,10 +76,28 @@ Not a fallback. A fallback substitutes another language and the reader assumes t
 set, and `ReportingMissingTranslationHandler` returns the key and logs a warning naming the language and the key, once
 per pair.
 
-Every key referenced in the code must exist in the catalog of VEDS; nothing checks that at build time, so it is worth
-checking when adding a screen.
+VEDS starts with a key that has a text in one language only. The translations page marks the missing text, can list only
+such keys, and gives the form a field for every language, so an administrator fills it in there. The field may stay
+empty only while the language has no default.
+
+Every key referenced in the code must exist in the catalog of VEDS, in one language at least; nothing checks that at
+build time, so it is worth checking when adding a screen.
 
 > [!NOTE]
 >
 > `environment.availableLanguages` is a constant list, while `GET /translations/languages` answers the same question.
 > A language seeded in the back end therefore needs a front-end release to become selectable.
+
+## Language tags, dates and numbers
+
+The language is `pl` or `en`, a BCP 47 tag, in the catalog's address, in `Accept-Language`, in `<html lang>` and on
+Keycloak's pages. Dates, times and numbers are written by the browser's `Intl`, which needs the country too, so
+`Language.locale` gives it `pl-PL` or `en-US`. The names of days and months and the first day of the week come from
+there, not from the catalog.
+
+## Texts of the UI library
+
+`@vertyll/ui` has no words of its own and knows nothing of `ngx-translate`. A text that is the same wherever a component
+stands, such as the name of the button that closes a dialog, is given once for each kind of component, with the
+`provideUi…Texts` functions in `src/app/core/ui-texts.ts`, from the catalog and as a signal, so it follows the language.
+A single component may still be given its own through its input.

@@ -111,16 +111,16 @@
                 </th>
                 @for (code of languages(); track code) {
                   <td uiTableCell="text">
-                    @if (valueIn(entry, code); as value) {
-                      <div class="value">
-                        <span [class.missing]="!value.effectiveValue">{{
-                          value.effectiveValue || ('interface.admin.missing' | translate)
-                        }}</span>
-                        @if (value.isOverridden) {
-                          <ui-badge tone="primary">{{ 'interface.admin.overridden' | translate }}</ui-badge>
-                        }
-                      </div>
-                    }
+                    <div class="value">
+                      @if (valueIn(entry, code)?.effectiveValue; as text) {
+                        <span>{{ text }}</span>
+                      } @else {
+                        <ui-badge tone="warning">{{ 'interface.admin.missing' | translate }}</ui-badge>
+                      }
+                      @if (valueIn(entry, code)?.isOverridden) {
+                        <ui-badge tone="primary">{{ 'interface.admin.overridden' | translate }}</ui-badge>
+                      }
+                    </div>
                   </td>
                 }
                 <td uiTableCell="actions" uiTableSticky="end">
