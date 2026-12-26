@@ -8,10 +8,10 @@ import { ProjectSummary, ProjectWorkLog, ProjectWorkLogParams } from '../defs/re
 })
 export class ReportApi extends HttpApi {
   public getSummary(projectId: string): Observable<ProjectSummary> {
-    return this.http.get<ProjectSummary>(`${this.baseUrl}/tasks/project/${projectId}/summary`);
+    return this.http.get<ProjectSummary>(`${this.baseUrl}/projects/${projectId}/summary`);
   }
 
   public getWorkLog(projectId: string, params: ProjectWorkLogParams): Observable<ProjectWorkLog> {
-    return this.http.get<ProjectWorkLog>(`${this.baseUrl}/tasks/project/${projectId}/worklog`, { params });
+    return this.http.get<ProjectWorkLog>(`${this.baseUrl}/projects/${projectId}/work-log-entries`, { params });
   }
 }

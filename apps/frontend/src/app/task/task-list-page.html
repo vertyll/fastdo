@@ -151,13 +151,13 @@
                       </td>
                     }
                     @case ('time') {
-                      <td uiTableCell="number">{{ task.workedMinutes | duration }}</td>
+                      <td uiTableCell="number">{{ task.worked_minutes | duration }}</td>
                     }
                     @case ('due') {
-                      <td [class.overdue]="overdue(task)">{{ (task.dueDate | appDate) || '-' }}</td>
+                      <td [class.overdue]="overdue(task)">{{ (task.due_date | appDate) || '-' }}</td>
                     }
                     @case ('updated') {
-                      <td>{{ task.updatedAt | appDate }}</td>
+                      <td>{{ task.updated_at | appDate }}</td>
                     }
                   }
                 }

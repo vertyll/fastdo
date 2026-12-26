@@ -55,9 +55,9 @@ export class TaskAssignees {
 
   /** The members, and those who have the task though they have left. */
   private readonly everybody = computed<readonly Person[]>(() => {
-    const members = this.space.members().map(({ user: { id, displayName, email, avatar } }) => ({
+    const members = this.space.members().map(({ user: { id, display_name, email, avatar } }) => ({
       id,
-      displayName: displayName || email,
+      display_name: display_name || email,
       avatar,
     }));
     const known = new Set(members.map(({ id }) => id));
@@ -67,7 +67,7 @@ export class TaskAssignees {
   protected readonly listed = computed(() => {
     const text = this.find().trim().toLowerCase();
     const people = this.space.plans() ? this.everybody() : this.task().assignees;
-    return people.filter(({ displayName }) => displayName.toLowerCase().includes(text));
+    return people.filter(({ display_name }) => display_name.toLowerCase().includes(text));
   });
 
   protected readonly shown = computed<readonly TaskUserView[]>(() => {

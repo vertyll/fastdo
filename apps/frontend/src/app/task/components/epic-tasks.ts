@@ -9,6 +9,7 @@ import { Language } from '../../shared/services/language';
 import { latest } from '../../shared/utils/latest';
 import { TasksApi } from '../data-access/tasks-api';
 import { Task, TaskSortFieldEnum } from '../defs/task.defs';
+import { wholeList } from '../../shared/utils/whole-list';
 import { TaskRow } from './task-row';
 
 const MOST_TASKS = 200;
@@ -30,15 +31,13 @@ export class EpicTasks {
   protected readonly resource = rxResource({
     params: () => ({ projectId: this.epic().project.id, epicId: this.epic().id, language: this.language.current() }),
     stream: ({ params: { projectId, epicId } }) =>
-      this.api.getAllByProjectId(projectId, {
-        epicId,
-        sortBy: TaskSortFieldEnum.RANK,
-        sortDescending: false,
-        page: 0,
-        size: MOST_TASKS,
-      }),
+      wholeList(MOST_TASKS, (offset, limit) =>
+        this.api.getAllByProjectId(projectId, { epic_id: epicId, sort: TaskSortFieldEnum.RANK, offset, limit }),
+      ),
   });
   protected readonly tasks = computed(() => this.page()?.items ?? []);
-  protected readonly completed = computed(() => this.tasks().filter(({ completedAt }) => completedAt !== null).length);
+  protected readonly completed = computed(
+    () => this.tasks().filter(({ completed_at }) => completed_at !== null).length,
+  );
   private readonly page = latest(this.resource);
 }

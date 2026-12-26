@@ -17,17 +17,17 @@ function task(id: string, changes: Partial<TaskListItem> = {}): TaskListItem {
     type: TaskTypeEnum.TASK,
     epic: null,
     sprint: null,
-    storyPoints: null,
-    estimateMinutes: null,
-    dueDate: null,
+    story_points: null,
+    estimate_minutes: null,
+    due_date: null,
     status: null,
     categories: [],
     assignees: [],
-    completedAt: null,
-    commentCount: 0,
-    workedMinutes: 0,
-    createdAt: '2026-12-01T00:00:00Z',
-    updatedAt: '2026-12-01T00:00:00Z',
+    completed_at: null,
+    comment_count: 0,
+    worked_minutes: 0,
+    created_at: '2026-12-01T00:00:00Z',
+    updated_at: '2026-12-01T00:00:00Z',
     version: 0,
     ...changes,
   };
@@ -83,7 +83,7 @@ describe('placeTask', () => {
 
 describe('estimatesOf', () => {
   it('counts a task without an estimate as nothing', () => {
-    const tasks = [task('1', { storyPoints: 3 }), task('2', { estimateMinutes: 90 }), task('3', { storyPoints: 5 })];
+    const tasks = [task('1', { story_points: 3 }), task('2', { estimate_minutes: 90 }), task('3', { story_points: 5 })];
 
     expect(estimatesOf(tasks, EstimationUnitEnum.STORY_POINTS)).toBe(8);
     expect(estimatesOf(tasks, EstimationUnitEnum.TIME)).toBe(90);
@@ -106,7 +106,7 @@ describe('fitsFilters', () => {
   });
 
   it('finds the tasks nobody has', () => {
-    const taken = task('1', { assignees: [{ id: 'u1', displayName: 'Ada', avatar: null }] });
+    const taken = task('1', { assignees: [{ id: 'u1', display_name: 'Ada', avatar: null }] });
 
     expect(fitsFilters(a, { ...none, assignees: [WITHOUT] })).toBe(true);
     expect(fitsFilters(taken, { ...none, assignees: [WITHOUT] })).toBe(false);
@@ -123,7 +123,7 @@ describe('fitsFilters', () => {
   it('finds what is late', () => {
     const late = { ...none, overdue: true };
 
-    expect(fitsFilters(task('1', { dueDate: '2000-01-01' }), late)).toBe(true);
+    expect(fitsFilters(task('1', { due_date: '2000-01-01' }), late)).toBe(true);
     expect(fitsFilters(task('2'), late)).toBe(false);
   });
 });

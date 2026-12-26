@@ -9,11 +9,11 @@ import { referenceTo } from '../../shared/utils/object-reference';
 })
 export class SprintApi extends HttpApi {
   public getAll(projectId: string): Observable<Sprint[]> {
-    return this.listOf(`/tasks/project/${projectId}/sprints`);
+    return this.listOf(`/projects/${projectId}/sprints`);
   }
 
   public create(projectId: string, payload: SprintPayload): Observable<Sprint> {
-    return this.http.post<Sprint>(`${this.baseUrl}/tasks/project/${projectId}/sprints`, payload);
+    return this.http.post<Sprint>(`${this.baseUrl}/projects/${projectId}/sprints`, payload);
   }
 
   public update(sprint: Sprint, payload: SprintPayload): Observable<Sprint> {
@@ -21,18 +21,18 @@ export class SprintApi extends HttpApi {
   }
 
   public start(sprint: Sprint, startsOn: string, endsOn: string): Observable<Sprint> {
-    return this.http.post<Sprint>(
+    return this.http.put<Sprint>(
       `${this.addressOf(sprint)}/start`,
-      { startsOn, endsOn },
+      { starts_on: startsOn, ends_on: endsOn },
       { headers: this.ifMatch(sprint.version) },
     );
   }
 
   /** Ends the sprint; what is left in it goes to another sprint, or to the backlog when none is given. */
   public complete(sprint: Sprint, nextSprintId: string | null): Observable<Sprint> {
-    return this.http.post<Sprint>(
-      `${this.addressOf(sprint)}/complete`,
-      { nextSprint: referenceTo(nextSprintId) },
+    return this.http.put<Sprint>(
+      `${this.addressOf(sprint)}/completion`,
+      { next_sprint: referenceTo(nextSprintId) },
       { headers: this.ifMatch(sprint.version) },
     );
   }
@@ -42,10 +42,10 @@ export class SprintApi extends HttpApi {
   }
 
   public getBurndown(sprintId: string): Observable<Burndown> {
-    return this.http.get<Burndown>(`${this.baseUrl}/tasks/sprints/${sprintId}/burndown`);
+    return this.http.get<Burndown>(`${this.baseUrl}/sprints/${sprintId}/burndown`);
   }
 
   private addressOf(sprint: Sprint): string {
-    return `${this.baseUrl}/tasks/sprints/${sprint.id}`;
+    return `${this.baseUrl}/sprints/${sprint.id}`;
   }
 }

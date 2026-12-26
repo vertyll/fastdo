@@ -28,17 +28,17 @@
       <ui-field
         [label]="'interface.project.estimationUnit' | translate"
         [hint]="'interface.project.estimationUnitHint' | translate"
-        [error]="form().controls.estimationUnit | fieldError"
+        [error]="form().controls.estimation_unit | fieldError"
       >
-        <ui-select formControlName="estimationUnit" [options]="units()" />
+        <ui-select formControlName="estimation_unit" [options]="units()" />
       </ui-field>
       <label uiChoice uiFormWide [description]="'interface.project.hiddenWorkLogHint' | translate">
-        <input type="checkbox" uiSwitch formControlName="hiddenWorkLogEnabled" />{{
+        <input type="checkbox" uiSwitch formControlName="hidden_work_log_enabled" />{{
           'interface.project.hiddenWorkLog' | translate
         }}
       </label>
       <label uiChoice uiFormWide [description]="'interface.project.workLogDescriptionHint' | translate">
-        <input type="checkbox" uiSwitch formControlName="workLogDescriptionRequired" />{{
+        <input type="checkbox" uiSwitch formControlName="work_log_description_required" />{{
           'interface.project.workLogDescription' | translate
         }}
       </label>

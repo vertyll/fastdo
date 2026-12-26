@@ -15,12 +15,12 @@ describe('FileUpload', () => {
       .upload(file, FileScopeEnum.TASK_ATTACHMENT)
       .subscribe(step => steps.push(step));
     http
-      .expectOne(({ url }) => url.endsWith('/files/upload-ticket'))
-      .flush({ file: { id: 'f1' }, uploadUrl: 'https://storage.example/f1' });
+      .expectOne(({ url }) => url.endsWith('/files/upload-tickets'))
+      .flush({ file: { id: 'f1' }, upload_url: 'https://storage.example/f1' });
     const sent = http.expectOne('https://storage.example/f1');
     sent.event({ type: HttpEventType.UploadProgress, loaded: 2, total: 8 });
     sent.flush(null);
-    http.expectOne(({ url }) => url.endsWith('/files/f1/confirm')).flush({ id: 'f1' });
+    http.expectOne(({ url }) => url.endsWith('/files/f1/confirmation')).flush({ id: 'f1' });
 
     expect(steps).toEqual([{ percent: 25 }, { stored: { id: 'f1' } }]);
     http.verify();

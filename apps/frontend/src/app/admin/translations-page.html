@@ -107,7 +107,7 @@
                 </td>
                 <th scope="row">
                   {{ entry.key }}
-                  <span class="note">{{ entry.sourceService }} · {{ entry.updatedAt | appDate: 'moment' }}</span>
+                  <span class="note">{{ entry.source_service }} · {{ entry.updated_at | appDate: 'moment' }}</span>
                 </th>
                 @for (value of entry.translations; track value.language) {
                   <td uiTableCell="text">
@@ -117,7 +117,7 @@
                       } @else {
                         <ui-badge tone="warning">{{ 'interface.admin.missing' | translate }}</ui-badge>
                       }
-                      @if (value.overriddenDefault !== null) {
+                      @if (value.overridden_default !== null) {
                         <ui-badge tone="warning">{{ 'interface.admin.outdated' | translate }}</ui-badge>
                       } @else if (value.customized) {
                         <ui-badge tone="primary">{{ 'interface.admin.overridden' | translate }}</ui-badge>
@@ -159,7 +159,7 @@
                         @if (value.customized) {
                           <button uiMenuItem type="button" (activated)="restoreDefault(entry.key, value.language)">
                             {{
-                              (value.defaultText
+                              (value.default_text
                                 ? 'interface.admin.restoreDefaultIn'
                                 : 'interface.admin.removeTranslationIn'
                               )

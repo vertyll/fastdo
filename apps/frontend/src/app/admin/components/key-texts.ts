@@ -30,8 +30,8 @@ export class KeyTexts {
   protected readonly knownArguments = computed(
     () =>
       new Set(
-        this.values().flatMap(({ defaultText, language }) => [
-          ...(IcuPattern.parse(defaultText, language)?.arguments() ?? []),
+        this.values().flatMap(({ default_text, language }) => [
+          ...(IcuPattern.parse(default_text, language)?.arguments() ?? []),
         ]),
       ),
   );

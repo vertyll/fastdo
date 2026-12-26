@@ -40,7 +40,7 @@ export class TaskFilterBar {
 
   /** The members with a task here, the signed-in person first; the others are in the list of the filter. */
   protected readonly faces = computed(() => {
-    const own = this.space.details()?.currentUser.id;
+    const own = this.space.details()?.current_user.id;
     const people = new Map(this.tasks().flatMap(({ assignees }) => assignees.map(person => [person.id, person])));
     return [...people.values()]
       .sort((one, other) => Number(other.id === own) - Number(one.id === own))

@@ -51,9 +51,9 @@ export class NotificationSettingsPage {
   /** The channels of each type, filled in anew whenever the settings of the server are. */
   protected readonly form = computed(() => {
     const settings = this.state.settings();
-    const rows = (settings?.availableTypes ?? []).map((type): [string, ChannelsForm] => [
+    const rows = (settings?.available_types ?? []).map((type): [string, ChannelsForm] => [
       type,
-      this.channelsOf(!settings?.mutedTypes.includes(type), settings?.emailEnabledTypes.includes(type) ?? false),
+      this.channelsOf(!settings?.muted_types.includes(type), settings?.email_enabled_types.includes(type) ?? false),
     ]);
     return new FormRecord<ChannelsForm>(Object.fromEntries(rows));
   });
@@ -99,8 +99,8 @@ export class NotificationSettingsPage {
     this.saving.set(true);
     this.state
       .updateSettings({
-        mutedTypes: chosen.filter(([, { app }]) => !app).map(([type]) => type),
-        emailEnabledTypes: chosen.filter(([, { app, email }]) => app && email).map(([type]) => type),
+        muted_types: chosen.filter(([, { app }]) => !app).map(([type]) => type),
+        email_enabled_types: chosen.filter(([, { app, email }]) => app && email).map(([type]) => type),
       })
       .pipe(finalize(() => this.saving.set(false)))
       .subscribe({ next: () => this.messages.success('interface.notifications.settingsUpdated'), error: () => {} });

@@ -32,7 +32,7 @@ export class Attachment {
     params: () => this.fileId(),
     stream: ({ params }) =>
       this.files.get(params).pipe(
-        map(({ originalName, sizeBytes, contentType }) => ({ name: originalName, size: sizeBytes, contentType })),
+        map(({ original_name, size_bytes, content_type }) => ({ name: original_name, size: size_bytes, content_type })),
         catchError(() => of(null)),
       ),
   });
@@ -40,7 +40,7 @@ export class Attachment {
   protected readonly name = computed(() => this.file()?.name ?? this.translate.instant('interface.file.attachment'));
 
   protected readonly picture = rxResource({
-    params: () => (this.file()?.contentType.startsWith('image/') ? this.fileId() : undefined),
+    params: () => (this.file()?.content_type.startsWith('image/') ? this.fileId() : undefined),
     stream: ({ params }) => this.images.urlOf(params).pipe(catchError(() => of(null))),
   });
 }

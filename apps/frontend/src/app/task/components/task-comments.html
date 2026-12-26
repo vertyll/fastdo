@@ -2,14 +2,14 @@
   @for (comment of comments(); track comment.id) {
     @let own = comment.author.id === userId();
     <li>
-      <app-avatar [name]="comment.author.displayName" [fileId]="comment.author.avatar?.id ?? null" />
+      <app-avatar [name]="comment.author.display_name" [fileId]="comment.author.avatar?.id ?? null" />
       <div class="body">
         <div class="head">
           <span class="who"
-            ><strong>{{ comment.author.displayName }}</strong>
+            ><strong>{{ comment.author.display_name }}</strong>
             <span class="muted">
-              {{ comment.createdAt | appDate: 'moment' }}
-              @if (comment.updatedAt !== comment.createdAt) {
+              {{ comment.created_at | appDate: 'moment' }}
+              @if (comment.updated_at !== comment.created_at) {
                 · {{ 'interface.task.edited' | translate }}
               }
             </span>

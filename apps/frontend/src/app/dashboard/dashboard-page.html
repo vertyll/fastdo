@@ -13,7 +13,7 @@
         <ui-list-item>
           {{ invitation.project.name ?? ('interface.dashboard.someProject' | translate) }}
           <span uiListNote>{{
-            'interface.dashboard.expires' | translate: { day: invitation.expiresAt | appDate }
+            'interface.dashboard.expires' | translate: { day: invitation.expires_at | appDate }
           }}</span>
           <app-answer uiListEnd [busy]="answering() === invitation.id" (answered)="answer(invitation, $event)" />
         </ui-list-item>
@@ -40,8 +40,8 @@
                     status.name
                   }}</app-color-label>
                 }
-                @if (item.dueDate) {
-                  <span [class.overdue]="overdue(item)">{{ item.dueDate | appDate }}</span>
+                @if (item.due_date) {
+                  <span [class.overdue]="overdue(item)">{{ item.due_date | appDate }}</span>
                 }
               </span>
               <ui-badge uiListEnd [tone]="tones[item.priority]">{{
@@ -79,7 +79,7 @@
             <ui-list-item>
               <app-avatar uiListStart [name]="project.name" [fileId]="project.icon?.id ?? null" />
               <a class="link" [routerLink]="['/projects', project.id, 'backlog']">{{ project.name }}</a>
-              <span uiListNote>{{ 'interface.dashboard.members' | translate: { count: project.memberCount } }}</span>
+              <span uiListNote>{{ 'interface.dashboard.members' | translate: { count: project.member_count } }}</span>
             </ui-list-item>
           } @empty {
             <ui-list-item

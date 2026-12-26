@@ -104,13 +104,13 @@ export class TaskDetailsPage {
 
   protected readonly overdue = computed(() => {
     const task = this.details()?.task;
-    return task !== undefined && isOverdue(task.dueDate, task.completedAt !== null, today());
+    return task !== undefined && isOverdue(task.due_date, task.completed_at !== null, today());
   });
 
   /** How much of the estimate is used; `null` without one. */
   protected readonly used = computed(() => {
     const task = this.details()?.task;
-    return task?.estimateMinutes ? Math.min((task.workedMinutes / task.estimateMinutes) * 100, 100) : null;
+    return task?.estimate_minutes ? Math.min((task.worked_minutes / task.estimate_minutes) * 100, 100) : null;
   });
 
   /** The status as chosen, before the server has answered. */

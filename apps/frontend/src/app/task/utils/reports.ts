@@ -39,19 +39,19 @@ const SPRINTS_SHOWN = 8;
 /** The points, or else the tasks, of the last sprints that have ended, the oldest first. */
 export function velocityOf(sprints: readonly Sprint[], inPoints: boolean): readonly SprintVelocity[] {
   return sprints
-    .flatMap(({ name, outcome, completedAt, committedPoints }) =>
-      outcome && completedAt
+    .flatMap(({ name, outcome, completed_at, committed_points }) =>
+      outcome && completed_at
         ? [
             {
               name,
-              completedAt,
-              committed: inPoints ? (committedPoints ?? 0) : outcome.totalTasks,
-              completed: inPoints ? outcome.completedPoints : outcome.completedTasks,
+              completed_at,
+              committed: inPoints ? (committed_points ?? 0) : outcome.total_tasks,
+              completed: inPoints ? outcome.completed_points : outcome.completed_tasks,
             },
           ]
         : [],
     )
-    .sort((one, other) => one.completedAt.localeCompare(other.completedAt))
+    .sort((one, other) => one.completed_at.localeCompare(other.completed_at))
     .slice(-SPRINTS_SHOWN)
     .map(({ name, committed, completed }) => ({ name, committed, completed }));
 }

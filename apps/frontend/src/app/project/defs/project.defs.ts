@@ -10,28 +10,28 @@ export type Project = {
   id: string;
   name: string;
   description: string | null;
-  isActive: boolean;
+  is_active: boolean;
   type: ObjectReference | null;
   icon: ObjectReference | null;
   owner: ObjectReference;
-  createdAt: string;
-  updatedAt: string;
+  created_at: string;
+  updated_at: string;
   version: number | null;
   permissions: string[];
-  hiddenWorkLogEnabled: boolean;
-  workLogDescriptionRequired: boolean;
-  estimationUnit: EstimationUnitEnum;
+  hidden_work_log_enabled: boolean;
+  work_log_description_required: boolean;
+  estimation_unit: EstimationUnitEnum;
 };
 
 export type ProjectListItem = {
   id: string;
   name: string;
   description: string | null;
-  isActive: boolean;
+  is_active: boolean;
   icon: ObjectReference | null;
   type: ObjectReference | null;
-  memberCount: number;
-  createdAt: string;
+  member_count: number;
+  created_at: string;
   version: number | null;
   permissions: string[];
 };
@@ -43,7 +43,7 @@ export type ProjectDetails = {
   categories: ProjectCategory[];
   statuses: ProjectStatus[];
   permissions: string[];
-  currentUser: ObjectReference;
+  current_user: ObjectReference;
 };
 
 export enum ProjectTypeCodeEnum {
@@ -57,7 +57,7 @@ export type ProjectType = {
   name: string;
   language: string;
   description: string | null;
-  isActive: boolean;
+  is_active: boolean;
   version: number | null;
 };
 
@@ -73,7 +73,7 @@ export type ProjectCategory = {
   name: string;
   language: string;
   color: string;
-  isActive: boolean;
+  is_active: boolean;
   version: number | null;
 };
 
@@ -93,7 +93,7 @@ export type ProjectStatus = {
   name: string;
   language: string;
   color: string;
-  isActive: boolean;
+  is_active: boolean;
   version: number | null;
   stage: StatusStageEnum;
   position: number;
@@ -115,7 +115,7 @@ export type ProjectRole = {
   language: string;
   description: string | null;
   permissions: string[];
-  isActive: boolean;
+  is_active: boolean;
   version: number | null;
 };
 
@@ -130,7 +130,7 @@ export type ProjectMemberRole = {
 export type ProjectMemberUser = {
   id: string;
   email: string;
-  displayName: string;
+  display_name: string;
   avatar: ObjectReference | null;
 };
 
@@ -139,7 +139,7 @@ export type ProjectMember = {
   project: ObjectReference;
   user: ProjectMemberUser;
   role: ProjectMemberRole;
-  assignedAt: string;
+  assigned_at: string;
   version: number | null;
 };
 
@@ -153,12 +153,12 @@ export enum InvitationStatusEnum {
 export type ProjectInvitation = {
   id: string;
   project: { id: string; name: string | null };
-  inviteeEmail: string;
+  invitee_email: string;
   inviter: ObjectReference;
   role: ObjectReference;
   status: InvitationStatusEnum;
-  expiresAt: string;
-  createdAt: string;
+  expires_at: string;
+  created_at: string;
   version: number | null;
 };
 
@@ -167,29 +167,29 @@ export type CreateProjectPayload = {
   description?: string | null;
   type?: ObjectReference | null;
   icon?: ObjectReference | null;
-  hiddenWorkLogEnabled: boolean;
-  workLogDescriptionRequired: boolean;
-  estimationUnit: EstimationUnitEnum;
+  hidden_work_log_enabled: boolean;
+  work_log_description_required: boolean;
+  estimation_unit: EstimationUnitEnum;
 };
 
 // Mirrors the back-end, which models UpdateProjectRequest separately from CreateProjectRequest.
 export type UpdateProjectPayload = CreateProjectPayload; // NOSONAR
 
 export enum ProjectSortFieldEnum {
-  NAME = 'NAME',
-  CREATED_AT = 'CREATED_AT',
-  UPDATED_AT = 'UPDATED_AT',
+  NAME = 'name',
+  CREATED_AT = 'created_at',
+  UPDATED_AT = 'updated_at',
 }
 
 export type GetAllProjectsSearchParams = {
-  searchTerm?: string;
-  typeId?: string;
-  onlyActive?: boolean;
-  ownedOnly?: boolean;
-  sortBy?: ProjectSortFieldEnum;
-  sortDescending?: boolean;
-  page?: number;
-  size?: number;
+  q?: string;
+  type_id?: string;
+  only_active?: boolean;
+  owned_only?: boolean;
+  /** The fields to sort by, separated by commas; `-` before one goes from the last to the first. */
+  sort?: string;
+  offset?: number;
+  limit?: number;
 };
 
 export type WorkLogRules = {

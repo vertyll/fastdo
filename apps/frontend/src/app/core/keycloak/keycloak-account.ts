@@ -32,8 +32,8 @@ export class KeycloakAccount {
   }
 
   /** Turns the second factor on when there is none, and off, after Keycloak asks to confirm, when there is one. */
-  public toggleSecondFactor({ twoFactor }: SecuritySettings): void {
-    const credentialId = twoFactor.credentialId;
+  public toggleSecondFactor({ two_factor }: SecuritySettings): void {
+    const credentialId = two_factor.credential_id;
     this.start(credentialId ? `delete_credential:${credentialId}` : 'CONFIGURE_TOTP');
   }
 

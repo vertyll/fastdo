@@ -32,6 +32,6 @@ export class TaskRow {
   protected readonly tones = PRIORITY_TONES;
   protected readonly estimate = computed(() => estimateOf(this.task(), this.space.unit()));
   protected readonly overdue = computed(() =>
-    isOverdue(this.task().dueDate, this.task().completedAt !== null, today()),
+    isOverdue(this.task().due_date, this.task().completed_at !== null, today()),
   );
 }

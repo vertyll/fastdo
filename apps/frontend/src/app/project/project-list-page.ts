@@ -25,7 +25,7 @@ import { Language } from '../shared/services/language';
 import { Messages } from '../shared/services/messages';
 import { refreshable } from '../shared/services/page-refresh';
 import { latest } from '../shared/utils/latest';
-import { keepFilters, keepWithinPages, pageQuery, sortQuery } from '../shared/utils/list-query';
+import { formatSort, keepFilters, keepWithinPages, pageQuery, sortQuery } from '../shared/utils/list-query';
 import { ProjectTypeApi } from './data-access/project-type-api';
 import { ProjectsApi } from './data-access/projects-api';
 import { ProjectListItem, ProjectSortFieldEnum } from './defs/project.defs';
@@ -103,14 +103,13 @@ export class ProjectListPage {
     params: () => {
       const sort = this.sorting.sort();
       return {
-        ...(this.find() && { searchTerm: this.find() }),
-        ...(this.type() && { typeId: this.type() }),
-        onlyActive: true,
-        ...(this.owner() && { ownedOnly: true }),
-        sortBy: sort ? SORT_FIELDS[sort.column] : ProjectSortFieldEnum.UPDATED_AT,
-        sortDescending: sort ? sort.direction === 'descending' : true,
-        page: this.paging.page() - 1,
-        size: this.paging.size(),
+        ...(this.find() && { q: this.find() }),
+        ...(this.type() && { type_id: this.type() }),
+        only_active: true,
+        ...(this.owner() && { owned_only: true }),
+        sort: sort ? formatSort({ ...sort, column: SORT_FIELDS[sort.column] }) : `-${ProjectSortFieldEnum.UPDATED_AT}`,
+        offset: this.paging.offset(),
+        limit: this.paging.size(),
       };
     },
     stream: ({ params }) => this.api.getAll(params),
@@ -122,7 +121,7 @@ export class ProjectListPage {
     keepFilters('projects');
     keepWithinPages(
       this.paging,
-      computed(() => this.page()?.pagination.totalPages ?? 0),
+      computed(() => this.page()?.pagination.total ?? 0),
     );
   }
 

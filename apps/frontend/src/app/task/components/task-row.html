@@ -2,7 +2,7 @@
 <div class="name">
   <app-task-type [type]="item.type" />
   <span class="number">#{{ item.number }}</span>
-  <a [class.completed]="item.completedAt" [routerLink]="['/projects', item.project.id, 'tasks', item.id]">{{
+  <a [class.completed]="item.completed_at" [routerLink]="['/projects', item.project.id, 'tasks', item.id]">{{
     item.name
   }}</a>
 </div>
@@ -14,8 +14,8 @@
     <app-color-label [attr.lang]="status.language" [color]="status.color">{{ status.name }}</app-color-label>
   }
   <ui-badge [tone]="tones[item.priority]">{{ 'interface.task.priorities.' + item.priority | translate }}</ui-badge>
-  @if (item.dueDate) {
-    <span [class.overdue]="overdue()">{{ item.dueDate | appDate: 'shortDay' }}</span>
+  @if (item.due_date) {
+    <span [class.overdue]="overdue()">{{ item.due_date | appDate: 'shortDay' }}</span>
   }
   @if (estimate(); as amount) {
     <ui-badge shape="pill">{{ amount | estimate: space.unit() }}</ui-badge>

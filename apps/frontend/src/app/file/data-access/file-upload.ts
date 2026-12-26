@@ -14,15 +14,15 @@ export class FileUpload {
   public upload(file: File, scope: FileScopeEnum, scopeId?: string): Observable<UploadStep> {
     return this.fileApiService
       .requestUpload({
-        originalName: file.name,
-        contentType: file.type,
-        declaredSizeBytes: file.size,
+        original_name: file.name,
+        content_type: file.type,
+        declared_size_bytes: file.size,
         scope: { type: scope, id: scopeId ?? null },
       })
       .pipe(
         switchMap(ticket =>
           this.http
-            .put(ticket.uploadUrl, file, {
+            .put(ticket.upload_url, file, {
               headers: { 'Content-Type': file.type },
               withCredentials: false,
               observe: 'events',

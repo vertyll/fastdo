@@ -84,9 +84,9 @@ export class TimePage {
       search: {
         from: this.range().start,
         to: this.range().end,
-        ...(this.author() && { authorId: this.author() }),
-        page: this.paging.page() - 1,
-        size: this.paging.size(),
+        ...(this.author() && { author_id: this.author() }),
+        offset: this.paging.offset(),
+        limit: this.paging.size(),
       },
     }),
     stream: ({ params }) => this.api.getWorkLog(params.projectId, params.search),

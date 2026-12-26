@@ -53,11 +53,11 @@
         <li>
           <ui-notification
             [unreadLabel]="'interface.notifications.unread' | translate"
-            [time]="notification.createdAt | uiRelativeTime: now() : language.current()"
-            [unread]="!notification.isRead"
+            [time]="notification.created_at | uiRelativeTime: now() : language.current()"
+            [unread]="!notification.is_read"
           >
             <button class="text" type="button" (click)="show(notification)">
-              {{ notification.messageKey | translate: notification.params }}
+              {{ notification.message_key | translate: notification.params }}
             </button>
             @if (answerable().has(notification.id)) {
               <app-answer
@@ -83,7 +83,7 @@
               <button uiMenuItem type="button" (activated)="showDetails(notification)">
                 {{ 'interface.notifications.details' | translate }}
               </button>
-              <button uiMenuItem type="button" [disabled]="notification.isRead" (activated)="markAsRead(notification)">
+              <button uiMenuItem type="button" [disabled]="notification.is_read" (activated)="markAsRead(notification)">
                 {{ 'interface.notifications.markAsRead' | translate }}
               </button>
               <button uiMenuItem type="button" tone="danger" (activated)="dismiss(notification)">

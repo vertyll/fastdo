@@ -10,9 +10,9 @@ export type TaskPlan = {
   type: TaskTypeEnum;
   epic: ObjectReference | null;
   sprint: ObjectReference | null;
-  storyPoints: number | null;
-  estimateMinutes: number | null;
-  dueDate: string | null;
+  story_points: number | null;
+  estimate_minutes: number | null;
+  due_date: string | null;
 };
 
 /** Another task, where only its name is shown. */
@@ -31,23 +31,23 @@ export type Task = TaskPlan & {
   name: string;
   description: string | null;
   priority: TaskPriorityEnum;
-  workedMinutes: number;
+  worked_minutes: number;
   status: ObjectReference | null;
   categories: ObjectReference[];
   assignees: ObjectReference[];
-  accessRole: ObjectReference | null;
+  access_role: ObjectReference | null;
   attachments: ObjectReference[];
-  createdBy: ObjectReference;
-  isActive: boolean;
-  completedAt: string | null;
-  createdAt: string;
-  updatedAt: string;
+  created_by: ObjectReference;
+  is_active: boolean;
+  completed_at: string | null;
+  created_at: string;
+  updated_at: string;
   version: number | null;
 };
 
 export type TaskUserView = {
   id: string;
-  displayName: string;
+  display_name: string;
   avatar: ObjectReference | null;
 };
 
@@ -76,17 +76,17 @@ export type TaskListItem = {
   type: TaskTypeEnum;
   epic: TaskReference | null;
   sprint: ObjectReference | null;
-  storyPoints: number | null;
-  estimateMinutes: number | null;
-  dueDate: string | null;
+  story_points: number | null;
+  estimate_minutes: number | null;
+  due_date: string | null;
   status: TaskStatusView | null;
   categories: TaskCategoryView[];
   assignees: TaskUserView[];
-  completedAt: string | null;
-  commentCount: number;
-  workedMinutes: number;
-  createdAt: string;
-  updatedAt: string;
+  completed_at: string | null;
+  comment_count: number;
+  worked_minutes: number;
+  created_at: string;
+  updated_at: string;
   version: number | null;
 };
 
@@ -95,7 +95,7 @@ export type AssignedTask = {
   task: TaskReference;
   project: { id: string; name: string };
   priority: TaskPriorityEnum;
-  dueDate: string | null;
+  due_date: string | null;
   status: TaskStatusView | null;
 };
 
@@ -121,10 +121,10 @@ export type TaskDetails = {
   links: TaskLink[];
   categories: TaskCategoryView[];
   assignees: TaskUserView[];
-  createdBy: TaskUserView | null;
+  created_by: TaskUserView | null;
   comments: TaskComment[];
   permissions: string[];
-  hiddenWorkLogEnabled: boolean;
+  hidden_work_log_enabled: boolean;
 };
 
 export type WorkLogEntry = {
@@ -132,17 +132,17 @@ export type WorkLogEntry = {
   task: ObjectReference;
   author: TaskUserView;
   minutes: number;
-  workedOn: string;
+  worked_on: string;
   description: string | null;
   hidden: boolean;
-  createdAt: string;
-  updatedAt: string;
+  created_at: string;
+  updated_at: string;
   version: number | null;
 };
 
 export type WorkLogPayload = {
   minutes: number;
-  workedOn: string;
+  worked_on: string;
   description: string | null;
   hidden: boolean;
 };
@@ -154,8 +154,8 @@ export type TaskComment = {
   content: string;
   attachments: ObjectReference[];
   visibility: CommentVisibilityEnum;
-  createdAt: string;
-  updatedAt: string;
+  created_at: string;
+  updated_at: string;
   version: number | null;
 };
 
@@ -166,7 +166,7 @@ export type CreateTaskPayload = Partial<TaskPlan> & {
   status?: ObjectReference | null;
   categories?: ObjectReference[];
   assignees?: ObjectReference[];
-  accessRole?: ObjectReference | null;
+  access_role?: ObjectReference | null;
   attachments?: ObjectReference[];
 };
 
@@ -180,39 +180,39 @@ export type CommentPayload = {
 };
 
 export enum TaskSortFieldEnum {
-  CREATED_AT = 'CREATED_AT',
-  UPDATED_AT = 'UPDATED_AT',
-  PRIORITY = 'PRIORITY',
-  NAME = 'NAME',
-  RANK = 'RANK',
-  DUE_DATE = 'DUE_DATE',
+  CREATED_AT = 'created_at',
+  UPDATED_AT = 'updated_at',
+  PRIORITY = 'priority',
+  NAME = 'name',
+  RANK = 'rank',
+  DUE_DATE = 'due_date',
 }
 
 export type GetAllTasksSearchParams = {
-  searchTerm?: string;
-  statusId?: string;
-  categoryId?: string;
-  assigneeId?: string;
+  q?: string;
+  status_id?: string;
+  category_id?: string;
+  assignee_id?: string;
   priority?: TaskPriorityEnum;
   type?: TaskTypeEnum;
-  epicId?: string;
-  sprintId?: string;
+  epic_id?: string;
+  sprint_id?: string;
   /** Only tasks in no sprint. */
   unplanned?: boolean;
   /** Leaves out tasks completed before this moment. */
-  completedSince?: string;
-  onlyActive?: boolean;
-  sortBy?: TaskSortFieldEnum;
-  sortDescending?: boolean;
-  page?: number;
-  size?: number;
+  completed_since?: string;
+  only_active?: boolean;
+  /** The fields to sort by, separated by commas; `-` before one goes from the last to the first. */
+  sort?: string;
+  offset?: number;
+  limit?: number;
 };
 
 export type WorkLogVisibility = 'ALL' | 'HIDDEN' | 'VISIBLE';
 
 export type WorkLogPage = {
   entries: ApiPaginatedResponse<WorkLogEntry>;
-  totalMinutes: number;
+  total_minutes: number;
 };
 
 /** Where a task was put: its status and sprint, and the task it stands before, or `null` at the end. */

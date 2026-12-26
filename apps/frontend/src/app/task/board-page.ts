@@ -40,6 +40,7 @@ import { SprintDialogs } from './sprint-dialogs';
 import { groupTasks, NONE, placeTask, taskAfter, TaskGroup } from './utils/board';
 import { estimatesOf } from './utils/estimates';
 import { taskFilters } from './utils/task-filters';
+import { wholeList } from '../shared/utils/whole-list';
 import { referenceTo } from '../shared/utils/object-reference';
 
 /** How long a finished task stays on a board without a sprint. */
@@ -104,17 +105,12 @@ export class BoardPage {
       this.sprintsApi.getAll(projectId).pipe(
         switchMap(sprints => {
           const sprint = sprints.find(({ state }) => state === SprintStateEnum.ACTIVE) ?? null;
-          return this.tasksApi
-            .getAllByProjectId(projectId, {
-              ...(sprint
-                ? { sprintId: sprint.id }
-                : { unplanned: true, completedSince: `${addDays(today(), -DONE_SHOWN_FOR_DAYS)}T00:00:00Z` }),
-              sortBy: TaskSortFieldEnum.RANK,
-              sortDescending: false,
-              page: 0,
-              size: MOST_TASKS,
-            })
-            .pipe(map(({ items, pagination }) => ({ sprint, sprints, items, cut: pagination.hasMore })));
+          const shown = sprint
+            ? { sprint_id: sprint.id }
+            : { unplanned: true, completed_since: `${addDays(today(), -DONE_SHOWN_FOR_DAYS)}T00:00:00Z` };
+          return wholeList(MOST_TASKS, (offset, limit) =>
+            this.tasksApi.getAllByProjectId(projectId, { ...shown, sort: TaskSortFieldEnum.RANK, offset, limit }),
+          ).pipe(map(({ items, cut }) => ({ sprint, sprints, items, cut })));
         }),
       ),
   });
@@ -180,7 +176,7 @@ export class BoardPage {
         task.version,
       )
       .subscribe({
-        next: ({ version, completedAt }) => this.patch(task.id, { version, completedAt }),
+        next: ({ version, completed_at }) => this.patch(task.id, { version, completed_at }),
         error: () => this.board.reload(),
       });
   }

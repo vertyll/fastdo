@@ -44,27 +44,27 @@ export class NotificationState {
       .subscribe(event => this.handleWsEvent(event));
   }
 
-  public markAsRead(id: string): Observable<number | null> {
+  public markAsRead(id: string): Observable<void | null> {
     return this.notificationApiService.markAsRead([id]).pipe(
       tap(() => {
-        this.updateNotifications(n => (n.id === id ? { ...n, isRead: true } : n));
+        this.updateNotifications(n => (n.id === id ? { ...n, is_read: true } : n));
         this.refreshUnreadCount();
       }),
       ignoreFailure(),
     );
   }
 
-  public markAllAsRead(): Observable<number | null> {
+  public markAllAsRead(): Observable<void | null> {
     return this.notificationApiService.markAllAsRead().pipe(
       tap(() => {
-        this.updateNotifications(n => ({ ...n, isRead: true }));
+        this.updateNotifications(n => ({ ...n, is_read: true }));
         this._unreadCount.set(0);
       }),
       ignoreFailure(),
     );
   }
 
-  public dismiss(id: string): Observable<number | null> {
+  public dismiss(id: string): Observable<void | null> {
     return this.notificationApiService.dismiss([id]).pipe(
       tap(() => {
         this._notifications.update(current => current.filter(n => n.id !== id));
@@ -74,7 +74,7 @@ export class NotificationState {
     );
   }
 
-  public dismissAll(): Observable<number | null> {
+  public dismissAll(): Observable<void | null> {
     return this.notificationApiService.dismissAll().pipe(
       tap(() => {
         this._notifications.set([]);

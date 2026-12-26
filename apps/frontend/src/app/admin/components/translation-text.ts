@@ -63,7 +63,7 @@ export class TranslationText {
 
   protected readonly language = computed(() => this.value().language);
   private readonly current = computed(() => this.value().text);
-  protected readonly default = computed(() => this.value().defaultText);
+  protected readonly default = computed(() => this.value().default_text);
   protected readonly changed = computed(() => this.typed() !== this.current());
   protected readonly hint = computed(() =>
     this.default()

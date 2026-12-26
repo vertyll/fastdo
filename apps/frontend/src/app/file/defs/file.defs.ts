@@ -20,15 +20,15 @@ export enum UploadStatusEnum {
 
 export type UploadTicket = {
   file: ObjectReference;
-  uploadUrl: string;
-  expiresAt: string;
-  maxSizeBytes: number;
+  upload_url: string;
+  expires_at: string;
+  max_size_bytes: number;
 };
 
 export type DownloadTicket = {
-  file: { id: string; originalName: string; contentType: string };
-  downloadUrl: string;
-  expiresAt: string;
+  file: { id: string; original_name: string; content_type: string };
+  download_url: string;
+  expires_at: string;
 };
 
 /** How far a file on its way is: the percent sent, then the stored file. */
@@ -36,17 +36,17 @@ export type UploadStep = { readonly percent: number } | { readonly stored: Store
 
 export type StoredFile = {
   id: string;
-  originalName: string;
-  contentType: string;
-  sizeBytes: number;
+  original_name: string;
+  content_type: string;
+  size_bytes: number;
   status: UploadStatusEnum;
   scope: FileScope;
-  createdAt: string;
+  created_at: string;
 };
 
 export type RequestUploadPayload = {
-  originalName: string;
-  contentType: string;
-  declaredSizeBytes: number;
+  original_name: string;
+  content_type: string;
+  declared_size_bytes: number;
   scope: FileScope;
 };

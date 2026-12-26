@@ -7,23 +7,26 @@
           <app-image-field
             uiFormWide
             formControlName="avatarFileId"
-            [name]="user.firstName + ' ' + user.lastName"
+            [name]="user.first_name + ' ' + user.last_name"
             [scope]="scopes.USER_AVATAR"
           />
           <ui-field
             [label]="'interface.profile.firstName' | translate"
-            [error]="current.controls.firstName | fieldError"
+            [error]="current.controls.first_name | fieldError"
           >
-            <input uiInput required autocomplete="given-name" formControlName="firstName" />
+            <input uiInput required autocomplete="given-name" formControlName="first_name" />
           </ui-field>
-          <ui-field [label]="'interface.profile.lastName' | translate" [error]="current.controls.lastName | fieldError">
-            <input uiInput required autocomplete="family-name" formControlName="lastName" />
+          <ui-field
+            [label]="'interface.profile.lastName' | translate"
+            [error]="current.controls.last_name | fieldError"
+          >
+            <input uiInput required autocomplete="family-name" formControlName="last_name" />
           </ui-field>
           <ui-field
             [label]="'interface.profile.phoneNumber' | translate"
-            [error]="current.controls.phoneNumber | fieldError"
+            [error]="current.controls.phone_number | fieldError"
           >
-            <input uiInput type="tel" autocomplete="tel" formControlName="phoneNumber" />
+            <input uiInput type="tel" autocomplete="tel" formControlName="phone_number" />
           </ui-field>
           <ui-field [label]="'interface.profile.address' | translate" [error]="current.controls.address | fieldError">
             <input uiInput autocomplete="address-line1" formControlName="address" />
@@ -41,9 +44,9 @@
       <dd>{{ user.email }}</dd>
       <dt>{{ 'interface.sessionInfo.roles' | translate }}</dt>
       <dd>{{ (user.roles | uiList: 'conjunction' : language.current()) || '-' }}</dd>
-      @if (user.createdAt) {
+      @if (user.created_at) {
         <dt>{{ 'interface.profile.memberSince' | translate }}</dt>
-        <dd>{{ user.createdAt | appDate }}</dd>
+        <dd>{{ user.created_at | appDate }}</dd>
       }
     </dl>
   </ui-form-section>
@@ -59,12 +62,12 @@
       @if (security.hasValue() && security.value(); as settings) {
         <button uiButton type="button" appearance="outlined" (click)="account.toggleSecondFactor(settings)">
           {{
-            (settings.twoFactor.credentialId ? 'interface.auth.turnOffTwoFactor' : 'interface.auth.turnOnTwoFactor')
+            (settings.two_factor.credential_id ? 'interface.auth.turnOffTwoFactor' : 'interface.auth.turnOnTwoFactor')
               | translate
           }}
         </button>
-        <ui-badge [tone]="settings.twoFactor.enabled ? 'success' : 'neutral'">{{
-          (settings.twoFactor.enabled ? 'interface.profile.twoFactorOn' : 'interface.profile.twoFactorOff') | translate
+        <ui-badge [tone]="settings.two_factor.enabled ? 'success' : 'neutral'">{{
+          (settings.two_factor.enabled ? 'interface.profile.twoFactorOn' : 'interface.profile.twoFactorOff') | translate
         }}</ui-badge>
       }
     </div>

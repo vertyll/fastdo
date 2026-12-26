@@ -85,7 +85,7 @@ export class ProjectMembers {
     const query = this.query().trim().toLocaleLowerCase();
     return this.space
       .members()
-      .filter(({ user: { displayName, email } }) => `${displayName} ${email}`.toLocaleLowerCase().includes(query));
+      .filter(({ user: { display_name, email } }) => `${display_name} ${email}`.toLocaleLowerCase().includes(query));
   });
   private readonly count = linkedSignal({ source: this.query, computation: () => PART });
   protected readonly shown = computed(() => this.found().slice(0, this.count()));
@@ -146,7 +146,7 @@ export class ProjectMembers {
   }
 
   protected async remove(member: ProjectMember): Promise<void> {
-    const name = member.user.displayName || member.user.email;
+    const name = member.user.display_name || member.user.email;
     if (
       await this.confirmations.destructive(
         'interface.project.removeMember',

@@ -111,9 +111,9 @@ export class TaskFormPage {
     categoryIds: new FormControl<readonly string[]>([], { nonNullable: true }),
     epicId: new FormControl(NOTHING, { nonNullable: true }),
     sprintId: new FormControl(NOTHING, { nonNullable: true }),
-    storyPoints: new FormControl<number | null>(null, [Validators.min(0), Validators.max(1000)]),
-    estimateMinutes: new FormControl('', { nonNullable: true, validators: durationValidator }),
-    dueDate: new FormControl<string | null>(null),
+    story_points: new FormControl<number | null>(null, [Validators.min(0), Validators.max(1000)]),
+    estimate_minutes: new FormControl('', { nonNullable: true, validators: durationValidator }),
+    due_date: new FormControl<string | null>(null),
     accessRoleId: new FormControl(NOTHING, { nonNullable: true }),
     attachmentIds: new FormControl<readonly string[]>([], { nonNullable: true }),
   });
@@ -150,7 +150,7 @@ export class TaskFormPage {
     const known = new Set(members.map(({ value }) => value));
     const left = (this.loaded()?.details?.assignees ?? [])
       .filter(({ id }) => !known.has(id))
-      .map(({ id, displayName }) => ({ value: id, label: displayName }));
+      .map(({ id, display_name }) => ({ value: id, label: display_name }));
     return [...members, ...left];
   });
 
@@ -195,13 +195,13 @@ export class TaskFormPage {
   }
 
   /** Asks when the task comes into the sprint that runs, or leaves it. */
-  private agreesToScope({ name, sprint, storyPoints, estimateMinutes }: UpdateTaskPayload): Promise<boolean> {
+  private agreesToScope({ name, sprint, story_points, estimate_minutes }: UpdateTaskPayload): Promise<boolean> {
     const { plan, details } = this.loaded() ?? {};
     const sprintOf = (id: string | null | undefined): Sprint | null => plan?.sprints.find(one => one.id === id) ?? null;
     return this.sprintDialogs.confirmScope(
       sprintOf(details?.task.sprint?.id),
       sprintOf(sprint?.id),
-      { name, storyPoints: storyPoints ?? null, estimateMinutes: estimateMinutes ?? null },
+      { name, story_points: story_points ?? null, estimate_minutes: estimate_minutes ?? null },
       this.space.unit(),
     );
   }
@@ -240,8 +240,8 @@ export class TaskFormPage {
       status: referenceTo(statusId),
       epic: referenceTo(epicId),
       sprint: referenceTo(sprintId),
-      accessRole: referenceTo(accessRoleId),
-      estimateMinutes: parseDuration(value.estimateMinutes),
+      access_role: referenceTo(accessRoleId),
+      estimate_minutes: parseDuration(value.estimate_minutes),
       assignees: referencesTo(assigneeIds),
       categories: referencesTo(categoryIds),
       attachments: referencesTo(attachmentIds),
@@ -263,10 +263,10 @@ export class TaskFormPage {
       categoryIds: task.categories.map(({ id }) => id),
       epicId: task.epic?.id ?? NOTHING,
       sprintId: task.sprint?.id ?? NOTHING,
-      storyPoints: task.storyPoints,
-      estimateMinutes: task.estimateMinutes ? formatDuration(task.estimateMinutes) : '',
-      dueDate: task.dueDate,
-      accessRoleId: task.accessRole?.id ?? NOTHING,
+      story_points: task.story_points,
+      estimate_minutes: task.estimate_minutes ? formatDuration(task.estimate_minutes) : '',
+      due_date: task.due_date,
+      accessRoleId: task.access_role?.id ?? NOTHING,
       attachmentIds: task.attachments.map(({ id }) => id),
     };
   }

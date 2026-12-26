@@ -5,39 +5,39 @@ import { TaskReference, TaskStatusView, TaskUserView, WorkLogEntry } from './tas
 
 export type EpicProgress = {
   epic: TaskReference;
-  dueDate: string | null;
+  due_date: string | null;
   tasks: number;
-  completedTasks: number;
+  completed_tasks: number;
   points: number;
-  completedPoints: number;
+  completed_points: number;
 };
 
 export type ProjectSummary = {
   total: number;
   completed: number;
   overdue: number;
-  totalPoints: number;
-  completedPoints: number;
-  estimateMinutes: number;
-  workedMinutes: number;
-  byStatus: { status: TaskStatusView | null; tasks: number }[];
-  byPriority: Partial<Record<TaskPriorityEnum, number>>;
-  byType: Partial<Record<TaskTypeEnum, number>>;
-  byAssignee: { user: TaskUserView | null; openTasks: number; openPoints: number }[];
+  total_points: number;
+  completed_points: number;
+  estimate_minutes: number;
+  worked_minutes: number;
+  by_status: { status: TaskStatusView | null; tasks: number }[];
+  by_priority: Partial<Record<TaskPriorityEnum, number>>;
+  by_type: Partial<Record<TaskTypeEnum, number>>;
+  by_assignee: { user: TaskUserView | null; open_tasks: number; open_points: number }[];
   epics: EpicProgress[];
-  weeks: { startsOn: string; created: number; completed: number }[];
+  weeks: { starts_on: string; created: number; completed: number }[];
 };
 
 export type ProjectWorkLog = {
   entries: { items: { task: TaskReference; entry: WorkLogEntry }[]; pagination: PaginationMeta };
-  totalMinutes: number;
-  days: { author: TaskUserView; workedOn: string; minutes: number }[];
+  total_minutes: number;
+  days: { author: TaskUserView; worked_on: string; minutes: number }[];
 };
 
 export type ProjectWorkLogParams = {
   from: string;
   to: string;
-  authorId?: string;
-  page: number;
-  size: number;
+  author_id?: string;
+  offset: number;
+  limit: number;
 };

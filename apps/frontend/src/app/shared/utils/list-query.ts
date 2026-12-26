@@ -73,6 +73,8 @@ export interface PageQuery {
   readonly set: (page: number) => void;
   /** How many rows a page has. */
   readonly size: WritableSignal<number>;
+  /** How many entries come before the page. */
+  readonly offset: Signal<number>;
 }
 
 /** The page of a list: its number is kept in the address, its size in the browser, the same for every list. */
@@ -81,16 +83,18 @@ export function pageQuery(): PageQuery {
   const size = storedSignal('page_size', PAGE_SIZES[1], (value): value is number =>
     PAGE_SIZES.includes(value as number),
   );
+  const page = computed(() => Number(query() || 1));
   return {
-    page: computed(() => Number(query() || 1)),
+    page,
     set: page => query.set(page === 1 ? '' : String(page)),
     size,
+    offset: computed(() => (page() - 1) * size()),
   };
 }
 
 /** Goes back to the last page there is when the one shown is gone, such as after a deletion. */
-export function keepWithinPages(paging: PageQuery, pages: Signal<number>): void {
-  toObservable(pages)
+export function keepWithinPages(paging: PageQuery, total: Signal<number>): void {
+  toObservable(computed(() => Math.ceil(total() / paging.size())))
     .pipe(takeUntilDestroyed())
     .subscribe(last => {
       if (last > 0 && paging.page() > last) {

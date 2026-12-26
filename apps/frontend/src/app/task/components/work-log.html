@@ -18,7 +18,7 @@
     @for (entry of found.entries.items; track entry.id) {
       <ui-list-item>
         <strong uiListStart>{{ entry.minutes | duration }}</strong>
-        {{ entry.author.displayName }} · {{ entry.workedOn | appDate }}
+        {{ entry.author.display_name }} · {{ entry.worked_on | appDate }}
         @if (entry.hidden) {
           <ui-badge>{{ 'interface.workLog.hidden' | translate }}</ui-badge>
         }

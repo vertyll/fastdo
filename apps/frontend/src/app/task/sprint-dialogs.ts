@@ -38,7 +38,7 @@ export class SprintDialogs {
     tasks: readonly TaskListItem[],
     unit: EstimationUnitEnum,
   ): Promise<boolean> {
-    const left = tasks.filter(task => task.completedAt === null);
+    const left = tasks.filter(task => task.completed_at === null);
     const data: CompleteSprintData = {
       sprint,
       planned: sprints.filter(({ state }) => state === SprintStateEnum.PLANNED),
@@ -58,7 +58,7 @@ export class SprintDialogs {
   public async confirmScope(
     from: Sprint | null,
     to: Sprint | null,
-    task: Pick<TaskListItem, 'name' | 'storyPoints' | 'estimateMinutes'>,
+    task: Pick<TaskListItem, 'name' | 'story_points' | 'estimate_minutes'>,
     unit: EstimationUnitEnum,
   ): Promise<boolean> {
     const running = [from, to].find(sprint => sprint?.state === SprintStateEnum.ACTIVE);

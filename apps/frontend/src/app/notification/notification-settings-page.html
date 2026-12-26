@@ -26,7 +26,7 @@
           </tr>
         </thead>
         <tbody>
-          @for (type of settings.availableTypes; track type) {
+          @for (type of settings.available_types; track type) {
             @let name = 'interface.notifications.types.' + type | translate;
             <tr [formGroupName]="type">
               <th scope="row">{{ name }}</th>

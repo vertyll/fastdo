@@ -4,6 +4,7 @@ import { TaskTypeEnum } from '../../shared/enums/task-type.enum';
 import { Sprint } from '../defs/sprint.defs';
 import { TaskListItem, TaskSortFieldEnum } from '../defs/task.defs';
 import { SprintApi } from './sprint-api';
+import { wholeList } from '../../shared/utils/whole-list';
 import { TasksApi } from './tasks-api';
 
 const MOST_EPICS = 200;
@@ -21,15 +22,14 @@ export class ProjectPlans {
 
   public get(projectId: string): Observable<ProjectPlan> {
     return forkJoin({
-      epics: this.tasks
-        .getAllByProjectId(projectId, {
+      epics: wholeList(MOST_EPICS, (offset, limit) =>
+        this.tasks.getAllByProjectId(projectId, {
           type: TaskTypeEnum.EPIC,
-          sortBy: TaskSortFieldEnum.NAME,
-          sortDescending: false,
-          page: 0,
-          size: MOST_EPICS,
-        })
-        .pipe(map(({ items }) => items)),
+          sort: TaskSortFieldEnum.NAME,
+          offset,
+          limit,
+        }),
+      ).pipe(map(({ items }) => items)),
       sprints: this.sprints.getAll(projectId),
     });
   }

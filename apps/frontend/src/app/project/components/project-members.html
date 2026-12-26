@@ -15,7 +15,7 @@
   <ui-scroll-area framed [label]="'interface.project.members' | translate">
     <ui-list [label]="'interface.project.members' | translate">
       @for (member of shown(); track member.id) {
-        @let name = member.user.displayName || member.user.email;
+        @let name = member.user.display_name || member.user.email;
         <ui-list-item>
           <app-avatar uiListStart [name]="name" [fileId]="member.user.avatar?.id ?? null" />
           {{ name }}

@@ -11,7 +11,7 @@ export class AuthStore {
   public readonly session = computed(() => this.state().session);
   public readonly isLoggedIn = computed(() => this.state().session !== null);
   public readonly roles = computed<RoleEnum[]>(() => this.state().session?.roles ?? []);
-  public readonly userId = computed(() => this.state().session?.userId ?? null);
+  public readonly userId = computed(() => this.state().session?.user_id ?? null);
 
   public readonly resolved = computed(() => this.state().resolved);
 

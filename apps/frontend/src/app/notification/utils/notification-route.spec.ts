@@ -7,13 +7,13 @@ function notification(changes: Partial<NotificationDto>): NotificationDto {
   return {
     id: 'n1',
     type: NotificationTypeEnum.TASK_ASSIGNED,
-    messageKey: 'notification.taskAssigned',
+    message_key: 'notification.taskAssigned',
     params: {},
     project: { id: 'p1' },
     subject: { id: 't1' },
-    isRead: false,
-    readAt: null,
-    createdAt: '2026-12-01T10:00:00Z',
+    is_read: false,
+    read_at: null,
+    created_at: '2026-12-01T10:00:00Z',
     version: 0,
     ...changes,
   };
@@ -37,7 +37,7 @@ describe('answerableInvitations', () => {
   it('keeps only the newest of several invitations to one project', () => {
     const type = NotificationTypeEnum.PROJECT_INVITATION;
     const older = notification({ id: 'old', type, subject: { id: 'i1' } });
-    const newer = notification({ id: 'new', type, subject: { id: 'i1' }, createdAt: '2026-12-02T10:00:00Z' });
+    const newer = notification({ id: 'new', type, subject: { id: 'i1' }, created_at: '2026-12-02T10:00:00Z' });
 
     expect([...answerableInvitations([older, newer])]).toEqual(['new']);
   });

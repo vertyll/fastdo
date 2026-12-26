@@ -11,10 +11,10 @@
       <ui-field
         required
         [label]="'interface.workLog.workedOn' | translate"
-        [error]="form.controls.workedOn | fieldError"
+        [error]="form.controls.worked_on | fieldError"
       >
         <ui-date-picker
-          formControlName="workedOn"
+          formControlName="worked_on"
           [max]="today"
           [placeholder]="'interface.calendar.choose' | translate"
         />

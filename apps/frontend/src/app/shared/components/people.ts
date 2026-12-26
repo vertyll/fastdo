@@ -5,7 +5,7 @@ import { ObjectReference } from '../utils/object-reference';
 
 export interface Person {
   readonly id: string;
-  readonly displayName: string;
+  readonly display_name: string;
   readonly avatar: ObjectReference | null;
 }
 
@@ -25,7 +25,7 @@ export class People {
   protected readonly more = computed(() => this.people().length - this.shown().length);
   protected readonly names = computed(() =>
     this.people()
-      .map(person => person.displayName)
+      .map(person => person.display_name)
       .join(', '),
   );
 }

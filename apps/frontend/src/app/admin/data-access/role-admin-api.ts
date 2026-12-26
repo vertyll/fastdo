@@ -23,36 +23,36 @@ export class RoleAdminApi extends HttpApi {
   }
 
   public updateRole(name: string, payload: UpdateRolePayload, version: number | null): Observable<Role> {
-    return this.http.put<Role>(`${this.baseUrl}/roles/name/${encodeURIComponent(name)}`, payload, {
+    return this.http.put<Role>(`${this.baseUrl}/roles/${encodeURIComponent(name)}`, payload, {
       headers: this.ifMatch(version),
     });
   }
 
   public deleteRole(name: string): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}/roles/name/${encodeURIComponent(name)}`).pipe(map(() => undefined));
+    return this.http.delete<void>(`${this.baseUrl}/roles/${encodeURIComponent(name)}`).pipe(map(() => undefined));
   }
 
-  public getUsers(page: number, size: number, searchTerm?: string): Observable<ApiPaginatedResponse<AdminUser>> {
-    let params = new HttpParams().set('page', page).set('size', size);
-    if (searchTerm) {
-      params = params.set('searchTerm', searchTerm);
+  public getUsers(offset: number, limit: number, q?: string): Observable<ApiPaginatedResponse<AdminUser>> {
+    let params = new HttpParams().set('offset', offset).set('limit', limit);
+    if (q) {
+      params = params.set('q', q);
     }
     return this.http.get<ApiPaginatedResponse<AdminUser>>(`${this.baseUrl}/users`, { params });
   }
 
-  public assignRole(userId: number, roleName: string, version: number | null): Observable<void> {
+  public assignRole(userId: string, roleName: string, version: number | null): Observable<void> {
     return this.http
-      .post<void>(
-        `${this.baseUrl}/roles/user/${userId}/role/${encodeURIComponent(roleName)}`,
+      .put<void>(
+        `${this.baseUrl}/users/${userId}/roles/${encodeURIComponent(roleName)}`,
         {},
         { headers: this.ifMatch(version) },
       )
       .pipe(map(() => undefined));
   }
 
-  public removeRole(userId: number, roleName: string, version: number | null): Observable<void> {
+  public removeRole(userId: string, roleName: string, version: number | null): Observable<void> {
     return this.http
-      .delete<void>(`${this.baseUrl}/roles/user/${userId}/role/${encodeURIComponent(roleName)}`, {
+      .delete<void>(`${this.baseUrl}/users/${userId}/roles/${encodeURIComponent(roleName)}`, {
         headers: this.ifMatch(version),
       })
       .pipe(map(() => undefined));

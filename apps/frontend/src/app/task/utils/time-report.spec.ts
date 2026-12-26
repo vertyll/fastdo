@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { minutesByDay, minutesByPerson } from './time-report';
 
-const ada = { id: 'u1', displayName: 'Ada', avatar: null };
-const alan = { id: 'u2', displayName: 'Alan', avatar: null };
+const ada = { id: 'u1', display_name: 'Ada', avatar: null };
+const alan = { id: 'u2', display_name: 'Alan', avatar: null };
 const worked = [
-  { author: ada, workedOn: '2026-12-01', minutes: 60 },
-  { author: alan, workedOn: '2026-12-01', minutes: 30 },
-  { author: alan, workedOn: '2026-12-03', minutes: 90 },
+  { author: ada, worked_on: '2026-12-01', minutes: 60 },
+  { author: alan, worked_on: '2026-12-01', minutes: 30 },
+  { author: alan, worked_on: '2026-12-03', minutes: 90 },
 ];
 
 describe('minutesByDay', () => {

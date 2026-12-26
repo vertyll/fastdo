@@ -98,18 +98,18 @@
                   'interface.reports.epicProgress'
                     | translate
                       : {
-                          completed: item.completedTasks,
+                          completed: item.completed_tasks,
                           tasks: item.tasks,
                         }
                 }}
                 @if (space.inPoints() && item.points) {
-                  · {{ item.completedPoints }} / {{ item.points | estimate: space.unit() }}
+                  · {{ item.completed_points }} / {{ item.points | estimate: space.unit() }}
                 }
-                @if (item.dueDate) {
-                  · {{ item.dueDate | appDate }}
+                @if (item.due_date) {
+                  · {{ item.due_date | appDate }}
                 }
               </span>
-              <ui-progress-bar [label]="item.epic.name" [value]="percent(item.completedTasks, item.tasks)" />
+              <ui-progress-bar [label]="item.epic.name" [value]="percent(item.completed_tasks, item.tasks)" />
             </li>
           } @empty {
             <li>{{ 'interface.reports.noEpics' | translate }}</li>

@@ -19,12 +19,12 @@ const ADMIN_TRANSLATIONS = '/admin/translations';
 })
 export class TranslationAdminApi extends HttpApi {
   public searchKeys(search: TranslationSearchParams): Observable<ApiPaginatedResponse<TranslationKeyDetails>> {
-    let params = new HttpParams().set('page', search.page ?? 0).set('size', search.size ?? 50);
-    if (search.searchTerm) {
-      params = params.set('searchTerm', search.searchTerm);
+    let params = new HttpParams().set('offset', search.offset ?? 0).set('limit', search.limit ?? 50);
+    if (search.q) {
+      params = params.set('q', search.q);
     }
-    if (search.sourceService) {
-      params = params.set('sourceService', search.sourceService);
+    if (search.source_service) {
+      params = params.set('source_service', search.source_service);
     }
     if (search.status) {
       params = params.set('status', search.status);
@@ -56,7 +56,7 @@ export class TranslationAdminApi extends HttpApi {
   public importSpreadsheet(file: File): Observable<ImportResult> {
     const body = new FormData();
     body.append('file', file);
-    return this.http.post<ImportResult>(`${this.baseUrl}${ADMIN_TRANSLATIONS}/import`, body, {
+    return this.http.post<ImportResult>(`${this.baseUrl}${ADMIN_TRANSLATIONS}/imports`, body, {
       context: new HttpContext().set(SHOWN_BY_CALLER, error => rejectionsOf(error).length > 0),
     });
   }

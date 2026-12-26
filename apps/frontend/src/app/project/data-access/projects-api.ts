@@ -77,14 +77,14 @@ export class ProjectsApi extends HttpApi {
   }
 
   public getMyInvitations(): Observable<ProjectInvitation[]> {
-    return this.listOf(`${PROJECTS}/invitations/me`);
+    return this.listOf('/project-invitations');
   }
 
-  public acceptInvitation(body: { invitationId: string }): Observable<void> {
-    return this.http.post<void>(`${this.baseUrl}${PROJECTS}/invitations/accept`, body);
+  public acceptInvitation(invitationId: string): Observable<void> {
+    return this.http.put<void>(`${this.baseUrl}/project-invitations/${invitationId}/acceptance`, {});
   }
 
-  public rejectInvitation(body: { invitationId: string }): Observable<void> {
-    return this.http.post<void>(`${this.baseUrl}${PROJECTS}/invitations/reject`, body);
+  public rejectInvitation(invitationId: string): Observable<void> {
+    return this.http.put<void>(`${this.baseUrl}/project-invitations/${invitationId}/rejection`, {});
   }
 }

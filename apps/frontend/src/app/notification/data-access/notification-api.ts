@@ -16,8 +16,8 @@ const NOTIFICATIONS = '/notifications';
   providedIn: 'root',
 })
 export class NotificationApi extends HttpApi {
-  public getNotifications(page = 0, size = 20): Observable<ApiPaginatedResponse<NotificationDto>> {
-    const params = new HttpParams().set('page', page).set('size', size);
+  public getNotifications(offset = 0, limit = 20): Observable<ApiPaginatedResponse<NotificationDto>> {
+    const params = new HttpParams().set('offset', offset).set('limit', limit);
     return this.http.get<ApiPaginatedResponse<NotificationDto>>(`${this.baseUrl}${NOTIFICATIONS}`, { params });
   }
 
@@ -27,20 +27,20 @@ export class NotificationApi extends HttpApi {
       .pipe(map(response => response.unread));
   }
 
-  public markAsRead(ids: string[]): Observable<number> {
-    return this.http.post<number>(`${this.baseUrl}${NOTIFICATIONS}/mark-read`, { notificationIds: ids });
+  public markAsRead(ids: string[]): Observable<void> {
+    return this.http.post<void>(`${this.baseUrl}${NOTIFICATIONS}/readings`, { notification_ids: ids });
   }
 
-  public markAllAsRead(): Observable<number> {
-    return this.http.post<number>(`${this.baseUrl}${NOTIFICATIONS}/mark-all-read`, {});
+  public markAllAsRead(): Observable<void> {
+    return this.http.post<void>(`${this.baseUrl}${NOTIFICATIONS}/readings`, { all: true });
   }
 
-  public dismiss(ids: string[]): Observable<number> {
-    return this.http.post<number>(`${this.baseUrl}${NOTIFICATIONS}/dismiss`, { notificationIds: ids });
+  public dismiss(ids: string[]): Observable<void> {
+    return this.http.post<void>(`${this.baseUrl}${NOTIFICATIONS}/dismissals`, { notification_ids: ids });
   }
 
-  public dismissAll(): Observable<number> {
-    return this.http.post<number>(`${this.baseUrl}${NOTIFICATIONS}/dismiss-all`, {});
+  public dismissAll(): Observable<void> {
+    return this.http.post<void>(`${this.baseUrl}${NOTIFICATIONS}/dismissals`, { all: true });
   }
 
   public getSettings(): Observable<NotificationSettingsDto> {

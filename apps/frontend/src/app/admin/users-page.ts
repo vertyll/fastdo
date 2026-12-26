@@ -55,8 +55,8 @@ export class UsersPage {
   protected readonly paging = pageQuery();
 
   protected readonly resource = rxResource({
-    params: () => ({ page: this.paging.page() - 1, size: this.paging.size(), find: this.find().trim() }),
-    stream: ({ params }) => this.api.getUsers(params.page, params.size, params.find || undefined),
+    params: () => ({ offset: this.paging.offset(), limit: this.paging.size(), find: this.find().trim() }),
+    stream: ({ params }) => this.api.getUsers(params.offset, params.limit, params.find || undefined),
   });
   private readonly page = latest(this.resource);
   protected readonly users = computed(() => this.page()?.items);

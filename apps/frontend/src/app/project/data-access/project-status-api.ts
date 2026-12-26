@@ -7,7 +7,7 @@ export type StatusPayload = {
   color: string;
   stage: StatusStageEnum;
   translations: Translation[];
-  isActive?: boolean;
+  is_active?: boolean;
 };
 
 @Injectable({
@@ -39,6 +39,6 @@ export class ProjectStatusApi extends HttpApi {
 
   /** Puts all the statuses of the project in an order, which is that of the columns of its board. */
   public reorder(projectId: string, statusIds: string[]): Observable<void> {
-    return this.http.put<void>(`${this.path(projectId)}/order`, { statusIds });
+    return this.http.put<void>(`${this.path(projectId)}/order`, { status_ids: statusIds });
   }
 }

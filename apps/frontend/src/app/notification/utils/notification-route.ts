@@ -29,7 +29,7 @@ export function answerableInvitations(notifications: readonly NotificationDto[])
       continue;
     }
     const previous = newest.get(notification.subject.id);
-    if (!previous || notification.createdAt > previous.createdAt) {
+    if (!previous || notification.created_at > previous.created_at) {
       newest.set(notification.subject.id, notification);
     }
   }

@@ -8,29 +8,29 @@ import { KeyTexts } from './key-texts';
 const OUTDATED: TranslationValue = {
   language: 'pl',
   text: 'Skasuj konto',
-  defaultText: 'Dezaktywuj konto',
+  default_text: 'Dezaktywuj konto',
   customized: true,
-  overriddenDefault: 'Usuń konto',
-  updatedAt: '2026-01-01T00:00:00Z',
+  overridden_default: 'Usuń konto',
+  updated_at: '2026-01-01T00:00:00Z',
   version: 4,
 };
 const MISSING: TranslationValue = {
   language: 'en',
   text: '',
-  defaultText: '',
+  default_text: '',
   customized: false,
-  overriddenDefault: null,
-  updatedAt: null,
+  overridden_default: null,
+  updated_at: null,
   version: null,
 };
 const ENTRY: TranslationKeyDetails = {
   key: 'interface.account.delete',
-  sourceService: 'translation-service',
+  source_service: 'translation-service',
   description: null,
   locked: false,
   translations: [MISSING, OUTDATED],
-  createdAt: '2026-01-01T00:00:00Z',
-  updatedAt: '2026-01-01T00:00:00Z',
+  created_at: '2026-01-01T00:00:00Z',
+  updated_at: '2026-01-01T00:00:00Z',
 };
 
 describe('KeyTexts', () => {
@@ -59,7 +59,7 @@ describe('KeyTexts', () => {
     const request = sent('pl');
     expect(request.request.method).toBe('PUT');
     expect(request.request.body).toEqual({ text: 'Skasuj konto' });
-    request.flush({ ...OUTDATED, overriddenDefault: null, version: 5 });
+    request.flush({ ...OUTDATED, overridden_default: null, version: 5 });
     await fixture.whenStable();
 
     expect(element().textContent).not.toContain('interface.admin.outdatedHeading');

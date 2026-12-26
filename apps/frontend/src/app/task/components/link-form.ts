@@ -75,13 +75,12 @@ export class LinkForm {
   private readonly searched = debouncedSignal(this.search, REST_MS);
 
   protected readonly tasks = endlessList(
-    page =>
+    offset =>
       this.api.getAllByProjectId(this.data.projectId, {
-        ...(this.searched() && { searchTerm: this.searched() }),
-        sortBy: TaskSortFieldEnum.UPDATED_AT,
-        sortDescending: true,
-        page,
-        size: PART,
+        ...(this.searched() && { q: this.searched() }),
+        sort: `-${TaskSortFieldEnum.UPDATED_AT}`,
+        offset,
+        limit: PART,
       }),
     () => this.searched(),
   );

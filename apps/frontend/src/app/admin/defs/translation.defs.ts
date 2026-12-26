@@ -2,25 +2,25 @@ export type TranslationValue = {
   language: string;
   /** Empty where there is none yet. */
   text: string;
-  defaultText: string;
+  default_text: string;
   /** Whether an administrator has worded it differently from the default. */
   customized: boolean;
   /** The default it was written against, once there is another; it may have been empty. */
-  overriddenDefault: string | null;
-  updatedAt: string | null;
+  overridden_default: string | null;
+  updated_at: string | null;
   version: number | null;
 };
 
 export type TranslationKeyDetails = {
   key: string;
-  sourceService: string;
+  source_service: string;
   description: string | null;
   /** Nobody may reword it: it changes only with the code. */
   locked: boolean;
   /** One for every language the back end serves. */
   translations: TranslationValue[];
-  createdAt: string;
-  updatedAt: string;
+  created_at: string;
+  updated_at: string;
 };
 
 export type ImportResult = {
@@ -43,9 +43,9 @@ export const TRANSLATION_STATUSES = ['MISSING', 'OUTDATED', 'OVERRIDDEN'] as con
 export type TranslationStatus = (typeof TRANSLATION_STATUSES)[number];
 
 export type TranslationSearchParams = {
-  searchTerm?: string;
-  sourceService?: string;
+  q?: string;
+  source_service?: string;
   status?: TranslationStatus;
-  page?: number;
-  size?: number;
+  offset?: number;
+  limit?: number;
 };

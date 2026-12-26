@@ -10,11 +10,11 @@ const FILES = '/files';
 })
 export class FileApi extends HttpApi {
   public requestUpload(payload: RequestUploadPayload): Observable<UploadTicket> {
-    return this.http.post<UploadTicket>(`${this.baseUrl}${FILES}/upload-ticket`, payload);
+    return this.http.post<UploadTicket>(`${this.baseUrl}${FILES}/upload-tickets`, payload);
   }
 
   public confirmUpload(fileId: string): Observable<StoredFile> {
-    return this.http.post<StoredFile>(`${this.baseUrl}${FILES}/${fileId}/confirm`, {});
+    return this.http.put<StoredFile>(`${this.baseUrl}${FILES}/${fileId}/confirmation`, {});
   }
 
   public getFile(fileId: string): Observable<StoredFile> {

@@ -60,8 +60,8 @@
                   </span>
                 </th>
                 <td>{{ (project.type && typeNames().get(project.type.id)) || '-' }}</td>
-                <td>{{ project.memberCount }}</td>
-                <td>{{ project.createdAt | appDate }}</td>
+                <td>{{ project.member_count }}</td>
+                <td>{{ project.created_at | appDate }}</td>
                 <td uiTableCell="actions" uiTableSticky="end">
                   <ui-table-actions>
                     <button

@@ -55,7 +55,7 @@ export class ProjectSaver {
     const saved = forms.map(form => {
       const { id, names, color } = form.getRawValue();
       const known = existing.find(category => category.id === id);
-      const payload = { color, translations: translationsOf(names, known?.translations), isActive: true };
+      const payload = { color, translations: translationsOf(names, known?.translations), is_active: true };
       if (!known) {
         return this.categories.create(projectId, payload);
       }
@@ -73,7 +73,7 @@ export class ProjectSaver {
     const saved = forms.map(form => {
       const { id, names, color, stage } = form.getRawValue();
       const known = existing.find(status => status.id === id);
-      const payload = { color, stage, translations: translationsOf(names, known?.translations), isActive: true };
+      const payload = { color, stage, translations: translationsOf(names, known?.translations), is_active: true };
       if (!known) {
         return this.statuses.create(projectId, payload).pipe(map(status => status.id));
       }
@@ -93,15 +93,22 @@ export class ProjectSaver {
 }
 
 function payloadOf(form: ProjectForm): CreateProjectPayload {
-  const { name, description, typeId, estimationUnit, hiddenWorkLogEnabled, workLogDescriptionRequired, iconFileId } =
-    form.getRawValue();
+  const {
+    name,
+    description,
+    typeId,
+    estimation_unit,
+    hidden_work_log_enabled,
+    work_log_description_required,
+    iconFileId,
+  } = form.getRawValue();
   return {
     name: name.trim(),
     description: description.trim() || null,
     type: referenceTo(typeId),
-    estimationUnit,
-    hiddenWorkLogEnabled,
-    workLogDescriptionRequired,
+    estimation_unit,
+    hidden_work_log_enabled,
+    work_log_description_required,
     // Left out, the picture stays as it is.
     ...(form.controls.iconFileId.dirty && { icon: referenceTo(iconFileId) }),
   };

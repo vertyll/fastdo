@@ -33,10 +33,10 @@ const USUAL_DAYS = 14;
 
 /** Refuses an end before the start; days written as ISO 8601 are in the order of their texts. */
 export function daysInOrder(
-  form: AbstractControl<{ startsOn: string | null; endsOn: string | null }>,
+  form: AbstractControl<{ starts_on: string | null; ends_on: string | null }>,
 ): ValidationErrors | null {
-  const { startsOn, endsOn } = form.value;
-  return startsOn && endsOn && endsOn < startsOn ? { order: 'interface.sprint.endsBeforeStart' } : null;
+  const { starts_on, ends_on } = form.value;
+  return starts_on && ends_on && ends_on < starts_on ? { order: 'interface.sprint.endsBeforeStart' } : null;
 }
 
 @Component({
@@ -65,7 +65,7 @@ export class SprintForm {
   protected readonly saving = signal(false);
   protected readonly words = wordsOf(this.data);
 
-  private readonly firstDay = this.data.sprint?.startsOn ?? (this.data.starts ? today() : null);
+  private readonly firstDay = this.data.sprint?.starts_on ?? (this.data.starts ? today() : null);
   private readonly needed = this.data.starts ? [Validators.required] : [];
 
   protected readonly form = new FormGroup(
@@ -75,9 +75,9 @@ export class SprintForm {
         validators: [Validators.required, Validators.maxLength(255)],
       }),
       goal: new FormControl(this.data.sprint?.goal ?? '', { nonNullable: true }),
-      startsOn: new FormControl<string | null>(this.firstDay, this.needed),
-      endsOn: new FormControl<string | null>(
-        this.data.sprint?.endsOn ?? (this.data.starts && this.firstDay ? addDays(this.firstDay, USUAL_DAYS) : null),
+      starts_on: new FormControl<string | null>(this.firstDay, this.needed),
+      ends_on: new FormControl<string | null>(
+        this.data.sprint?.ends_on ?? (this.data.starts && this.firstDay ? addDays(this.firstDay, USUAL_DAYS) : null),
         this.needed,
       ),
     },
@@ -108,7 +108,7 @@ export class SprintForm {
       return this.api.create(projectId, payload);
     }
     return starts
-      ? this.api.start(sprint, payload.startsOn ?? '', payload.endsOn ?? '')
+      ? this.api.start(sprint, payload.starts_on ?? '', payload.ends_on ?? '')
       : this.api.update(sprint, payload);
   }
 }

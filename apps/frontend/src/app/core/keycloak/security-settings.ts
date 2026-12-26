@@ -1,8 +1,8 @@
 /** The reader's second factor, and the credential Keycloak's `delete_credential` removes to turn it off. */
 export type SecuritySettings = {
-  twoFactor: {
+  two_factor: {
     enabled: boolean;
     factors: string[];
-    credentialId: string | null;
+    credential_id: string | null;
   };
 };

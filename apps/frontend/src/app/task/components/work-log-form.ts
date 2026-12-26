@@ -71,7 +71,7 @@ export class WorkLogForm {
       nonNullable: true,
       validators: [Validators.required, durationValidator],
     }),
-    workedOn: new FormControl<string | null>(this.data.entry?.workedOn ?? this.today, Validators.required),
+    worked_on: new FormControl<string | null>(this.data.entry?.worked_on ?? this.today, Validators.required),
     description: new FormControl(this.data.entry?.description ?? '', {
       nonNullable: true,
       validators: [Validators.maxLength(MOST_DESCRIPTION), ...(this.data.rules.descriptionRequired ? [notBlank] : [])],
@@ -84,10 +84,10 @@ export class WorkLogForm {
       showInvalid(this.form, this.host);
       return;
     }
-    const { minutes, workedOn, description, hidden } = this.form.getRawValue();
+    const { minutes, worked_on, description, hidden } = this.form.getRawValue();
     const payload: WorkLogPayload = {
       minutes: parseDuration(minutes) ?? 0,
-      workedOn: workedOn ?? this.today,
+      worked_on: worked_on ?? this.today,
       description: description.trim() || null,
       hidden,
     };

@@ -10,8 +10,7 @@ export interface ApiListResponse<T> {
 
 export type PaginationMeta = {
   total: number;
-  page: number;
-  pageSize: number;
-  totalPages: number;
-  hasMore: boolean;
+  /** How many entries come before those here. */
+  offset: number;
+  limit: number;
 };

@@ -90,7 +90,7 @@ export class NotificationBell {
   }
 
   protected markAsRead(notification: NotificationDto): void {
-    if (!notification.isRead) {
+    if (!notification.is_read) {
       this.state.markAsRead(notification.id).subscribe();
     }
   }

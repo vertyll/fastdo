@@ -1,6 +1,6 @@
 # Calling the VEDS API
 
-Five conventions decide whether a new call works.
+Six conventions decide whether a new call works.
 
 ## A success is the payload
 
@@ -10,6 +10,16 @@ There is no envelope. `GET /projects` answers with the list, not with `{ data: [
 `GET /auth/session` is the one worth remembering: nobody being signed in is an answer, not a refusal, so it is `204`
 rather than `401`. A `401` there would be indistinguishable from the gateway being unreachable, and the application
 would sign the person out over a network blip.
+
+## A list comes in parts
+
+A list that grows takes `offset` and `limit`, 100 at the most, and answers `items` with a `pagination` of `total`,
+`offset` and `limit`. `pageQuery` turns the page in the address into an offset, `endlessList` asks for what follows the
+entries it has, and `wholeList` puts the parts together where a page needs all at once, such as the board. `sort` takes
+the names of fields, with `-` before one to go from the last to the first.
+
+Fields and parameters are in `snake_case`, and the types in `defs/` name them as the API does, so nothing is translated
+between the two. The controls of a form carry the same names, which is how a refusal finds its field.
 
 ## A refusal is an RFC 9457 problem document
 

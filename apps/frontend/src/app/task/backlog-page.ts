@@ -40,6 +40,7 @@ import { SprintDialogs } from './sprint-dialogs';
 import { groupTasks, NONE, placeTask, taskAfter, TaskGroup } from './utils/board';
 import { estimatesOf } from './utils/estimates';
 import { taskFilters } from './utils/task-filters';
+import { wholeList } from '../shared/utils/whole-list';
 import { referenceTo } from '../shared/utils/object-reference';
 
 const MOST_TASKS = 500;
@@ -101,9 +102,9 @@ export class BacklogPage {
         switchMap(all => {
           const sprints = openSprints(all);
           return forkJoin([
-            ...sprints.map(sprint => this.load(projectId, { sprintId: sprint.id })),
+            ...sprints.map(sprint => this.load(projectId, { sprint_id: sprint.id })),
             // What was finished without a sprint is no longer ahead.
-            this.load(projectId, { unplanned: true, completedSince: new Date().toISOString() }),
+            this.load(projectId, { unplanned: true, completed_since: new Date().toISOString() }),
           ]).pipe(map(lists => ({ sprints, tasks: lists.flat() })));
         }),
       ),
@@ -229,15 +230,9 @@ export class BacklogPage {
   }
 
   private load(projectId: string, narrowed: GetAllTasksSearchParams): Observable<TaskListItem[]> {
-    return this.tasksApi
-      .getAllByProjectId(projectId, {
-        ...narrowed,
-        sortBy: TaskSortFieldEnum.RANK,
-        sortDescending: false,
-        page: 0,
-        size: MOST_TASKS,
-      })
-      .pipe(map(({ items }) => items));
+    return wholeList(MOST_TASKS, (offset, limit) =>
+      this.tasksApi.getAllByProjectId(projectId, { ...narrowed, sort: TaskSortFieldEnum.RANK, offset, limit }),
+    ).pipe(map(({ items }) => items));
   }
 }
 

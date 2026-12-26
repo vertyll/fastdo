@@ -18,7 +18,7 @@
   />
 </ui-filter-bar>
 @if (loaded(); as report) {
-  <ui-table-bar [countText]="'interface.time.total' | translate: { time: report.totalMinutes | duration }" />
+  <ui-table-bar [countText]="'interface.time.total' | translate: { time: report.total_minutes | duration }" />
   @if (report.entries.items.length) {
     <ui-loading [active]="resource.isLoading()">
       <div class="charts">
@@ -36,7 +36,7 @@
           <ul>
             @for (item of byPerson(); track item.person.id) {
               <li>
-                <span>{{ item.person.displayName }}</span><strong>{{ item.minutes | duration }}</strong>
+                <span>{{ item.person.display_name }}</span><strong>{{ item.minutes | duration }}</strong>
               </li>
             }
           </ul>
@@ -56,8 +56,8 @@
           <tbody>
             @for (item of report.entries.items; track item.entry.id) {
               <tr>
-                <td class="day">{{ item.entry.workedOn | appDate }}</td>
-                <td>{{ item.entry.author.displayName }}</td>
+                <td class="day">{{ item.entry.worked_on | appDate }}</td>
+                <td>{{ item.entry.author.display_name }}</td>
                 <td>
                   <a [routerLink]="['/projects', space.projectId(), 'tasks', item.task.id]"
                     >#{{ item.task.number }} {{ item.task.name }}</a

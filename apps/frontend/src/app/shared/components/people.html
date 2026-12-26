@@ -1,7 +1,7 @@
 @if (people().length) {
   <span class="people" role="img" [attr.aria-label]="names()" [uiTooltip]="names()">
     @for (person of shown(); track person.id) {
-      <app-avatar [name]="person.displayName" [fileId]="person.avatar?.id ?? null" />
+      <app-avatar [name]="person.display_name" [fileId]="person.avatar?.id ?? null" />
     }
     @if (more() > 0) {
       <span class="more">+{{ more() }}</span>

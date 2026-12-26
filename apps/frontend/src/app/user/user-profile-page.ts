@@ -25,9 +25,9 @@ import { User } from './defs/user.defs';
 import { referenceTo } from '../shared/utils/object-reference';
 
 type ProfileForm = FormGroup<{
-  firstName: FormControl<string>;
-  lastName: FormControl<string>;
-  phoneNumber: FormControl<string>;
+  first_name: FormControl<string>;
+  last_name: FormControl<string>;
+  phone_number: FormControl<string>;
   address: FormControl<string>;
   avatarFileId: FormControl<string | null>;
 }>;
@@ -81,13 +81,13 @@ export class UserProfilePage {
       showInvalid(form, this.host);
       return;
     }
-    const { firstName, lastName, phoneNumber, address, avatarFileId } = form.getRawValue();
+    const { first_name, last_name, phone_number, address, avatarFileId } = form.getRawValue();
     this.saving.set(true);
     this.users
       .updateProfile({
-        firstName: firstName.trim(),
-        lastName: lastName.trim(),
-        phoneNumber: phoneNumber.trim() || null,
+        first_name: first_name.trim(),
+        last_name: last_name.trim(),
+        phone_number: phone_number.trim() || null,
         address: address.trim() || null,
         // Left out, the picture stays as it is.
         ...(form.controls.avatarFileId.dirty && { avatar: referenceTo(avatarFileId) }),
@@ -102,9 +102,9 @@ export class UserProfilePage {
 
 function profileForm(user: User): ProfileForm {
   return new FormGroup({
-    firstName: new FormControl(user.firstName, { nonNullable: true, validators: Validators.required }),
-    lastName: new FormControl(user.lastName, { nonNullable: true, validators: Validators.required }),
-    phoneNumber: new FormControl(user.phoneNumber ?? '', { nonNullable: true }),
+    first_name: new FormControl(user.first_name, { nonNullable: true, validators: Validators.required }),
+    last_name: new FormControl(user.last_name, { nonNullable: true, validators: Validators.required }),
+    phone_number: new FormControl(user.phone_number ?? '', { nonNullable: true }),
     address: new FormControl(user.address ?? '', { nonNullable: true }),
     avatarFileId: new FormControl(user.avatar?.id ?? null),
   });

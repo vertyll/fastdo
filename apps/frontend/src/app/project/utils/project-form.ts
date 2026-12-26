@@ -22,9 +22,9 @@ export type ProjectForm = FormGroup<{
   name: FormControl<string>;
   description: FormControl<string>;
   typeId: FormControl<string>;
-  estimationUnit: FormControl<EstimationUnitEnum>;
-  hiddenWorkLogEnabled: FormControl<boolean>;
-  workLogDescriptionRequired: FormControl<boolean>;
+  estimation_unit: FormControl<EstimationUnitEnum>;
+  hidden_work_log_enabled: FormControl<boolean>;
+  work_log_description_required: FormControl<boolean>;
   iconFileId: FormControl<string | null>;
   statuses: FormArray<StatusForm>;
   categories: FormArray<LabelForm>;
@@ -39,9 +39,13 @@ export function projectForm(draft?: ProjectDraft): ProjectForm {
       validators: Validators.maxLength(MOST_DESCRIPTION),
     }),
     typeId: new FormControl(project?.type?.id ?? '', { nonNullable: true }),
-    estimationUnit: new FormControl(project?.estimationUnit ?? EstimationUnitEnum.STORY_POINTS, { nonNullable: true }),
-    hiddenWorkLogEnabled: new FormControl(project?.hiddenWorkLogEnabled ?? false, { nonNullable: true }),
-    workLogDescriptionRequired: new FormControl(project?.workLogDescriptionRequired ?? false, { nonNullable: true }),
+    estimation_unit: new FormControl(project?.estimation_unit ?? EstimationUnitEnum.STORY_POINTS, {
+      nonNullable: true,
+    }),
+    hidden_work_log_enabled: new FormControl(project?.hidden_work_log_enabled ?? false, { nonNullable: true }),
+    work_log_description_required: new FormControl(project?.work_log_description_required ?? false, {
+      nonNullable: true,
+    }),
     iconFileId: new FormControl(project?.icon?.id ?? null),
     statuses: new FormArray(
       statuses.map(({ id, translations, color, stage }) =>

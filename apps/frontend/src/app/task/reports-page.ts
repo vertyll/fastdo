@@ -75,22 +75,22 @@ export class ReportsPage {
     return [
       { key: 'interface.reports.completed', value: `${summary.completed} / ${summary.total}` },
       ...(this.space.inPoints()
-        ? [{ key: 'interface.reports.points', value: `${summary.completedPoints} / ${summary.totalPoints}` }]
+        ? [{ key: 'interface.reports.points', value: `${summary.completed_points} / ${summary.total_points}` }]
         : []),
       { key: 'interface.reports.overdue', value: String(summary.overdue) },
       {
         key: 'interface.reports.time',
         value:
-          !this.space.inPoints() && summary.estimateMinutes
-            ? `${formatDuration(summary.workedMinutes)} / ${formatDuration(summary.estimateMinutes)}`
-            : formatDuration(summary.workedMinutes),
+          !this.space.inPoints() && summary.estimate_minutes
+            ? `${formatDuration(summary.worked_minutes)} / ${formatDuration(summary.estimate_minutes)}`
+            : formatDuration(summary.worked_minutes),
       },
     ];
   });
 
   protected readonly statusShares = computed(() =>
     shares(
-      (this.summary()?.byStatus ?? []).map(({ status, tasks }) => ({
+      (this.summary()?.by_status ?? []).map(({ status, tasks }) => ({
         name: status?.name ?? this.text('interface.project.noStatus'),
         value: tasks,
       })),
@@ -99,7 +99,7 @@ export class ReportsPage {
   );
 
   protected readonly typeShares = computed(() =>
-    Object.entries(this.summary()?.byType ?? {}).map(([type, tasks]) => ({
+    Object.entries(this.summary()?.by_type ?? {}).map(([type, tasks]) => ({
       name: this.text(`interface.task.types.${type}`),
       value: tasks ?? 0,
     })),
@@ -108,7 +108,7 @@ export class ReportsPage {
   protected readonly weeks = computed(() => {
     const weeks = this.summary()?.weeks ?? [];
     return {
-      names: weeks.map(({ startsOn }) => this.day(startsOn)),
+      names: weeks.map(({ starts_on }) => this.day(starts_on)),
       series: [
         { name: this.text('interface.reports.created'), values: weeks.map(({ created }) => created) },
         { name: this.text('interface.reports.finished'), values: weeks.map(({ completed }) => completed) },
@@ -117,15 +117,15 @@ export class ReportsPage {
   });
 
   protected readonly people = computed(() => {
-    const people = [...(this.summary()?.byAssignee ?? [])]
-      .sort((one, other) => other.openTasks - one.openTasks)
+    const people = [...(this.summary()?.by_assignee ?? [])]
+      .sort((one, other) => other.open_tasks - one.open_tasks)
       .slice(0, MOST_PEOPLE);
     return {
-      names: people.map(({ user }) => user?.displayName ?? this.text('interface.task.nobody')),
+      names: people.map(({ user }) => user?.display_name ?? this.text('interface.task.nobody')),
       series: [
-        { name: this.text('interface.reports.openTasks'), values: people.map(({ openTasks }) => openTasks) },
+        { name: this.text('interface.reports.openTasks'), values: people.map(({ open_tasks }) => open_tasks) },
         ...(this.space.inPoints()
-          ? [{ name: this.text('interface.reports.openPoints'), values: people.map(({ openPoints }) => openPoints) }]
+          ? [{ name: this.text('interface.reports.openPoints'), values: people.map(({ open_points }) => open_points) }]
           : []),
       ],
     };
@@ -146,7 +146,7 @@ export class ReportsPage {
   protected readonly started = computed(() =>
     (this.loaded()?.sprints ?? [])
       .filter(({ state }) => state !== SprintStateEnum.PLANNED)
-      .sort((one, other) => (other.startsOn ?? '').localeCompare(one.startsOn ?? '')),
+      .sort((one, other) => (other.starts_on ?? '').localeCompare(one.starts_on ?? '')),
   );
   protected readonly sprintOptions = computed(() => this.started().map(({ id, name }) => ({ value: id, label: name })));
   private readonly sprintId = linkedSignal(() => this.started()[0]?.id ?? '');
@@ -164,19 +164,19 @@ export class ReportsPage {
     if (!burndown) {
       return undefined;
     }
-    const { days, totalPoints, totalTasks } = burndown;
-    const inPoints = this.space.inPoints() && totalPoints > 0;
+    const { days, total_points, total_tasks } = burndown;
+    const inPoints = this.space.inPoints() && total_points > 0;
     return {
       inPoints,
       names: days.map(({ date }) => this.day(date)),
       series: [
         {
           name: this.text('interface.reports.left'),
-          values: days.map(day => (inPoints ? day.remainingPoints : day.remainingTasks)),
+          values: days.map(day => (inPoints ? day.remaining_points : day.remaining_tasks)),
         },
         {
           name: this.text('interface.reports.ideal'),
-          values: idealLine(inPoints ? totalPoints : totalTasks, days.length),
+          values: idealLine(inPoints ? total_points : total_tasks, days.length),
         },
       ],
     };

@@ -11,12 +11,12 @@
       @for (person of faces(); track person.id) {
         <button
           type="button"
-          [attr.aria-label]="person.displayName"
+          [attr.aria-label]="person.display_name"
           [attr.aria-pressed]="chosen.assignees().includes(person.id)"
-          [uiTooltip]="person.displayName"
+          [uiTooltip]="person.display_name"
           (click)="toggle(person.id)"
         >
-          <app-avatar [name]="person.displayName" [fileId]="person.avatar?.id ?? null" />
+          <app-avatar [name]="person.display_name" [fileId]="person.avatar?.id ?? null" />
         </button>
       }
     </div>

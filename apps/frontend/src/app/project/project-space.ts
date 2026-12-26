@@ -31,13 +31,13 @@ export class ProjectSpace {
 
   public readonly project = computed(() => this.details()?.project);
   /** What the tasks are estimated in. */
-  public readonly unit = computed(() => this.project()?.estimationUnit ?? EstimationUnitEnum.STORY_POINTS);
+  public readonly unit = computed(() => this.project()?.estimation_unit ?? EstimationUnitEnum.STORY_POINTS);
   public readonly inPoints = computed(() => this.unit() === EstimationUnitEnum.STORY_POINTS);
 
   /** What the project says about time written down on its tasks. */
   public readonly workLogRules = computed<WorkLogRules>(() => ({
-    hiddenEnabled: this.project()?.hiddenWorkLogEnabled ?? false,
-    descriptionRequired: this.project()?.workLogDescriptionRequired ?? false,
+    hiddenEnabled: this.project()?.hidden_work_log_enabled ?? false,
+    descriptionRequired: this.project()?.work_log_description_required ?? false,
   }));
 
   public readonly members = computed(() => this.details()?.members ?? []);
@@ -45,7 +45,7 @@ export class ProjectSpace {
   public readonly people = computed<readonly UiOption[]>(() =>
     this.members().map(({ user }) => ({
       value: user.id,
-      label: user.displayName || user.email,
+      label: user.display_name || user.email,
       description: user.email,
     })),
   );

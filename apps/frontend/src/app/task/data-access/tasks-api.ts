@@ -32,7 +32,7 @@ export class TasksApi extends HttpApi {
     projectId: string,
     searchParams: GetAllTasksSearchParams,
   ): Observable<ApiPaginatedResponse<TaskListItem>> {
-    return this.http.get<ApiPaginatedResponse<TaskListItem>>(`${this.baseUrl}${TASKS}/project/${projectId}`, {
+    return this.http.get<ApiPaginatedResponse<TaskListItem>>(`${this.baseUrl}/projects/${projectId}/tasks`, {
       params: { ...searchParams },
     });
   }
@@ -42,7 +42,7 @@ export class TasksApi extends HttpApi {
   }
 
   public add(projectId: string, payload: CreateTaskPayload): Observable<Task> {
-    return this.http.post<Task>(`${this.baseUrl}${TASKS}/project/${projectId}`, payload);
+    return this.http.post<Task>(`${this.baseUrl}/projects/${projectId}/tasks`, payload);
   }
 
   public update(taskId: string, payload: UpdateTaskPayload, version: number | null): Observable<Task> {
@@ -55,8 +55,8 @@ export class TasksApi extends HttpApi {
     return this.http.delete<void>(`${this.baseUrl}${TASKS}/${taskId}`, { headers: this.ifMatch(version) });
   }
 
-  public batchDelete(taskIds: string[]): Observable<number> {
-    return this.http.post<number>(`${this.baseUrl}${TASKS}/batch-delete`, { taskIds });
+  public deleteAll(taskIds: string[]): Observable<void> {
+    return this.http.post<void>(`${this.baseUrl}${TASKS}/archivals`, { task_ids: taskIds });
   }
 
   public createComment(taskId: string, payload: CommentPayload): Observable<TaskComment> {
@@ -64,23 +64,23 @@ export class TasksApi extends HttpApi {
   }
 
   public updateComment(commentId: string, payload: CommentPayload, version: number | null): Observable<TaskComment> {
-    return this.http.put<TaskComment>(`${this.baseUrl}${TASKS}/comments/${commentId}`, payload, {
+    return this.http.put<TaskComment>(`${this.baseUrl}/task-comments/${commentId}`, payload, {
       headers: this.ifMatch(version),
     });
   }
 
   public getWorkLog(
     taskId: string,
-    page: number,
-    size: number,
+    offset: number,
+    limit: number,
     visibility: WorkLogVisibility,
   ): Observable<WorkLogPage> {
-    const params = new HttpParams().set('page', page).set('size', size).set('visibility', visibility);
-    return this.http.get<WorkLogPage>(`${this.baseUrl}${TASKS}/${taskId}/worklog`, { params });
+    const params = new HttpParams().set('offset', offset).set('limit', limit).set('visibility', visibility);
+    return this.http.get<WorkLogPage>(`${this.baseUrl}${TASKS}/${taskId}/work-log-entries`, { params });
   }
 
   public logWork(taskId: string, payload: WorkLogPayload): Observable<WorkLogEntry> {
-    return this.http.post<WorkLogEntry>(`${this.baseUrl}${TASKS}/${taskId}/worklog`, payload);
+    return this.http.post<WorkLogEntry>(`${this.baseUrl}${TASKS}/${taskId}/work-log-entries`, payload);
   }
 
   public updateWorkLogEntry(
@@ -88,21 +88,21 @@ export class TasksApi extends HttpApi {
     payload: WorkLogPayload,
     version: number | null,
   ): Observable<WorkLogEntry> {
-    return this.http.put<WorkLogEntry>(`${this.baseUrl}${TASKS}/worklog/${entryId}`, payload, {
+    return this.http.put<WorkLogEntry>(`${this.baseUrl}/work-log-entries/${entryId}`, payload, {
       headers: this.ifMatch(version),
     });
   }
 
   public deleteWorkLogEntry(entryId: string): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}${TASKS}/worklog/${entryId}`);
+    return this.http.delete<void>(`${this.baseUrl}/work-log-entries/${entryId}`);
   }
 
   public deleteComment(commentId: string): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}${TASKS}/comments/${commentId}`);
+    return this.http.delete<void>(`${this.baseUrl}/task-comments/${commentId}`);
   }
 
   public changeStatus(taskId: string, statusId: string | null, version: number | null): Observable<Task> {
-    return this.http.patch<Task>(
+    return this.http.put<Task>(
       `${this.baseUrl}${TASKS}/${taskId}/status`,
       { status: referenceTo(statusId) },
       { headers: this.ifMatch(version) },
@@ -123,9 +123,9 @@ export class TasksApi extends HttpApi {
     );
   }
 
-  public getAssignedToMe(page: number, size: number): Observable<ApiPaginatedResponse<AssignedTask>> {
+  public getAssignedToMe(offset: number, limit: number): Observable<ApiPaginatedResponse<AssignedTask>> {
     return this.http.get<ApiPaginatedResponse<AssignedTask>>(`${this.baseUrl}${TASKS}/assigned-to-me`, {
-      params: { page, size },
+      params: { offset, limit },
     });
   }
 
@@ -134,6 +134,6 @@ export class TasksApi extends HttpApi {
   }
 
   public unlink(linkId: string): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}${TASKS}/links/${linkId}`);
+    return this.http.delete<void>(`${this.baseUrl}/task-links/${linkId}`);
   }
 }

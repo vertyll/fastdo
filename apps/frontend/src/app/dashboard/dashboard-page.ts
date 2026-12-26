@@ -68,16 +68,15 @@ export class DashboardPage {
   protected readonly tones = PRIORITY_TONES;
 
   protected readonly tasks = endlessList(
-    page => this.tasksApi.getAssignedToMe(page, PART),
+    offset => this.tasksApi.getAssignedToMe(offset, PART),
     () => this.language.current(),
   );
-  protected readonly projects = endlessList(page =>
+  protected readonly projects = endlessList(offset =>
     this.projectsApi.getAll({
-      onlyActive: true,
-      sortBy: ProjectSortFieldEnum.UPDATED_AT,
-      sortDescending: true,
-      page,
-      size: PART,
+      only_active: true,
+      sort: `-${ProjectSortFieldEnum.UPDATED_AT}`,
+      offset,
+      limit: PART,
     }),
   );
 
@@ -102,8 +101,8 @@ export class DashboardPage {
     });
   }
 
-  protected overdue({ dueDate, task }: AssignedTask): boolean {
-    return isOverdue(dueDate, task.completed, today());
+  protected overdue({ due_date, task }: AssignedTask): boolean {
+    return isOverdue(due_date, task.completed, today());
   }
 
   protected answer({ id, project }: ProjectInvitation, accept: boolean): void {

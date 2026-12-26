@@ -101,11 +101,11 @@ export class TranslationsPage {
 
   protected readonly resource = rxResource({
     params: () => ({
-      searchTerm: this.find().trim() || undefined,
-      sourceService: this.service().trim() || undefined,
+      q: this.find().trim() || undefined,
+      source_service: this.service().trim() || undefined,
       status: statusOf(this.show()),
-      page: this.paging.page() - 1,
-      size: this.paging.size(),
+      offset: this.paging.offset(),
+      limit: this.paging.size(),
     }),
     stream: ({ params }) => this.api.searchKeys(params),
   });

@@ -28,8 +28,8 @@ export class FileImageSource extends ImageSource {
       expiresAt: Infinity,
       url$: this.fileApi.requestDownload(fileId).pipe(
         map(ticket => {
-          address.expiresAt = Date.parse(ticket.expiresAt);
-          return ticket.downloadUrl;
+          address.expiresAt = Date.parse(ticket.expires_at);
+          return ticket.download_url;
         }),
         catchError((error: unknown) => {
           this.known.delete(fileId);

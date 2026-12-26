@@ -85,6 +85,6 @@ export function fitsFilters(task: TaskListItem, chosen: ChosenFilters): boolean 
       chosen.categories,
       task.categories.map(({ id }) => id),
     ) &&
-    (!chosen.overdue || isOverdue(task.dueDate, task.completedAt !== null, today()))
+    (!chosen.overdue || isOverdue(task.due_date, task.completed_at !== null, today()))
   );
 }

@@ -93,7 +93,7 @@
               (changed)="resource.reload()"
             />
             @if (page.assignees.length === 1) {
-              {{ page.assignees[0].displayName }}
+              {{ page.assignees[0].display_name }}
             } @else if (!page.assignees.length) {
               <span class="muted">-</span>
             }
@@ -103,8 +103,8 @@
       <div>
         <dt>{{ 'interface.task.dueDate' | translate }}</dt>
         <dd [class.overdue]="overdue()">
-          @if (task.dueDate) {
-            {{ task.dueDate | appDate }}
+          @if (task.due_date) {
+            {{ task.due_date | appDate }}
             @if (overdue()) {
               <span class="note">{{ 'interface.task.overdue' | translate }}</span>
             }
@@ -116,9 +116,9 @@
       <div>
         <dt>{{ 'interface.task.time' | translate }}</dt>
         <dd>
-          {{ task.workedMinutes | duration }}
-          @if (!space.inPoints() && task.estimateMinutes) {
-            <span class="muted">/ {{ task.estimateMinutes | duration }}</span>
+          {{ task.worked_minutes | duration }}
+          @if (!space.inPoints() && task.estimate_minutes) {
+            <span class="muted">/ {{ task.estimate_minutes | duration }}</span>
             <ui-progress-bar [label]="'interface.task.estimateUsed' | translate" [value]="used()" />
           }
         </dd>
@@ -127,10 +127,10 @@
         <div>
           <dt>{{ 'interface.task.storyPoints' | translate }}</dt>
           <dd>
-            @if (task.storyPoints === null) {
+            @if (task.story_points === null) {
               <span class="muted">-</span>
             } @else {
-              {{ task.storyPoints }}
+              {{ task.story_points }}
             }
           </dd>
         </div>
@@ -202,15 +202,15 @@
     </ui-tab>
   </ui-tabs>
   <p class="history">
-    @if (page.createdBy; as author) {
+    @if (page.created_by; as author) {
       <span>{{
         'interface.task.createdByOn'
-          | translate: { person: author.displayName, moment: (task.createdAt | appDate: 'moment') }
+          | translate: { person: author.display_name, moment: (task.created_at | appDate: 'moment') }
       }}</span>
     }
-    <span>{{ 'interface.task.changedOn' | translate: { moment: (task.updatedAt | appDate: 'moment') } }}</span>
-    @if (task.completedAt) {
-      <span>{{ 'interface.task.completedOn' | translate: { moment: (task.completedAt | appDate: 'moment') } }}</span>
+    <span>{{ 'interface.task.changedOn' | translate: { moment: (task.updated_at | appDate: 'moment') } }}</span>
+    @if (task.completed_at) {
+      <span>{{ 'interface.task.completedOn' | translate: { moment: (task.completed_at | appDate: 'moment') } }}</span>
     }
   </p>
 } @else if (resource.error()) {

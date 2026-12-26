@@ -1,7 +1,7 @@
 export type RoleScope = 'GLOBAL' | 'PROJECT';
 
 export interface Role {
-  id: number;
+  id: string;
   name: string;
   description: string | null;
   permissions: string[];
@@ -12,12 +12,12 @@ export interface Role {
 }
 
 export interface Permission {
-  id: number;
+  id: string;
   name: string;
   module: string;
   scope: RoleScope;
   description: string | null;
-  grantedByRoles: string[];
+  granted_by_roles: string[];
 }
 
 export interface PermissionModule {
@@ -38,10 +38,10 @@ export interface UpdateRolePayload {
 }
 
 export interface AdminUser {
-  id: number;
+  id: string;
   email: string;
-  firstName: string | null;
-  lastName: string | null;
+  first_name: string | null;
+  last_name: string | null;
   roles: string[];
   version: number | null;
 }

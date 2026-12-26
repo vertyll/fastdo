@@ -82,21 +82,24 @@
           <ui-select formControlName="sprintId" [options]="sprints()" />
         </ui-field>
         @if (space.inPoints()) {
-          <ui-field [label]="'interface.task.storyPoints' | translate" [error]="form.controls.storyPoints | fieldError">
-            <input uiInput type="number" min="0" inputmode="numeric" formControlName="storyPoints" />
+          <ui-field
+            [label]="'interface.task.storyPoints' | translate"
+            [error]="form.controls.story_points | fieldError"
+          >
+            <input uiInput type="number" min="0" inputmode="numeric" formControlName="story_points" />
           </ui-field>
         } @else {
           <ui-field
             [label]="'interface.task.estimate' | translate"
             [hint]="'interface.workLog.durationHint' | translate"
-            [error]="form.controls.estimateMinutes | fieldError"
+            [error]="form.controls.estimate_minutes | fieldError"
           >
-            <input uiInput autocomplete="off" formControlName="estimateMinutes" />
+            <input uiInput autocomplete="off" formControlName="estimate_minutes" />
           </ui-field>
         }
-        <ui-field [label]="'interface.task.dueDate' | translate" [error]="form.controls.dueDate | fieldError">
+        <ui-field [label]="'interface.task.dueDate' | translate" [error]="form.controls.due_date | fieldError">
           <ui-date-picker
-            formControlName="dueDate"
+            formControlName="due_date"
             [clearLabel]="'interface.calendar.clear' | translate"
             [placeholder]="'interface.calendar.choose' | translate"
           />

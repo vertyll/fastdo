@@ -27,7 +27,7 @@ export class StoredFiles {
   /** Opens a file in a new tab, through an address that works for a short time. */
   public open(fileId: string): void {
     this.api.requestDownload(fileId).subscribe({
-      next: ({ downloadUrl }) => window.open(downloadUrl, '_blank', 'noopener'),
+      next: ({ download_url }) => window.open(download_url, '_blank', 'noopener'),
       error: () => {},
     });
   }

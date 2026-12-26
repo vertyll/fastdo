@@ -20,7 +20,7 @@ export class InvitationAnswers {
 
   public answer(invitationId: string, projectId: string | null, accept: boolean): Observable<void> {
     this._answering.set(invitationId);
-    const answer$ = accept ? this.api.acceptInvitation({ invitationId }) : this.api.rejectInvitation({ invitationId });
+    const answer$ = accept ? this.api.acceptInvitation(invitationId) : this.api.rejectInvitation(invitationId);
     return answer$.pipe(
       tap(() => {
         this.messages.success(

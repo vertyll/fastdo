@@ -44,7 +44,7 @@ import { Messages } from '../shared/services/messages';
 import { refreshable } from '../shared/services/page-refresh';
 import { latest } from '../shared/utils/latest';
 import { customOrder } from '../shared/utils/custom-order';
-import { keepFilters, keepWithinPages, pageQuery, sortQuery } from '../shared/utils/list-query';
+import { formatSort, keepFilters, keepWithinPages, pageQuery, sortQuery } from '../shared/utils/list-query';
 import { TaskAssignees } from './components/task-assignees';
 import { TaskType } from './components/task-type';
 import { ProjectPlans } from './data-access/project-plan';
@@ -224,18 +224,17 @@ export class TaskListPage {
         projectId: this.space.projectId(),
         language: this.language.current(),
         search: {
-          ...(this.find() && { searchTerm: this.find() }),
-          ...(this.status() && { statusId: this.status() }),
+          ...(this.find() && { q: this.find() }),
+          ...(this.status() && { status_id: this.status() }),
           ...(this.type() && { type: this.type() as TaskTypeEnum }),
           ...(this.priority() && { priority: this.priority() as TaskPriorityEnum }),
-          ...(this.assignee() && { assigneeId: this.assignee() }),
-          ...(this.category() && { categoryId: this.category() }),
-          ...(this.epic() && { epicId: this.epic() }),
-          ...(this.sprint() && { sprintId: this.sprint() }),
-          sortBy: sort ? SORT_FIELDS[sort.column] : TaskSortFieldEnum.CREATED_AT,
-          sortDescending: sort ? sort.direction === 'descending' : true,
-          page: this.paging.page() - 1,
-          size: this.paging.size(),
+          ...(this.assignee() && { assignee_id: this.assignee() }),
+          ...(this.category() && { category_id: this.category() }),
+          ...(this.epic() && { epic_id: this.epic() }),
+          ...(this.sprint() && { sprint_id: this.sprint() }),
+          sort: sort ? formatSort({ ...sort, column: SORT_FIELDS[sort.column] }) : `-${TaskSortFieldEnum.CREATED_AT}`,
+          offset: this.paging.offset(),
+          limit: this.paging.size(),
         },
       };
     },
@@ -252,7 +251,7 @@ export class TaskListPage {
     keepFilters('tasks');
     keepWithinPages(
       this.paging,
-      computed(() => this.page()?.pagination.totalPages ?? 0),
+      computed(() => this.page()?.pagination.total ?? 0),
     );
   }
 
@@ -267,7 +266,7 @@ export class TaskListPage {
   }
 
   protected overdue(task: TaskListItem): boolean {
-    return isOverdue(task.dueDate, task.completedAt !== null, today());
+    return isOverdue(task.due_date, task.completed_at !== null, today());
   }
 
   protected estimate(task: TaskListItem): number | null {
@@ -297,7 +296,7 @@ export class TaskListPage {
         count: ids.length,
       })
     ) {
-      this.api.batchDelete(ids).subscribe({ next: count => this.afterDeletion(count), error: () => {} });
+      this.api.deleteAll(ids).subscribe({ next: () => this.afterDeletion(ids.length), error: () => {} });
     }
   }
 

@@ -15,7 +15,7 @@ export function minutesByDay(
 ): readonly { readonly day: string; readonly minutes: number }[] {
   const minutes = new Map<string, number>();
   for (const entry of worked) {
-    minutes.set(entry.workedOn, (minutes.get(entry.workedOn) ?? 0) + entry.minutes);
+    minutes.set(entry.worked_on, (minutes.get(entry.worked_on) ?? 0) + entry.minutes);
   }
   const days: string[] = [];
   for (let day = from; day <= to && days.length <= MOST_DAYS; day = addDays(day, 1)) {

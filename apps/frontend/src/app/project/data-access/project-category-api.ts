@@ -6,7 +6,7 @@ import { ProjectCategoryDraft, Translation } from '../defs/project.defs';
 export type CategoryPayload = {
   color: string;
   translations: Translation[];
-  isActive?: boolean;
+  is_active?: boolean;
 };
 
 @Injectable({
