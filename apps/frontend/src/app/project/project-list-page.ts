@@ -12,7 +12,15 @@ import { UiLoading } from '@vertyll/ui/loading';
 import { UiMenu, UiMenuItem, UiMenuTrigger } from '@vertyll/ui/menu';
 import { querySignal } from '@vertyll/ui/router';
 import { UiScrollArea } from '@vertyll/ui/scroll-area';
-import { UiTable, UiTableActions, UiTableBar, UiTableCell, UiTableSort, UiTableSticky } from '@vertyll/ui/table';
+import {
+  UiSort,
+  UiTable,
+  UiTableActions,
+  UiTableBar,
+  UiTableCell,
+  UiTableSort,
+  UiTableSticky,
+} from '@vertyll/ui/table';
 import { RowsSkeleton } from '../shared/components/rows-skeleton';
 import { Avatar } from '../shared/components/avatar';
 import { LoadFailed } from '../shared/components/load-failed';
@@ -25,7 +33,7 @@ import { Language } from '../shared/services/language';
 import { Messages } from '../shared/services/messages';
 import { refreshable } from '../shared/services/page-refresh';
 import { latest } from '../shared/utils/latest';
-import { formatSort, keepFilters, keepWithinPages, pageQuery, sortQuery } from '../shared/utils/list-query';
+import { formatSort, keepFilters, pageQuery, sortQuery } from '../shared/utils/list-query';
 import { ProjectTypeApi } from './data-access/project-type-api';
 import { ProjectsApi } from './data-access/projects-api';
 import { ProjectListItem, ProjectSortFieldEnum } from './defs/project.defs';
@@ -82,7 +90,7 @@ export class ProjectListPage {
   protected readonly type = querySignal('type');
   protected readonly owner = querySignal('owner', { isValid: value => value === MINE });
   protected readonly sorting = sortQuery(Object.keys(SORT_FIELDS));
-  protected readonly paging = pageQuery();
+  protected readonly paging = pageQuery(() => this.page());
   protected readonly narrowed = computed(() => [this.find(), this.type(), this.owner()].some(Boolean));
 
   private readonly types = rxResource({
@@ -108,8 +116,7 @@ export class ProjectListPage {
         only_active: true,
         ...(this.owner() && { owned_only: true }),
         sort: sort ? formatSort({ ...sort, column: SORT_FIELDS[sort.column] }) : `-${ProjectSortFieldEnum.UPDATED_AT}`,
-        offset: this.paging.offset(),
-        limit: this.paging.size(),
+        ...this.paging.params(),
       };
     },
     stream: ({ params }) => this.api.getAll(params),
@@ -119,14 +126,16 @@ export class ProjectListPage {
   constructor() {
     refreshable(this.resource);
     keepFilters('projects');
-    keepWithinPages(
-      this.paging,
-      computed(() => this.page()?.pagination.total ?? 0),
-    );
   }
 
   protected choose(filter: { set(value: string): void }, value: string): void {
     filter.set(value);
+    this.paging.set(1);
+  }
+
+  /** Another order starts from the first page. */
+  protected sortBy(sort: UiSort | null): void {
+    this.sorting.set(sort);
     this.paging.set(1);
   }
 

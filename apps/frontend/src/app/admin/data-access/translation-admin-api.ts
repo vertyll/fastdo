@@ -2,7 +2,7 @@ import { HttpContext, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { SHOWN_BY_CALLER } from '../../core/interceptors/error-interceptor';
-import { ApiPaginatedResponse } from '../../shared/defs/api-response.defs';
+import { ApiPaginatedResponse, PageParams } from '../../shared/defs/api-response.defs';
 import { HttpApi } from '../../shared/services/http-api';
 import {
   ImportResult,
@@ -18,8 +18,11 @@ const ADMIN_TRANSLATIONS = '/admin/translations';
   providedIn: 'root',
 })
 export class TranslationAdminApi extends HttpApi {
-  public searchKeys(search: TranslationSearchParams): Observable<ApiPaginatedResponse<TranslationKeyDetails>> {
-    let params = new HttpParams().set('offset', search.offset ?? 0).set('limit', search.limit ?? 50);
+  public searchKeys(
+    search: TranslationSearchParams,
+    page: PageParams,
+  ): Observable<ApiPaginatedResponse<TranslationKeyDetails>> {
+    let params = new HttpParams({ fromObject: { ...page } });
     if (search.q) {
       params = params.set('q', search.q);
     }

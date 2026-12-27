@@ -76,7 +76,7 @@
         </table>
       </ui-scroll-area>
     </ui-loading>
-    <app-paginator [total]="report.entries.pagination.total" [paging]="paging" />
+    <app-paginator [total]="report.entries.total" [paging]="paging" />
   } @else {
     <ui-empty-state [heading]="'interface.time.none' | translate">{{
       'interface.time.noneHint' | translate

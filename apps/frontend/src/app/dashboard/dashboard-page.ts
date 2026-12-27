@@ -68,14 +68,13 @@ export class DashboardPage {
   protected readonly tones = PRIORITY_TONES;
 
   protected readonly tasks = endlessList(
-    offset => this.tasksApi.getAssignedToMe(offset, PART),
+    () => this.tasksApi.getAssignedToMe(PART),
     () => this.language.current(),
   );
-  protected readonly projects = endlessList(offset =>
+  protected readonly projects = endlessList(() =>
     this.projectsApi.getAll({
       only_active: true,
       sort: `-${ProjectSortFieldEnum.UPDATED_AT}`,
-      offset,
       limit: PART,
     }),
   );

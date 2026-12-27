@@ -52,15 +52,15 @@ export class UsersPage {
 
   protected readonly nameOf = nameOf;
   protected readonly find = querySignal('find', { replaceUrl: true });
-  protected readonly paging = pageQuery();
+  protected readonly paging = pageQuery(() => this.page());
 
   protected readonly resource = rxResource({
-    params: () => ({ offset: this.paging.offset(), limit: this.paging.size(), find: this.find().trim() }),
-    stream: ({ params }) => this.api.getUsers(params.offset, params.limit, params.find || undefined),
+    params: () => ({ page: this.paging.params(), find: this.find().trim() }),
+    stream: ({ params }) => this.api.getUsers(params.page, params.find || undefined),
   });
   private readonly page = latest(this.resource);
   protected readonly users = computed(() => this.page()?.items);
-  protected readonly total = computed(() => this.page()?.pagination.total ?? 0);
+  protected readonly total = computed(() => this.page()?.total ?? 0);
 
   constructor() {
     refreshable(this.resource);

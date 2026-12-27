@@ -1,6 +1,6 @@
 import { DestroyRef, Injectable, computed, effect, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Observable, OperatorFunction, catchError, map, of, tap } from 'rxjs';
+import { Observable, OperatorFunction, catchError, finalize, map, of, tap } from 'rxjs';
 import { AuthStore } from '../../core/auth/auth-store';
 import {
   NotificationDto,
@@ -26,11 +26,18 @@ export class NotificationState {
   private readonly destroyRef = inject(DestroyRef);
 
   private readonly _notifications = signal<NotificationDto[]>([]);
+  /** Leads to the older ones, none once all are loaded. */
+  private readonly older = signal<string | undefined>(undefined);
+  private readonly _loadingOlder = signal(false);
+  private readonly _olderFailed = signal(false);
   private readonly _settings = signal<NotificationSettingsDto | null>(null);
   private readonly _unreadCount = signal<number>(0);
   private readonly _settingsFailed = signal(false);
 
   public readonly notifications = this._notifications.asReadonly();
+  public readonly hasOlder = computed(() => this.older() !== undefined);
+  public readonly loadingOlder = this._loadingOlder.asReadonly();
+  public readonly olderFailed = this._olderFailed.asReadonly();
   public readonly settings = this._settings.asReadonly();
   public readonly unreadCount = this._unreadCount.asReadonly();
   public readonly settingsFailed = this._settingsFailed.asReadonly();
@@ -78,6 +85,7 @@ export class NotificationState {
     return this.notificationApiService.dismissAll().pipe(
       tap(() => {
         this._notifications.set([]);
+        this.older.set(undefined);
         this._unreadCount.set(0);
       }),
       ignoreFailure(),
@@ -94,6 +102,29 @@ export class NotificationState {
     if (this.authStateService.isLoggedIn()) {
       this.loadNotifications().subscribe();
     }
+  }
+
+  /** Adds the notifications that came before those loaded, or tries again when that failed. */
+  public loadOlder(): void {
+    const link = this.older();
+    if (!link || this._loadingOlder()) {
+      return;
+    }
+    this._loadingOlder.set(true);
+    this._olderFailed.set(false);
+    this.notificationApiService
+      .getLinked(link)
+      .pipe(finalize(() => this._loadingOlder.set(false)))
+      .subscribe({
+        next: page => {
+          // The list may have been loaded anew in the meantime.
+          if (this.older() === link) {
+            this._notifications.update(current => [...current, ...page.items]);
+            this.older.set(page.next);
+          }
+        },
+        error: () => this._olderFailed.set(true),
+      });
   }
 
   public reloadSettings(): void {
@@ -150,6 +181,7 @@ export class NotificationState {
 
   private resetState(): void {
     this._notifications.set([]);
+    this.older.set(undefined);
     this._settings.set(null);
     this._unreadCount.set(0);
   }
@@ -160,9 +192,13 @@ export class NotificationState {
     }
 
     return this.notificationApiService.getNotifications().pipe(
-      map(page => page.items),
-      catchError(() => of([])),
-      tap(notifications => this._notifications.set(notifications)),
+      catchError(() => of({ items: [], next: undefined })),
+      tap(({ items, next }) => {
+        this._notifications.set(items);
+        this.older.set(next);
+        this._olderFailed.set(false);
+      }),
+      map(({ items }) => items),
     );
   }
 

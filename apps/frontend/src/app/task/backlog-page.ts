@@ -40,7 +40,6 @@ import { SprintDialogs } from './sprint-dialogs';
 import { groupTasks, NONE, placeTask, taskAfter, TaskGroup } from './utils/board';
 import { estimatesOf } from './utils/estimates';
 import { taskFilters } from './utils/task-filters';
-import { wholeList } from '../shared/utils/whole-list';
 import { referenceTo } from '../shared/utils/object-reference';
 
 const MOST_TASKS = 500;
@@ -230,9 +229,9 @@ export class BacklogPage {
   }
 
   private load(projectId: string, narrowed: GetAllTasksSearchParams): Observable<TaskListItem[]> {
-    return wholeList(MOST_TASKS, (offset, limit) =>
-      this.tasksApi.getAllByProjectId(projectId, { ...narrowed, sort: TaskSortFieldEnum.RANK, offset, limit }),
-    ).pipe(map(({ items }) => items));
+    return this.tasksApi
+      .getWhole(projectId, { ...narrowed, sort: TaskSortFieldEnum.RANK }, MOST_TASKS)
+      .pipe(map(({ items }) => items));
   }
 }
 

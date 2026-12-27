@@ -29,19 +29,19 @@
   />
 </ui-filter-bar>
 @if (page(); as found) {
-  <ui-table-bar [countText]="'interface.project.found' | translate: { count: found.pagination.total }" />
+  <ui-table-bar [countText]="'interface.project.found' | translate: { count: found.total }" />
   @if (found.items.length) {
     <ui-loading [active]="resource.isLoading()">
       <ui-scroll-area framed [label]="'interface.project.title' | translate">
         <table uiTable striped>
           <thead>
             <tr>
-              <th scope="col" uiTableSort="name" [sort]="sorting.sort()" (sortChange)="sorting.set($event)">
+              <th scope="col" uiTableSort="name" [sort]="sorting.sort()" (sortChange)="sortBy($event)">
                 {{ 'interface.project.name' | translate }}
               </th>
               <th scope="col">{{ 'interface.project.type' | translate }}</th>
               <th scope="col">{{ 'interface.project.members' | translate }}</th>
-              <th scope="col" uiTableSort="created" [sort]="sorting.sort()" (sortChange)="sorting.set($event)">
+              <th scope="col" uiTableSort="created" [sort]="sorting.sort()" (sortChange)="sortBy($event)">
                 {{ 'interface.project.dateCreation' | translate }}
               </th>
               <th scope="col" uiTableCell="actions" uiTableSticky="end">{{ 'interface.basic.actions' | translate }}</th>
@@ -102,7 +102,7 @@
         </table>
       </ui-scroll-area>
     </ui-loading>
-    <app-paginator [total]="found.pagination.total" [paging]="paging" />
+    <app-paginator [total]="found.total" [paging]="paging" />
   } @else {
     <ui-empty-state [heading]="(narrowed() ? 'interface.project.noneFits' : 'interface.project.none') | translate">
       {{ (narrowed() ? 'interface.filters.changeHint' : 'interface.project.noneHint') | translate }}

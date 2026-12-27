@@ -47,7 +47,7 @@
   />
 </ui-filter-bar>
 @if (page(); as found) {
-  <ui-table-bar [countText]="'interface.admin.found' | translate: { count: found.pagination.total }">
+  <ui-table-bar [countText]="'interface.admin.found' | translate: { count: found.total }">
     <button
       uiButton
       iconOnly
@@ -178,7 +178,7 @@
         </table>
       </ui-scroll-area>
     </ui-loading>
-    <app-paginator [total]="found.pagination.total" [paging]="paging" />
+    <app-paginator [total]="found.total" [paging]="paging" />
   } @else {
     <ui-empty-state [heading]="'interface.admin.noKeys' | translate">{{
       'interface.filters.changeHint' | translate

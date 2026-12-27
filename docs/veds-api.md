@@ -13,9 +13,11 @@ would sign the person out over a network blip.
 
 ## A list comes in parts
 
-A list that grows takes `offset` and `limit`, 100 at the most, and answers `items` with a `pagination` of `total`,
-`offset` and `limit`. `pageQuery` turns the page in the address into an offset, `endlessList` asks for what follows the
-entries it has, and `wholeList` puts the parts together where a page needs all at once, such as the board. `sort` takes
+A list that grows takes `limit`, 100 at the most, and answers `items` with the `total` and the addresses of the pages
+one can go to: `first`, `prev`, `next` and `last`. `pageQuery` keeps in the address of a table's page the cursor its
+link carries, `endlessList` follows `next` as a person comes to the end of the list, and `wholeList` follows it to the
+end where a page needs all at once, such as the board. A cursor holds only for the filters and the order it was given
+with, so changing them starts from the first page. `sort` takes
 the names of fields, with `-` before one to go from the last to the first.
 
 Fields and parameters are in `snake_case`, and the types in `defs/` name them as the API does, so nothing is translated

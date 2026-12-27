@@ -1,8 +1,9 @@
 import { HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { ApiPaginatedResponse } from '../../shared/defs/api-response.defs';
+import { ApiPaginatedResponse, PageParams } from '../../shared/defs/api-response.defs';
 import { HttpApi } from '../../shared/services/http-api';
+import { MOST_AT_ONCE, WholeList, wholeList } from '../../shared/utils/whole-list';
 import {
   AssignedTask,
   CommentPayload,
@@ -37,6 +38,17 @@ export class TasksApi extends HttpApi {
     });
   }
 
+  /** As many of the tasks as a page needs at once, up to the most it is told. */
+  public getWhole(
+    projectId: string,
+    searchParams: Omit<GetAllTasksSearchParams, 'limit' | 'cursor'>,
+    most: number,
+  ): Observable<WholeList<TaskListItem>> {
+    return wholeList(most, this.getAllByProjectId(projectId, { ...searchParams, limit: MOST_AT_ONCE }), link =>
+      this.http.get<ApiPaginatedResponse<TaskListItem>>(link),
+    );
+  }
+
   public getOne(taskId: string): Observable<TaskDetails> {
     return this.http.get<TaskDetails>(`${this.baseUrl}${TASKS}/${taskId}`);
   }
@@ -69,13 +81,8 @@ export class TasksApi extends HttpApi {
     });
   }
 
-  public getWorkLog(
-    taskId: string,
-    offset: number,
-    limit: number,
-    visibility: WorkLogVisibility,
-  ): Observable<WorkLogPage> {
-    const params = new HttpParams().set('offset', offset).set('limit', limit).set('visibility', visibility);
+  public getWorkLog(taskId: string, page: PageParams, visibility: WorkLogVisibility): Observable<WorkLogPage> {
+    const params = new HttpParams({ fromObject: { ...page, visibility } });
     return this.http.get<WorkLogPage>(`${this.baseUrl}${TASKS}/${taskId}/work-log-entries`, { params });
   }
 
@@ -123,9 +130,9 @@ export class TasksApi extends HttpApi {
     );
   }
 
-  public getAssignedToMe(offset: number, limit: number): Observable<ApiPaginatedResponse<AssignedTask>> {
+  public getAssignedToMe(limit: number): Observable<ApiPaginatedResponse<AssignedTask>> {
     return this.http.get<ApiPaginatedResponse<AssignedTask>>(`${this.baseUrl}${TASKS}/assigned-to-me`, {
-      params: { offset, limit },
+      params: { limit },
     });
   }
 

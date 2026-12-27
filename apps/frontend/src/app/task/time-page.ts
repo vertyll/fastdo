@@ -68,7 +68,7 @@ export class TimePage {
   private readonly from = querySignal('from', { isValid: value => DAY.test(value) });
   private readonly to = querySignal('to', { isValid: value => DAY.test(value) });
   protected readonly author = querySignal('person');
-  protected readonly paging = pageQuery();
+  protected readonly paging = pageQuery(() => this.loaded()?.entries);
   protected readonly today = today();
 
   /** The last two weeks, unless other days were chosen. */
@@ -85,8 +85,7 @@ export class TimePage {
         from: this.range().start,
         to: this.range().end,
         ...(this.author() && { author_id: this.author() }),
-        offset: this.paging.offset(),
-        limit: this.paging.size(),
+        ...this.paging.params(),
       },
     }),
     stream: ({ params }) => this.api.getWorkLog(params.projectId, params.search),

@@ -24,7 +24,7 @@ import { Confirmations } from '../shared/services/confirmations';
 import { Messages } from '../shared/services/messages';
 import { refreshable } from '../shared/services/page-refresh';
 import { latest } from '../shared/utils/latest';
-import { keepWithinPages, pageQuery } from '../shared/utils/list-query';
+import { wholeListPaging } from '../shared/utils/list-query';
 import { RoleForm, RoleFormData } from './components/role-form';
 import { RoleAdminApi } from './data-access/role-admin-api';
 import { Role, RoleScope } from './defs/role.defs';
@@ -97,7 +97,7 @@ export class RolesPage {
   });
 
   protected readonly mostPermissions = MOST_PERMISSIONS;
-  protected readonly paging = pageQuery();
+  protected readonly paging = wholeListPaging(() => this.roles().length);
   /** There are few roles and they come all at once, so the pages are cut here. */
   protected readonly shown = computed(() => {
     const start = (this.paging.page() - 1) * this.paging.size();
@@ -106,10 +106,6 @@ export class RolesPage {
 
   constructor() {
     refreshable(this.resource);
-    keepWithinPages(
-      this.paging,
-      computed(() => Math.ceil(this.roles().length / this.paging.size())),
-    );
   }
 
   /** What a role is for: one that comes with FastDo has the key of a translation there. */

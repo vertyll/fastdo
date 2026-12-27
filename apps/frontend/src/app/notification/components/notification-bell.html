@@ -95,6 +95,16 @@
       } @empty {
         <li class="none">{{ 'interface.notifications.noNotifications' | translate }}</li>
       }
+      @if (state.hasOlder()) {
+        <li class="older">
+          <ui-load-more
+            hasMore
+            [loading]="state.loadingOlder()"
+            [error]="state.olderFailed() ? ('interface.errors.loadHeading' | translate) : undefined"
+            (loadMore)="state.loadOlder()"
+          />
+        </li>
+      }
     </ul>
     <a uiButton appearance="text" routerLink="/notification-settings" (click)="open.set(false)">
       {{ 'interface.notifications.settings' | translate }}

@@ -19,7 +19,7 @@
   }
 </ui-filter-bar>
 @if (page(); as found) {
-  <ui-table-bar [countText]="'interface.task.found' | translate: { count: found.pagination.total }">
+  <ui-table-bar [countText]="'interface.task.found' | translate: { count: found.total }">
     <button
       uiButton
       iconOnly
@@ -77,7 +77,7 @@
               }
               @for (column of columns(); track column.id) {
                 @if (sortable(column.id)) {
-                  <th scope="col" [uiTableSort]="column.id" [sort]="sorting.sort()" (sortChange)="sorting.set($event)">
+                  <th scope="col" [uiTableSort]="column.id" [sort]="sorting.sort()" (sortChange)="sortBy($event)">
                     {{ column.label }}
                   </th>
                 } @else if (column.number) {
@@ -200,7 +200,7 @@
         </table>
       </ui-scroll-area>
     </ui-loading>
-    <app-paginator [total]="found.pagination.total" [paging]="paging" />
+    <app-paginator [total]="found.total" [paging]="paging" />
   } @else {
     <ui-empty-state [heading]="(narrowed() ? 'interface.task.noneFits' : 'interface.task.none') | translate">
       {{ (narrowed() ? 'interface.filters.changeHint' : 'interface.task.noneHint') | translate }}

@@ -1,4 +1,3 @@
-import { HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { ApiPaginatedResponse } from '../../shared/defs/api-response.defs';
@@ -16,9 +15,13 @@ const NOTIFICATIONS = '/notifications';
   providedIn: 'root',
 })
 export class NotificationApi extends HttpApi {
-  public getNotifications(offset = 0, limit = 20): Observable<ApiPaginatedResponse<NotificationDto>> {
-    const params = new HttpParams().set('offset', offset).set('limit', limit);
-    return this.http.get<ApiPaginatedResponse<NotificationDto>>(`${this.baseUrl}${NOTIFICATIONS}`, { params });
+  public getNotifications(): Observable<ApiPaginatedResponse<NotificationDto>> {
+    return this.http.get<ApiPaginatedResponse<NotificationDto>>(`${this.baseUrl}${NOTIFICATIONS}`);
+  }
+
+  /** The page a link of another one leads to. */
+  public getLinked(link: string): Observable<ApiPaginatedResponse<NotificationDto>> {
+    return this.http.get<ApiPaginatedResponse<NotificationDto>>(link);
   }
 
   public getUnreadCount(): Observable<number> {

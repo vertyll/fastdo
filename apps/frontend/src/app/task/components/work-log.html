@@ -56,11 +56,13 @@
       >
     }
   </ui-list>
-  @if (pages() > 1) {
+  @if (paging.count() > 1) {
     <ui-pagination
-      [(page)]="page"
-      [pageCount]="pages()"
+      [page]="paging.page()"
+      [pageCount]="paging.count()"
+      [pageText]="pageText"
       [label]="'interface.paginator.paginatorAriaLabel' | translate"
+      (pageChange)="paging.set($event)"
     />
   }
 } @else if (resource.error()) {

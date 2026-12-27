@@ -204,7 +204,7 @@ export type GetAllTasksSearchParams = {
   only_active?: boolean;
   /** The fields to sort by, separated by commas; `-` before one goes from the last to the first. */
   sort?: string;
-  offset?: number;
+  cursor?: string;
   limit?: number;
 };
 

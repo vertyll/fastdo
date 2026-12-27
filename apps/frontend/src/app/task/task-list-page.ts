@@ -16,6 +16,7 @@ import { querySignal } from '@vertyll/ui/router';
 import { UiScrollArea } from '@vertyll/ui/scroll-area';
 import {
   rowSelection,
+  UiSort,
   UiTable,
   UiTableActions,
   UiTableBar,
@@ -44,7 +45,7 @@ import { Messages } from '../shared/services/messages';
 import { refreshable } from '../shared/services/page-refresh';
 import { latest } from '../shared/utils/latest';
 import { customOrder } from '../shared/utils/custom-order';
-import { formatSort, keepFilters, keepWithinPages, pageQuery, sortQuery } from '../shared/utils/list-query';
+import { formatSort, keepFilters, pageQuery, sortQuery } from '../shared/utils/list-query';
 import { TaskAssignees } from './components/task-assignees';
 import { TaskType } from './components/task-type';
 import { ProjectPlans } from './data-access/project-plan';
@@ -142,7 +143,7 @@ export class TaskListPage {
   protected readonly epic = querySignal('epic');
   protected readonly sprint = querySignal('sprint');
   protected readonly sorting = sortQuery(Object.keys(SORT_FIELDS));
-  protected readonly paging = pageQuery();
+  protected readonly paging = pageQuery(() => this.page());
 
   private readonly narrowings = [
     this.find,
@@ -233,8 +234,7 @@ export class TaskListPage {
           ...(this.epic() && { epic_id: this.epic() }),
           ...(this.sprint() && { sprint_id: this.sprint() }),
           sort: sort ? formatSort({ ...sort, column: SORT_FIELDS[sort.column] }) : `-${TaskSortFieldEnum.CREATED_AT}`,
-          offset: this.paging.offset(),
-          limit: this.paging.size(),
+          ...this.paging.params(),
         },
       };
     },
@@ -249,15 +249,17 @@ export class TaskListPage {
   constructor() {
     refreshable(this.resource);
     keepFilters('tasks');
-    keepWithinPages(
-      this.paging,
-      computed(() => this.page()?.pagination.total ?? 0),
-    );
   }
 
   /** Narrows the list by one filter, and goes back to its first page. */
   protected choose(filter: { set(value: string): void }, value: string): void {
     filter.set(value);
+    this.paging.set(1);
+  }
+
+  /** Another order starts from the first page. */
+  protected sortBy(sort: UiSort | null): void {
+    this.sorting.set(sort);
     this.paging.set(1);
   }
 

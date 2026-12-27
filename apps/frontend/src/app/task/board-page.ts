@@ -40,7 +40,6 @@ import { SprintDialogs } from './sprint-dialogs';
 import { groupTasks, NONE, placeTask, taskAfter, TaskGroup } from './utils/board';
 import { estimatesOf } from './utils/estimates';
 import { taskFilters } from './utils/task-filters';
-import { wholeList } from '../shared/utils/whole-list';
 import { referenceTo } from '../shared/utils/object-reference';
 
 /** How long a finished task stays on a board without a sprint. */
@@ -108,9 +107,9 @@ export class BoardPage {
           const shown = sprint
             ? { sprint_id: sprint.id }
             : { unplanned: true, completed_since: `${addDays(today(), -DONE_SHOWN_FOR_DAYS)}T00:00:00Z` };
-          return wholeList(MOST_TASKS, (offset, limit) =>
-            this.tasksApi.getAllByProjectId(projectId, { ...shown, sort: TaskSortFieldEnum.RANK, offset, limit }),
-          ).pipe(map(({ items, cut }) => ({ sprint, sprints, items, cut })));
+          return this.tasksApi
+            .getWhole(projectId, { ...shown, sort: TaskSortFieldEnum.RANK }, MOST_TASKS)
+            .pipe(map(({ items, cut }) => ({ sprint, sprints, items, cut })));
         }),
       ),
   });

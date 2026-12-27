@@ -52,6 +52,11 @@ li {
   text-decoration: underline;
 }
 
+.older {
+  padding: 0;
+  border: 0;
+}
+
 .none {
   padding-block: 1.5rem;
   color: var(--ui-color-text-muted);

@@ -5,6 +5,7 @@ import { heroBell, heroEllipsisVertical, heroEnvelopeOpen, heroTrash } from '@ng
 import { TranslatePipe } from '@ngx-translate/core';
 import { UiButton } from '@vertyll/ui/button';
 import { UiDialogs } from '@vertyll/ui/dialog';
+import { UiLoadMore } from '@vertyll/ui/load-more';
 import { UiMenu, UiMenuItem, UiMenuTrigger } from '@vertyll/ui/menu';
 import { UiNotification } from '@vertyll/ui/notification';
 import { UiRelativeTimePipe } from '@vertyll/ui/pipes';
@@ -31,6 +32,7 @@ const MOST_COUNTED = 99;
     RouterLink,
     TranslatePipe,
     UiButton,
+    UiLoadMore,
     UiMenu,
     UiMenuItem,
     UiMenuTrigger,
@@ -47,7 +49,7 @@ const MOST_COUNTED = 99;
   styleUrl: './notification-bell.css',
 })
 export class NotificationBell {
-  private readonly state = inject(NotificationState);
+  protected readonly state = inject(NotificationState);
   private readonly invitations = inject(InvitationAnswers);
   private readonly router = inject(Router);
   private readonly dialogs = inject(UiDialogs);

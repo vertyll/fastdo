@@ -94,20 +94,21 @@ export class TranslationsPage {
   protected readonly find = querySignal('find', { replaceUrl: true });
   protected readonly service = querySignal('service', { replaceUrl: true });
   protected readonly show = querySignal('show', { isValid: value => statusOf(value) !== undefined });
-  protected readonly paging = pageQuery();
+  protected readonly paging = pageQuery(() => this.page());
   protected readonly showOptions = computed(() =>
     TRANSLATION_STATUSES.map(value => ({ value, label: this.translate.instant(STATUS_LABELS[value]) })),
   );
 
   protected readonly resource = rxResource({
     params: () => ({
-      q: this.find().trim() || undefined,
-      source_service: this.service().trim() || undefined,
-      status: statusOf(this.show()),
-      offset: this.paging.offset(),
-      limit: this.paging.size(),
+      search: {
+        q: this.find().trim() || undefined,
+        source_service: this.service().trim() || undefined,
+        status: statusOf(this.show()),
+      },
+      page: this.paging.params(),
     }),
-    stream: ({ params }) => this.api.searchKeys(params),
+    stream: ({ params }) => this.api.searchKeys(params.search, params.page),
   });
   protected readonly page = latest(this.resource);
   private readonly keys = computed(() => this.page()?.items ?? []);

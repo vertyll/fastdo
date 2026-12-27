@@ -1,4 +1,4 @@
-import { PaginationMeta } from '../../shared/defs/api-response.defs';
+import { ApiPaginatedResponse } from '../../shared/defs/api-response.defs';
 import { TaskPriorityEnum } from '../../shared/enums/task-priority.enum';
 import { TaskTypeEnum } from '../../shared/enums/task-type.enum';
 import { TaskReference, TaskStatusView, TaskUserView, WorkLogEntry } from './task.defs';
@@ -29,7 +29,7 @@ export type ProjectSummary = {
 };
 
 export type ProjectWorkLog = {
-  entries: { items: { task: TaskReference; entry: WorkLogEntry }[]; pagination: PaginationMeta };
+  entries: ApiPaginatedResponse<{ task: TaskReference; entry: WorkLogEntry }>;
   total_minutes: number;
   days: { author: TaskUserView; worked_on: string; minutes: number }[];
 };
@@ -38,6 +38,6 @@ export type ProjectWorkLogParams = {
   from: string;
   to: string;
   author_id?: string;
-  offset: number;
-  limit: number;
+  limit?: number;
+  cursor?: string;
 };

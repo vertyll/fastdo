@@ -1,8 +1,8 @@
-import { Component, computed, inject, input, linkedSignal, output, signal } from '@angular/core';
+import { Component, inject, input, linkedSignal, output, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
 import { heroEllipsisVertical } from '@ng-icons/heroicons/outline';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { UiBadge } from '@vertyll/ui/badge';
 import { UiButton } from '@vertyll/ui/button';
 import { UiList, UiListItem } from '@vertyll/ui/list';
@@ -15,6 +15,7 @@ import { AppDatePipe } from '../../shared/pipes/app-date-pipe';
 import { DurationPipe } from '../../shared/pipes/duration-pipe';
 import { Confirmations } from '../../shared/services/confirmations';
 import { latest } from '../../shared/utils/latest';
+import { cursorPages, FIRST_PAGE, PagePlace } from '../../shared/utils/list-query';
 import { TasksApi } from '../data-access/tasks-api';
 import { WorkLogRules } from '../../project/defs/project.defs';
 import { WorkLogEntry, WorkLogVisibility } from '../defs/task.defs';
@@ -50,6 +51,7 @@ export class WorkLog {
   private readonly api = inject(TasksApi);
   private readonly dialogs = inject(WorkLogDialogs);
   private readonly confirmations = inject(Confirmations);
+  private readonly translate = inject(TranslateService);
 
   public readonly taskId = input.required<string>();
   public readonly rules = input.required<WorkLogRules>();
@@ -60,22 +62,29 @@ export class WorkLog {
   protected readonly userId = inject(AuthStore).userId;
   protected readonly visibilities: readonly WorkLogVisibility[] = ['ALL', 'VISIBLE', 'HIDDEN'];
   protected readonly visibility = signal<WorkLogVisibility>('ALL');
-  protected readonly page = linkedSignal({
+  private readonly place = linkedSignal<unknown, PagePlace>({
     source: () => ({ taskId: this.taskId(), visibility: this.visibility(), refresh: this.refresh() }),
-    computation: () => 1,
+    computation: () => FIRST_PAGE,
   });
+  protected readonly paging = cursorPages(
+    () => this.log()?.entries,
+    () => PAGE_SIZE,
+    this.place,
+    place => this.place.set(place),
+  );
 
   protected readonly resource = rxResource({
     params: () => ({
       taskId: this.taskId(),
-      offset: (this.page() - 1) * PAGE_SIZE,
+      page: this.paging.params(),
       visibility: this.visibility(),
       refresh: this.refresh(),
     }),
-    stream: ({ params }) => this.api.getWorkLog(params.taskId, params.offset, PAGE_SIZE, params.visibility),
+    stream: ({ params }) => this.api.getWorkLog(params.taskId, params.page, params.visibility),
   });
   protected readonly log = latest(this.resource);
-  protected readonly pages = computed(() => Math.ceil((this.log()?.entries.pagination.total ?? 0) / PAGE_SIZE));
+  protected readonly pageText = (page: number, amountPages: number): string =>
+    this.translate.instant('interface.paginator.pageXOfY', { page, amountPages });
 
   protected async edit(entry: WorkLogEntry): Promise<void> {
     if (await this.dialogs.edit(entry, this.rules())) {

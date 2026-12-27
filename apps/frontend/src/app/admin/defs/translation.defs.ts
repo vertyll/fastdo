@@ -46,6 +46,4 @@ export type TranslationSearchParams = {
   q?: string;
   source_service?: string;
   status?: TranslationStatus;
-  offset?: number;
-  limit?: number;
 };

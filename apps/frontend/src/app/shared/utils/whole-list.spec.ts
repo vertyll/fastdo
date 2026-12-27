@@ -2,37 +2,41 @@ import { Observable, of } from 'rxjs';
 import { ApiPaginatedResponse } from '../defs/api-response.defs';
 import { wholeList } from './whole-list';
 
-function partOf(total: number, offset: number, limit: number): Observable<ApiPaginatedResponse<number>> {
-  const items = Array.from({ length: Math.max(0, Math.min(limit, total - offset)) }, (_, index) => offset + index);
-  return of({ items, pagination: { total, offset, limit } });
+const LIMIT = 100;
+
+function pageOf(total: number, link: string): ApiPaginatedResponse<number> {
+  const start = Number(link);
+  const end = Math.min(total, start + LIMIT);
+  const items = Array.from({ length: end - start }, (_, index) => start + index);
+  return { items, total, self: link, first: '0', next: end < total ? String(end) : undefined, last: '' };
 }
 
 describe('wholeList', () => {
-  it('asks once for a list that fits in one part', () => {
-    const part = vi.fn((offset: number, limit: number) => partOf(3, offset, limit));
+  const load = (most: number, total: number): { seen: ReturnType<typeof vi.fn>; follow: ReturnType<typeof vi.fn> } => {
+    const follow = vi.fn((link: string): Observable<ApiPaginatedResponse<number>> => of(pageOf(total, link)));
     const seen = vi.fn();
-    wholeList(500, part).subscribe(seen);
+    wholeList(most, of(pageOf(total, '0')), follow).subscribe(seen);
+    return { seen, follow };
+  };
 
-    expect(part).toHaveBeenCalledTimes(1);
+  it('asks once for a list that fits on one page', () => {
+    const { seen, follow } = load(500, 3);
+
+    expect(follow).not.toHaveBeenCalled();
     expect(seen).toHaveBeenCalledWith({ items: [0, 1, 2], cut: false });
   });
 
-  it('puts the parts together in their order', () => {
-    const seen = vi.fn();
-    wholeList(500, (offset, limit) => partOf(230, offset, limit)).subscribe(seen);
+  it('follows the links to the end', () => {
+    const { seen, follow } = load(500, 230);
 
+    expect(follow.mock.calls).toEqual([['100'], ['200']]);
     expect(seen).toHaveBeenCalledWith({ items: Array.from({ length: 230 }, (_, index) => index), cut: false });
   });
 
   it('stops at the most it was told, and says so', () => {
-    const part = vi.fn((offset: number, limit: number) => partOf(900, offset, limit));
-    const seen = vi.fn();
-    wholeList(150, part).subscribe(seen);
+    const { seen, follow } = load(150, 900);
 
-    expect(part.mock.calls).toEqual([
-      [0, 100],
-      [100, 50],
-    ]);
+    expect(follow).toHaveBeenCalledTimes(1);
     expect(seen.mock.calls[0][0].items).toHaveLength(150);
     expect(seen.mock.calls[0][0].cut).toBe(true);
   });
