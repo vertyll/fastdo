@@ -21,6 +21,15 @@
   }
 }
 
+ui-table-bar {
+  margin-block-end: 1rem;
+}
+
+.total {
+  color: var(--ui-color-text-muted);
+  font-size: 0.875rem;
+}
+
 ul {
   margin: 0;
   padding: 0;

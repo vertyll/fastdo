@@ -18,7 +18,6 @@
   />
 </ui-filter-bar>
 @if (loaded(); as report) {
-  <ui-table-bar [countText]="'interface.time.total' | translate: { time: report.total_minutes | duration }" />
   @if (report.entries.items.length) {
     <ui-loading [active]="resource.isLoading()">
       <div class="charts">
@@ -42,6 +41,9 @@
           </ul>
         </ui-card>
       </div>
+      <ui-table-bar [countText]="'interface.time.found' | translate: { count: report.entries.total }">
+        <span class="total">{{ 'interface.time.total' | translate: { time: report.total_minutes | duration } }}</span>
+      </ui-table-bar>
       <ui-scroll-area framed [label]="'interface.time.entries' | translate">
         <table uiTable striped>
           <thead>
