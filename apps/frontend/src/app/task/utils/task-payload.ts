@@ -11,7 +11,7 @@ export function payloadOf(task: Task): UpdateTaskPayload {
     epic: task.epic,
     sprint: task.sprint,
     story_points: task.story_points,
-    estimate_minutes: task.estimate_minutes,
+    estimated_duration: task.estimated_duration,
     due_date: task.due_date,
     access_role: task.access_role,
     assignees: task.assignees,

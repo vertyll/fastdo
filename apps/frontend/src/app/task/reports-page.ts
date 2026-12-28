@@ -17,7 +17,7 @@ import { AppDatePipe, formatDate } from '../shared/pipes/app-date-pipe';
 import { EstimatePipe } from './pipes/estimate-pipe';
 import { Language } from '../shared/services/language';
 import { controlOf } from '../shared/utils/control-of';
-import { formatDuration } from '../shared/utils/duration';
+import { formatDuration, minutesOf } from '../shared/utils/duration';
 import { refreshable } from '../shared/services/page-refresh';
 import { latest } from '../shared/utils/latest';
 import { ReportApi } from './data-access/report-api';
@@ -72,6 +72,7 @@ export class ReportsPage {
     if (!summary) {
       return [];
     }
+    const [worked, estimated] = [minutesOf(summary.worked_duration), minutesOf(summary.estimated_duration)];
     return [
       { key: 'interface.reports.completed', value: `${summary.completed} / ${summary.total}` },
       ...(this.space.inPoints()
@@ -81,9 +82,9 @@ export class ReportsPage {
       {
         key: 'interface.reports.time',
         value:
-          !this.space.inPoints() && summary.estimate_minutes
-            ? `${formatDuration(summary.worked_minutes)} / ${formatDuration(summary.estimate_minutes)}`
-            : formatDuration(summary.worked_minutes),
+          !this.space.inPoints() && estimated
+            ? `${formatDuration(worked)} / ${formatDuration(estimated)}`
+            : formatDuration(worked),
       },
     ];
   });
@@ -108,7 +109,7 @@ export class ReportsPage {
   protected readonly weeks = computed(() => {
     const weeks = this.summary()?.weeks ?? [];
     return {
-      names: weeks.map(({ starts_on }) => this.day(starts_on)),
+      names: weeks.map(({ start_date }) => this.day(start_date)),
       series: [
         { name: this.text('interface.reports.created'), values: weeks.map(({ created }) => created) },
         { name: this.text('interface.reports.finished'), values: weeks.map(({ completed }) => completed) },
@@ -146,7 +147,7 @@ export class ReportsPage {
   protected readonly started = computed(() =>
     (this.loaded()?.sprints ?? [])
       .filter(({ state }) => state !== SprintStateEnum.PLANNED)
-      .sort((one, other) => (other.starts_on ?? '').localeCompare(one.starts_on ?? '')),
+      .sort((one, other) => (other.start_date ?? '').localeCompare(one.start_date ?? '')),
   );
   protected readonly sprintOptions = computed(() => this.started().map(({ id, name }) => ({ value: id, label: name })));
   private readonly sprintId = linkedSignal(() => this.started()[0]?.id ?? '');

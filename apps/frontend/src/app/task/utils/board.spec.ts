@@ -18,14 +18,14 @@ function task(id: string, changes: Partial<TaskListItem> = {}): TaskListItem {
     epic: null,
     sprint: null,
     story_points: null,
-    estimate_minutes: null,
+    estimated_duration: null,
     due_date: null,
     status: null,
     categories: [],
     assignees: [],
     completed_at: null,
     comment_count: 0,
-    worked_minutes: 0,
+    worked_duration: 'PT0S',
     created_at: '2026-12-01T00:00:00Z',
     updated_at: '2026-12-01T00:00:00Z',
     version: 0,
@@ -83,7 +83,11 @@ describe('placeTask', () => {
 
 describe('estimatesOf', () => {
   it('counts a task without an estimate as nothing', () => {
-    const tasks = [task('1', { story_points: 3 }), task('2', { estimate_minutes: 90 }), task('3', { story_points: 5 })];
+    const tasks = [
+      task('1', { story_points: 3 }),
+      task('2', { estimated_duration: 'PT1H30M' }),
+      task('3', { story_points: 5 }),
+    ];
 
     expect(estimatesOf(tasks, EstimationUnitEnum.STORY_POINTS)).toBe(8);
     expect(estimatesOf(tasks, EstimationUnitEnum.TIME)).toBe(90);

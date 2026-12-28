@@ -25,7 +25,7 @@ A table scrolls sideways rather than wrap its cells. A cell that holds sentences
 `uiTableCell` of `text`, and wraps:
 
 ```html
-<td>{{ entry.workedOn | appDate }}</td>
+<td>{{ entry.work_date | appDate }}</td>
 <td uiTableCell="text">{{ entry.description }}</td>
 ```
 

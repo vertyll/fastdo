@@ -25,6 +25,7 @@ import { DurationPipe } from '../shared/pipes/duration-pipe';
 import { Confirmations } from '../shared/services/confirmations';
 import { Language } from '../shared/services/language';
 import { Messages } from '../shared/services/messages';
+import { minutesOf } from '../shared/utils/duration';
 import { latest } from '../shared/utils/latest';
 import { EpicTasks } from './components/epic-tasks';
 import { TaskAssignees } from './components/task-assignees';
@@ -110,7 +111,8 @@ export class TaskDetailsPage {
   /** How much of the estimate is used; `null` without one. */
   protected readonly used = computed(() => {
     const task = this.details()?.task;
-    return task?.estimate_minutes ? Math.min((task.worked_minutes / task.estimate_minutes) * 100, 100) : null;
+    const estimated = task?.estimated_duration ? minutesOf(task.estimated_duration) : 0;
+    return task && estimated ? Math.min((minutesOf(task.worked_duration) / estimated) * 100, 100) : null;
   });
 
   /** The status as chosen, before the server has answered. */

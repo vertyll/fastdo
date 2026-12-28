@@ -18,20 +18,20 @@ export type ProjectSummary = {
   overdue: number;
   total_points: number;
   completed_points: number;
-  estimate_minutes: number;
-  worked_minutes: number;
+  estimated_duration: string;
+  worked_duration: string;
   by_status: { status: TaskStatusView | null; tasks: number }[];
   by_priority: Partial<Record<TaskPriorityEnum, number>>;
   by_type: Partial<Record<TaskTypeEnum, number>>;
   by_assignee: { user: TaskUserView | null; open_tasks: number; open_points: number }[];
   epics: EpicProgress[];
-  weeks: { starts_on: string; created: number; completed: number }[];
+  weeks: { start_date: string; created: number; completed: number }[];
 };
 
 export type ProjectWorkLog = {
   entries: ApiPaginatedResponse<{ task: TaskReference; entry: WorkLogEntry }>;
-  total_minutes: number;
-  days: { author: TaskUserView; worked_on: string; minutes: number }[];
+  total_duration: string;
+  days: { author: TaskUserView; work_date: string; duration: string }[];
 };
 
 export type ProjectWorkLogParams = {

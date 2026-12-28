@@ -92,9 +92,9 @@
           <ui-field
             [label]="'interface.task.estimate' | translate"
             [hint]="'interface.workLog.durationHint' | translate"
-            [error]="form.controls.estimate_minutes | fieldError"
+            [error]="form.controls.estimated_duration | fieldError"
           >
-            <input uiInput autocomplete="off" formControlName="estimate_minutes" />
+            <input uiInput autocomplete="off" formControlName="estimated_duration" />
           </ui-field>
         }
         <ui-field [label]="'interface.task.dueDate' | translate" [error]="form.controls.due_date | fieldError">

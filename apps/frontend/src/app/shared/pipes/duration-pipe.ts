@@ -1,10 +1,10 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { formatDuration } from '../utils/duration';
+import { formatDuration, minutesOf } from '../utils/duration';
 
-/** Minutes as hours and minutes, such as `1h 30m`. */
+/** A duration of ISO 8601, or minutes, as hours and minutes, such as `1h 30m`. */
 @Pipe({ name: 'duration' })
 export class DurationPipe implements PipeTransform {
-  public transform(minutes: number): string {
-    return formatDuration(minutes);
+  public transform(duration: string | number): string {
+    return formatDuration(typeof duration === 'string' ? minutesOf(duration) : duration);
   }
 }

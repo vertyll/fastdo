@@ -1,4 +1,5 @@
 import { addDays } from '@vertyll/ui/utilities';
+import { minutesOf } from '../../shared/utils/duration';
 import { ProjectWorkLog } from '../defs/report.defs';
 import { TaskUserView } from '../defs/task.defs';
 
@@ -15,7 +16,7 @@ export function minutesByDay(
 ): readonly { readonly day: string; readonly minutes: number }[] {
   const minutes = new Map<string, number>();
   for (const entry of worked) {
-    minutes.set(entry.worked_on, (minutes.get(entry.worked_on) ?? 0) + entry.minutes);
+    minutes.set(entry.work_date, (minutes.get(entry.work_date) ?? 0) + minutesOf(entry.duration));
   }
   const days: string[] = [];
   for (let day = from; day <= to && days.length <= MOST_DAYS; day = addDays(day, 1)) {
@@ -30,8 +31,8 @@ export function minutesByPerson(
   worked: WorkedDays,
 ): readonly { readonly person: TaskUserView; readonly minutes: number }[] {
   const people = new Map<string, { person: TaskUserView; minutes: number }>();
-  for (const { author, minutes } of worked) {
-    people.set(author.id, { person: author, minutes: (people.get(author.id)?.minutes ?? 0) + minutes });
+  for (const { author, duration } of worked) {
+    people.set(author.id, { person: author, minutes: (people.get(author.id)?.minutes ?? 0) + minutesOf(duration) });
   }
   return [...people.values()].sort((one, other) => other.minutes - one.minutes);
 }

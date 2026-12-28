@@ -1,7 +1,19 @@
 import { AbstractControl, ValidationErrors } from '@angular/forms';
 
 const HOURS_AND_MINUTES = /^(?:(\d+(?:[.,]\d+)?)\s*h)?\s*(?:(\d+)\s*m)?$/i;
+const ISO_DURATION = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:\d+S)?$/;
 const MINUTES_PER_HOUR = 60;
+
+/** The minutes in a duration as the back end writes it, of ISO 8601 and in hours at most, such as `PT1H30M`. */
+export function minutesOf(duration: string): number {
+  const [, hours, minutes] = ISO_DURATION.exec(duration) ?? [];
+  return Number(hours ?? 0) * MINUTES_PER_HOUR + Number(minutes ?? 0);
+}
+
+/** The minutes as the back end takes them, a duration of ISO 8601. */
+export function toDuration(minutes: number): string {
+  return `PT${minutes}M`;
+}
 
 export function parseDuration(input: string): number | null {
   const value = input.trim().toLowerCase();

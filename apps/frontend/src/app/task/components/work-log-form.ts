@@ -20,7 +20,7 @@ import { finalize } from 'rxjs';
 import { WorkLogRules } from '../../project/defs/project.defs';
 import { FieldErrorPipe } from '../../shared/pipes/field-error-pipe';
 import { Messages } from '../../shared/services/messages';
-import { durationValidator, formatDuration, parseDuration } from '../../shared/utils/duration';
+import { durationValidator, formatDuration, minutesOf, parseDuration, toDuration } from '../../shared/utils/duration';
 import { showInvalid, showServerErrors } from '../../shared/utils/form-errors';
 import { TasksApi } from '../data-access/tasks-api';
 import { WorkLogEntry, WorkLogPayload } from '../defs/task.defs';
@@ -67,11 +67,11 @@ export class WorkLogForm {
   protected readonly today = today();
 
   protected readonly form = new FormGroup({
-    minutes: new FormControl(this.data.entry ? formatDuration(this.data.entry.minutes) : '', {
+    duration: new FormControl(this.data.entry ? formatDuration(minutesOf(this.data.entry.duration)) : '', {
       nonNullable: true,
       validators: [Validators.required, durationValidator],
     }),
-    worked_on: new FormControl<string | null>(this.data.entry?.worked_on ?? this.today, Validators.required),
+    work_date: new FormControl<string | null>(this.data.entry?.work_date ?? this.today, Validators.required),
     description: new FormControl(this.data.entry?.description ?? '', {
       nonNullable: true,
       validators: [Validators.maxLength(MOST_DESCRIPTION), ...(this.data.rules.descriptionRequired ? [notBlank] : [])],
@@ -84,10 +84,10 @@ export class WorkLogForm {
       showInvalid(this.form, this.host);
       return;
     }
-    const { minutes, worked_on, description, hidden } = this.form.getRawValue();
+    const { duration, work_date, description, hidden } = this.form.getRawValue();
     const payload: WorkLogPayload = {
-      minutes: parseDuration(minutes) ?? 0,
-      worked_on: worked_on ?? this.today,
+      duration: toDuration(parseDuration(duration) ?? 0),
+      work_date: work_date ?? this.today,
       description: description.trim() || null,
       hidden,
     };

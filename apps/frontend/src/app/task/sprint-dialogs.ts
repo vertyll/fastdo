@@ -58,7 +58,7 @@ export class SprintDialogs {
   public async confirmScope(
     from: Sprint | null,
     to: Sprint | null,
-    task: Pick<TaskListItem, 'name' | 'story_points' | 'estimate_minutes'>,
+    task: Pick<TaskListItem, 'name' | 'story_points' | 'estimated_duration'>,
     unit: EstimationUnitEnum,
   ): Promise<boolean> {
     const running = [from, to].find(sprint => sprint?.state === SprintStateEnum.ACTIVE);

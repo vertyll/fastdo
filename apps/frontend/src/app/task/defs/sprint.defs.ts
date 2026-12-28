@@ -19,8 +19,8 @@ export type Sprint = {
   project: ObjectReference;
   name: string;
   goal: string | null;
-  starts_on: string | null;
-  ends_on: string | null;
+  start_date: string | null;
+  end_date: string | null;
   state: SprintStateEnum;
   /** The story points in the sprint when it started. */
   committed_points: number | null;
@@ -32,8 +32,8 @@ export type Sprint = {
 export type SprintPayload = {
   name: string;
   goal: string | null;
-  starts_on: string | null;
-  ends_on: string | null;
+  start_date: string | null;
+  end_date: string | null;
 };
 
 export type BurndownDay = {

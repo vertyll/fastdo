@@ -4,17 +4,17 @@
       <ui-field
         [label]="'interface.workLog.duration' | translate"
         [hint]="'interface.workLog.durationHint' | translate"
-        [error]="form.controls.minutes | fieldError"
+        [error]="form.controls.duration | fieldError"
       >
-        <input uiInput required autocomplete="off" formControlName="minutes" />
+        <input uiInput required autocomplete="off" formControlName="duration" />
       </ui-field>
       <ui-field
         required
         [label]="'interface.workLog.workedOn' | translate"
-        [error]="form.controls.worked_on | fieldError"
+        [error]="form.controls.work_date | fieldError"
       >
         <ui-date-picker
-          formControlName="worked_on"
+          formControlName="work_date"
           [max]="today"
           [placeholder]="'interface.calendar.choose' | translate"
         />

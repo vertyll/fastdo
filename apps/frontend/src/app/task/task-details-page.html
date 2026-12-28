@@ -116,9 +116,9 @@
       <div>
         <dt>{{ 'interface.task.time' | translate }}</dt>
         <dd>
-          {{ task.worked_minutes | duration }}
-          @if (!space.inPoints() && task.estimate_minutes) {
-            <span class="muted">/ {{ task.estimate_minutes | duration }}</span>
+          {{ task.worked_duration | duration }}
+          @if (!space.inPoints() && task.estimated_duration) {
+            <span class="muted">/ {{ task.estimated_duration | duration }}</span>
             <ui-progress-bar [label]="'interface.task.estimateUsed' | translate" [value]="used()" />
           }
         </dd>

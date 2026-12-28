@@ -23,7 +23,7 @@ export class SprintApi extends HttpApi {
   public start(sprint: Sprint, startsOn: string, endsOn: string): Observable<Sprint> {
     return this.http.put<Sprint>(
       `${this.addressOf(sprint)}/start`,
-      { starts_on: startsOn, ends_on: endsOn },
+      { start_date: startsOn, end_date: endsOn },
       { headers: this.ifMatch(sprint.version) },
     );
   }

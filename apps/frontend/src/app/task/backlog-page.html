@@ -24,8 +24,8 @@
                   · {{ list.estimate | estimate: space.unit() }}
                 }
               </span>
-              @if (list.sprint?.starts_on; as startsOn) {
-                <span>{{ startsOn | appDate }} – {{ list.sprint?.ends_on | appDate }}</span>
+              @if (list.sprint?.start_date; as startsOn) {
+                <span>{{ startsOn | appDate }} – {{ list.sprint?.end_date | appDate }}</span>
               }
               @if (list.sprint?.goal; as goal) {
                 <span>{{ goal }}</span>

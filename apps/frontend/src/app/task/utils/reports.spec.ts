@@ -8,8 +8,8 @@ function sprint(name: string, completedAt: string | null, completedPoints = 0): 
     project: { id: 'p1' },
     name,
     goal: null,
-    starts_on: null,
-    ends_on: null,
+    start_date: null,
+    end_date: null,
     state: completedAt ? SprintStateEnum.COMPLETED : SprintStateEnum.ACTIVE,
     committed_points: 10,
     outcome: completedAt

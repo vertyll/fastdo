@@ -1,5 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { formatDuration, parseDuration } from './duration';
+import { formatDuration, minutesOf, parseDuration, toDuration } from './duration';
+
+describe('minutesOf', () => {
+  it('reads a duration of ISO 8601', () => {
+    expect(minutesOf('PT1H30M')).toBe(90);
+    expect(minutesOf('PT45M')).toBe(45);
+    expect(minutesOf('PT48H')).toBe(2880);
+    expect(minutesOf('PT0S')).toBe(0);
+  });
+
+  it('reads what was written', () => {
+    expect(minutesOf(toDuration(135))).toBe(135);
+  });
+});
 
 describe('parseDuration', () => {
   it('reads a bare number as minutes', () => {

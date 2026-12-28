@@ -42,7 +42,7 @@
         </ui-card>
       </div>
       <ui-table-bar [countText]="'interface.time.found' | translate: { count: report.entries.total }">
-        <span class="total">{{ 'interface.time.total' | translate: { time: report.total_minutes | duration } }}</span>
+        <span class="total">{{ 'interface.time.total' | translate: { time: report.total_duration | duration } }}</span>
       </ui-table-bar>
       <ui-scroll-area framed [label]="'interface.time.entries' | translate">
         <table uiTable striped>
@@ -58,7 +58,7 @@
           <tbody>
             @for (item of report.entries.items; track item.entry.id) {
               <tr>
-                <td class="day">{{ item.entry.worked_on | appDate }}</td>
+                <td class="day">{{ item.entry.work_date | appDate }}</td>
                 <td>{{ item.entry.author.display_name }}</td>
                 <td>
                   <a [routerLink]="['/projects', space.projectId(), 'tasks', item.task.id]"
@@ -71,7 +71,7 @@
                     <ui-badge>{{ 'interface.workLog.hidden' | translate }}</ui-badge>
                   }
                 </td>
-                <td class="day">{{ item.entry.minutes | duration }}</td>
+                <td class="day">{{ item.entry.duration | duration }}</td>
               </tr>
             }
           </tbody>

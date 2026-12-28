@@ -18,10 +18,10 @@
       <ui-field
         [label]="'interface.sprint.startsOn' | translate"
         [required]="data.starts"
-        [error]="form.controls.starts_on | fieldError"
+        [error]="form.controls.start_date | fieldError"
       >
         <ui-date-picker
-          formControlName="starts_on"
+          formControlName="start_date"
           [clearLabel]="data.starts ? undefined : ('interface.calendar.clear' | translate)"
           [placeholder]="'interface.calendar.choose' | translate"
         />
@@ -29,10 +29,10 @@
       <ui-field
         [label]="'interface.sprint.endsOn' | translate"
         [required]="data.starts"
-        [error]="(form.controls.ends_on | fieldError) ?? (form | fieldError)"
+        [error]="(form.controls.end_date | fieldError) ?? (form | fieldError)"
       >
         <ui-date-picker
-          formControlName="ends_on"
+          formControlName="end_date"
           [clearLabel]="data.starts ? undefined : ('interface.calendar.clear' | translate)"
           [placeholder]="'interface.calendar.choose' | translate"
         />

@@ -1,12 +1,16 @@
 import { EstimationUnitEnum } from '../../project/defs/project.defs';
+import { minutesOf } from '../../shared/utils/duration';
 import { TaskListItem } from '../defs/task.defs';
 
-/** How much a task is thought to take, in what its project estimates in; `null` where nobody said. */
+/** How much a task is thought to take, in points or in minutes as its project estimates; `null` where nobody said. */
 export function estimateOf(
-  task: Pick<TaskListItem, 'story_points' | 'estimate_minutes'>,
+  task: Pick<TaskListItem, 'story_points' | 'estimated_duration'>,
   unit: EstimationUnitEnum,
 ): number | null {
-  return unit === EstimationUnitEnum.TIME ? task.estimate_minutes : task.story_points;
+  if (unit === EstimationUnitEnum.STORY_POINTS) {
+    return task.story_points;
+  }
+  return task.estimated_duration === null ? null : minutesOf(task.estimated_duration);
 }
 
 export function estimatesOf(tasks: readonly TaskListItem[], unit: EstimationUnitEnum): number {

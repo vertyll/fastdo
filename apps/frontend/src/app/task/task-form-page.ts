@@ -21,7 +21,7 @@ import { TaskTypeEnum } from '../shared/enums/task-type.enum';
 import { FieldErrorPipe } from '../shared/pipes/field-error-pipe';
 import { Language } from '../shared/services/language';
 import { Messages } from '../shared/services/messages';
-import { durationValidator, formatDuration, parseDuration } from '../shared/utils/duration';
+import { durationValidator, formatDuration, minutesOf, parseDuration, toDuration } from '../shared/utils/duration';
 import { showInvalid, showServerErrors } from '../shared/utils/form-errors';
 import { latest } from '../shared/utils/latest';
 import { ProjectPlans } from './data-access/project-plan';
@@ -112,7 +112,7 @@ export class TaskFormPage {
     epicId: new FormControl(NOTHING, { nonNullable: true }),
     sprintId: new FormControl(NOTHING, { nonNullable: true }),
     story_points: new FormControl<number | null>(null, [Validators.min(0), Validators.max(1000)]),
-    estimate_minutes: new FormControl('', { nonNullable: true, validators: durationValidator }),
+    estimated_duration: new FormControl('', { nonNullable: true, validators: durationValidator }),
     due_date: new FormControl<string | null>(null),
     accessRoleId: new FormControl(NOTHING, { nonNullable: true }),
     attachmentIds: new FormControl<readonly string[]>([], { nonNullable: true }),
@@ -195,13 +195,13 @@ export class TaskFormPage {
   }
 
   /** Asks when the task comes into the sprint that runs, or leaves it. */
-  private agreesToScope({ name, sprint, story_points, estimate_minutes }: UpdateTaskPayload): Promise<boolean> {
+  private agreesToScope({ name, sprint, story_points, estimated_duration }: UpdateTaskPayload): Promise<boolean> {
     const { plan, details } = this.loaded() ?? {};
     const sprintOf = (id: string | null | undefined): Sprint | null => plan?.sprints.find(one => one.id === id) ?? null;
     return this.sprintDialogs.confirmScope(
       sprintOf(details?.task.sprint?.id),
       sprintOf(sprint?.id),
-      { name, story_points: story_points ?? null, estimate_minutes: estimate_minutes ?? null },
+      { name, story_points: story_points ?? null, estimated_duration: estimated_duration ?? null },
       this.space.unit(),
     );
   }
@@ -233,6 +233,7 @@ export class TaskFormPage {
   private payload(): UpdateTaskPayload {
     const { statusId, epicId, sprintId, accessRoleId, assigneeIds, categoryIds, attachmentIds, ...value } =
       this.form.getRawValue();
+    const estimate = parseDuration(value.estimated_duration);
     return {
       ...value,
       name: value.name.trim(),
@@ -241,7 +242,7 @@ export class TaskFormPage {
       epic: referenceTo(epicId),
       sprint: referenceTo(sprintId),
       access_role: referenceTo(accessRoleId),
-      estimate_minutes: parseDuration(value.estimate_minutes),
+      estimated_duration: estimate === null ? null : toDuration(estimate),
       assignees: referencesTo(assigneeIds),
       categories: referencesTo(categoryIds),
       attachments: referencesTo(attachmentIds),
@@ -264,7 +265,7 @@ export class TaskFormPage {
       epicId: task.epic?.id ?? NOTHING,
       sprintId: task.sprint?.id ?? NOTHING,
       story_points: task.story_points,
-      estimate_minutes: task.estimate_minutes ? formatDuration(task.estimate_minutes) : '',
+      estimated_duration: task.estimated_duration ? formatDuration(minutesOf(task.estimated_duration)) : '',
       due_date: task.due_date,
       accessRoleId: task.access_role?.id ?? NOTHING,
       attachmentIds: task.attachments.map(({ id }) => id),

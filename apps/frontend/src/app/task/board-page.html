@@ -1,7 +1,7 @@
 @if (loaded(); as page) {
   <ui-page-header [level]="2" [heading]="sprint()?.name ?? ('interface.board.title' | translate)">
     @if (page.sprint; as running) {
-      {{ running.starts_on | appDate }} – {{ running.ends_on | appDate }}
+      {{ running.start_date | appDate }} – {{ running.end_date | appDate }}
       @if (running.goal) {
         · {{ running.goal }}
       }

@@ -11,7 +11,7 @@ export type TaskPlan = {
   epic: ObjectReference | null;
   sprint: ObjectReference | null;
   story_points: number | null;
-  estimate_minutes: number | null;
+  estimated_duration: string | null;
   due_date: string | null;
 };
 
@@ -31,7 +31,7 @@ export type Task = TaskPlan & {
   name: string;
   description: string | null;
   priority: TaskPriorityEnum;
-  worked_minutes: number;
+  worked_duration: string;
   status: ObjectReference | null;
   categories: ObjectReference[];
   assignees: ObjectReference[];
@@ -77,14 +77,14 @@ export type TaskListItem = {
   epic: TaskReference | null;
   sprint: ObjectReference | null;
   story_points: number | null;
-  estimate_minutes: number | null;
+  estimated_duration: string | null;
   due_date: string | null;
   status: TaskStatusView | null;
   categories: TaskCategoryView[];
   assignees: TaskUserView[];
   completed_at: string | null;
   comment_count: number;
-  worked_minutes: number;
+  worked_duration: string;
   created_at: string;
   updated_at: string;
   version: number | null;
@@ -131,8 +131,9 @@ export type WorkLogEntry = {
   id: string;
   task: ObjectReference;
   author: TaskUserView;
-  minutes: number;
-  worked_on: string;
+  /** Of ISO 8601, such as `PT1H30M`. */
+  duration: string;
+  work_date: string;
   description: string | null;
   hidden: boolean;
   created_at: string;
@@ -141,8 +142,9 @@ export type WorkLogEntry = {
 };
 
 export type WorkLogPayload = {
-  minutes: number;
-  worked_on: string;
+  /** Of ISO 8601, such as `PT1H30M`. */
+  duration: string;
+  work_date: string;
   description: string | null;
   hidden: boolean;
 };
@@ -212,7 +214,7 @@ export type WorkLogVisibility = 'ALL' | 'HIDDEN' | 'VISIBLE';
 
 export type WorkLogPage = {
   entries: ApiPaginatedResponse<WorkLogEntry>;
-  total_minutes: number;
+  total_duration: string;
 };
 
 /** Where a task was put: its status and sprint, and the task it stands before, or `null` at the end. */
