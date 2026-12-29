@@ -3,7 +3,7 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
 import { heroChevronDown, heroClock, heroEllipsisVertical, heroPencil } from '@ng-icons/heroicons/outline';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { UiBreadcrumb, UiBreadcrumbItem } from '@vertyll/ui/breadcrumb';
 import { UiButton } from '@vertyll/ui/button';
 import { UiCard } from '@vertyll/ui/card';
@@ -76,7 +76,6 @@ import { WorkLogDialogs } from './work-log-dialogs';
 export class TaskDetailsPage {
   private readonly api = inject(TasksApi);
   private readonly router = inject(Router);
-  private readonly translate = inject(TranslateService);
   private readonly language = inject(Language);
   private readonly confirmations = inject(Confirmations);
   private readonly messages = inject(Messages);

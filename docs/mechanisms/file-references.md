@@ -10,5 +10,5 @@ ticket for a deleted file is refused with **409**, but a URL handed out earlier 
 
 > [!WARNING]
 >
-> Unknown fields in a request body are ignored rather than rejected. A misspelled field name returns **200** and
-> writes the DTO's default, so a typo looks like a successful no-op. Check the request DTO before inventing a name.
+> A field the API does not know is refused with **400**, a misspelled one included. A request therefore names only what
+> the request DTO has, and a field new to it waits for the release of VEDS that reads it.

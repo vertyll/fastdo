@@ -31,13 +31,13 @@ A table scrolls sideways rather than wrap its cells. A cell that holds sentences
 
 ## A list is kept in the address
 
-Filters, sorting and the page's number are query parameters, read and written by `querySignal` and the helpers in
-`shared/utils/list-query.ts`, so a list can be linked to and the back button undoes a filter. `keepFilters` remembers
-them, and `restoreFilters` on the route opens the list as it was left.
+Filters, sorting and the page, its number and its cursor, are query parameters, read and written by `querySignal` and
+the helpers in `shared/utils/list-query.ts`, so a list can be linked to and the back button undoes a filter.
+`keepFilters` remembers them, and `restoreFilters` on the route opens the list as it was left.
 
 > [!WARNING]
 >
-> The page's number is left out of what is remembered: a list opened on the ninth page looks empty once it is shorter.
+> The page is left out of what is remembered: a list opened on the ninth page looks empty once it is shorter.
 
 ## A long list comes in parts
 
