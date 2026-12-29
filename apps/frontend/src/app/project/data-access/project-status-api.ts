@@ -7,7 +7,10 @@ export type StatusPayload = {
   color: string;
   stage: StatusStageEnum;
   translations: Translation[];
-  is_active?: boolean;
+};
+
+export type UpdateStatusPayload = StatusPayload & {
+  is_active: boolean;
 };
 
 @Injectable({
@@ -25,7 +28,7 @@ export class ProjectStatusApi extends HttpApi {
   public update(
     projectId: string,
     statusId: string,
-    payload: StatusPayload,
+    payload: UpdateStatusPayload,
     version: number | null,
   ): Observable<ProjectStatusDraft> {
     return this.http.put<ProjectStatusDraft>(`${this.path(projectId)}/${statusId}`, payload, {

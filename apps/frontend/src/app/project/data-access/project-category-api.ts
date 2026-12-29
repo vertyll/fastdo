@@ -6,7 +6,10 @@ import { ProjectCategoryDraft, Translation } from '../defs/project.defs';
 export type CategoryPayload = {
   color: string;
   translations: Translation[];
-  is_active?: boolean;
+};
+
+export type UpdateCategoryPayload = CategoryPayload & {
+  is_active: boolean;
 };
 
 @Injectable({
@@ -24,7 +27,7 @@ export class ProjectCategoryApi extends HttpApi {
   public update(
     projectId: string,
     categoryId: string,
-    payload: CategoryPayload,
+    payload: UpdateCategoryPayload,
     version: number | null,
   ): Observable<ProjectCategoryDraft> {
     return this.http.put<ProjectCategoryDraft>(`${this.path(projectId)}/${categoryId}`, payload, {

@@ -55,11 +55,13 @@ export class ProjectSaver {
     const saved = forms.map(form => {
       const { id, names, color } = form.getRawValue();
       const known = existing.find(category => category.id === id);
-      const payload = { color, translations: translationsOf(names, known?.translations), is_active: true };
+      const payload = { color, translations: translationsOf(names, known?.translations) };
       if (!known) {
         return this.categories.create(projectId, payload);
       }
-      return form.dirty ? this.categories.update(projectId, known.id, payload, known.version) : EMPTY;
+      return form.dirty
+        ? this.categories.update(projectId, known.id, { ...payload, is_active: true }, known.version)
+        : EMPTY;
     });
     const removed = missingFrom(forms, existing).map(({ id }) => this.categories.delete(projectId, id));
     return concat(...saved, ...removed);
@@ -73,12 +75,14 @@ export class ProjectSaver {
     const saved = forms.map(form => {
       const { id, names, color, stage } = form.getRawValue();
       const known = existing.find(status => status.id === id);
-      const payload = { color, stage, translations: translationsOf(names, known?.translations), is_active: true };
+      const payload = { color, stage, translations: translationsOf(names, known?.translations) };
       if (!known) {
         return this.statuses.create(projectId, payload).pipe(map(status => status.id));
       }
       return form.dirty
-        ? this.statuses.update(projectId, known.id, payload, known.version).pipe(map(() => known.id))
+        ? this.statuses
+            .update(projectId, known.id, { ...payload, is_active: true }, known.version)
+            .pipe(map(() => known.id))
         : of(known.id);
     });
     const removed = missingFrom(forms, existing).map(({ id }) => this.statuses.delete(projectId, id));
