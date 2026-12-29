@@ -10,11 +10,13 @@ import { UiLoadMore } from '@vertyll/ui/load-more';
 import { UiScrollArea } from '@vertyll/ui/scroll-area';
 import { UiHeading, UiLink } from '@vertyll/ui/typography';
 import { today } from '@vertyll/ui/utilities';
+import { noop } from 'rxjs';
 import { RowsSkeleton } from '../shared/components/rows-skeleton';
 import { NotificationState } from '../notification/data-access/notification-state';
 import { InvitationAnswers } from '../project/data-access/invitation-answers';
 import { ProjectsApi } from '../project/data-access/projects-api';
-import { InvitationStatusEnum, ProjectInvitation, ProjectSortFieldEnum } from '../project/defs/project.defs';
+import { ProjectSortFieldEnum } from '../project/project';
+import { InvitationStatusEnum, ProjectInvitation } from '../project/project-invitation';
 import { Answer } from '../shared/components/answer';
 import { Avatar } from '../shared/components/avatar';
 import { ColorLabel } from '../shared/components/color-label';
@@ -26,7 +28,7 @@ import { refreshable } from '../shared/services/page-refresh';
 import { latest } from '../shared/utils/latest';
 import { TaskType } from '../task/components/task-type';
 import { TasksApi } from '../task/data-access/tasks-api';
-import { AssignedTask } from '../task/defs/task.defs';
+import { AssignedTask } from '../task/task';
 import { isOverdue, PRIORITY_TONES } from '../task/utils/task-looks';
 
 /** How many tasks or projects come at a time. */
@@ -107,6 +109,6 @@ export class DashboardPage {
   protected answer({ id, project }: ProjectInvitation, accept: boolean): void {
     this.answers
       .answer(id, project.id, accept)
-      .subscribe({ next: () => this.notifications.refreshNotifications(), error: () => {} });
+      .subscribe({ next: () => this.notifications.refreshNotifications(), error: noop });
   }
 }

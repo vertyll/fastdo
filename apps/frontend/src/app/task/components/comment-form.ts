@@ -6,11 +6,11 @@ import { UiField, UiInput } from '@vertyll/ui/field';
 import { UiSelect } from '@vertyll/ui/select';
 import { finalize } from 'rxjs';
 import { AttachmentsField } from '../../file/components/attachments-field';
-import { CommentVisibilityEnum } from '../../shared/enums/comment-visibility.enum';
+import { CommentVisibilityEnum } from '../../shared/comment-visibility';
 import { FieldErrorPipe } from '../../shared/pipes/field-error-pipe';
 import { showInvalid, showServerErrors } from '../../shared/utils/form-errors';
 import { TasksApi } from '../data-access/tasks-api';
-import { TaskComment } from '../defs/task.defs';
+import { TaskComment } from '../task-comment';
 import { translatedOptions } from '../../shared/utils/translated-options';
 import { referencesTo } from '../../shared/utils/object-reference';
 

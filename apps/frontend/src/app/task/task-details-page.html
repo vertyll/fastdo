@@ -59,7 +59,7 @@
     @if (plans()) {
       <ng-container ngProjectAs="[uiPageActions]">
         <a uiButton [routerLink]="[project, 'tasks', task.id, 'edit']">
-          <ng-icon name="heroPencil" size="18" />{{ 'interface.basic.edit' | translate }}
+          <ng-icon name="heroPencilSquare" size="18" />{{ 'interface.basic.edit' | translate }}
         </a>
         <button
           uiButton
@@ -216,5 +216,5 @@
 } @else if (resource.error()) {
   <app-load-failed (retry)="resource.reload()" />
 } @else {
-  <ui-loading active />
+  <ui-loading active class="page-loading" />
 }

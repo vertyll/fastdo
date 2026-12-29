@@ -1,6 +1,8 @@
 import { FormArray, FormControl, FormGroup, FormRecord, Validators } from '@angular/forms';
 import { environment } from '../../../environments/environment';
-import { EstimationUnitEnum, ProjectDraft, StatusStageEnum, Translation } from '../defs/project.defs';
+import { EstimationUnitEnum, ProjectDraft } from '../project';
+import { StatusStageEnum } from '../project-status';
+import { Translation } from '../project-translation';
 
 const LEAST_NAME = 3;
 const MOST_NAME = 255;

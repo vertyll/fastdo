@@ -1,6 +1,6 @@
 import { UiBadgeTone } from '@vertyll/ui/badge';
-import { TaskPriorityEnum } from '../../shared/enums/task-priority.enum';
-import { TaskTypeEnum } from '../../shared/enums/task-type.enum';
+import { TaskPriorityEnum } from '../../shared/task-priority';
+import { TaskTypeEnum } from '../../shared/task-type';
 
 export const PRIORITY_TONES: Record<TaskPriorityEnum, UiBadgeTone> = {
   [TaskPriorityEnum.LOW]: 'neutral',

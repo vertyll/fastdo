@@ -58,5 +58,5 @@
 } @else if (state.settingsFailed()) {
   <app-load-failed (retry)="state.reloadSettings()" />
 } @else {
-  <ui-loading active />
+  <ui-loading active class="page-loading" />
 }

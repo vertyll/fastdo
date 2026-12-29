@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { HttpApi } from '../../shared/services/http-api';
-import { Burndown, Sprint, SprintPayload } from '../defs/sprint.defs';
+import { Burndown, Sprint, SprintPayload } from '../sprint';
 import { referenceTo } from '../../shared/utils/object-reference';
 
 @Injectable({
@@ -37,8 +37,8 @@ export class SprintApi extends HttpApi {
     );
   }
 
-  public delete(sprint: Sprint): Observable<void> {
-    return this.http.delete<void>(this.addressOf(sprint), { headers: this.ifMatch(sprint.version) });
+  public delete(sprint: Sprint): Observable<unknown> {
+    return this.http.delete(this.addressOf(sprint), { headers: this.ifMatch(sprint.version) });
   }
 
   public getBurndown(sprintId: string): Observable<Burndown> {

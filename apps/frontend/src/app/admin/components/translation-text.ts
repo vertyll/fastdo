@@ -18,13 +18,13 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { UiAlert } from '@vertyll/ui/alert';
 import { UiButton } from '@vertyll/ui/button';
 import { UiField, UiInput } from '@vertyll/ui/field';
-import { finalize, Observable } from 'rxjs';
+import { finalize, noop, Observable } from 'rxjs';
 import { IcuPattern } from '../../core/i18n/icu-pattern';
 import { FieldErrorPipe, OwnError } from '../../shared/pipes/field-error-pipe';
 import { Messages } from '../../shared/services/messages';
 import { showInvalid } from '../../shared/utils/form-errors';
 import { TranslationAdminApi } from '../data-access/translation-admin-api';
-import { TranslationValue } from '../defs/translation.defs';
+import { TranslationValue } from '../translation';
 
 /** What a key says in one language: worded, given back its default, or kept once that default has changed. */
 @Component({
@@ -114,7 +114,7 @@ export class TranslationText {
         this.kept.emit(value);
         this.messages.success(done);
       },
-      error: () => {},
+      error: noop,
     });
   }
 

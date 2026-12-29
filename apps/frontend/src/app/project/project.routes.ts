@@ -1,7 +1,7 @@
 import { inject } from '@angular/core';
 import { ActivatedRouteSnapshot, RedirectFunction, Router, Routes } from '@angular/router';
-import { ProjectRolePermissionEnum } from '../shared/enums/project-role-permission.enum';
-import { TaskPermissionEnum } from '../shared/enums/task-permission.enum';
+import { ProjectRolePermissionEnum } from '../shared/project-role-permission';
+import { TaskPermissionEnum } from '../shared/task-permission';
 import { restoreFilters } from '../shared/utils/list-query';
 import { projectPermissionGuard } from './guards/project-permission-guard';
 

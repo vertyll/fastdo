@@ -1,12 +1,13 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { HttpApi } from '../../shared/services/http-api';
-import { ProjectCategoryDraft, Translation } from '../defs/project.defs';
+import { ProjectCategoryDraft } from '../project-category';
+import { Translation } from '../project-translation';
 
-export type CategoryPayload = {
+export interface CategoryPayload {
   color: string;
   translations: Translation[];
-};
+}
 
 export type UpdateCategoryPayload = CategoryPayload & {
   is_active: boolean;
@@ -35,7 +36,7 @@ export class ProjectCategoryApi extends HttpApi {
     });
   }
 
-  public delete(projectId: string, categoryId: string): Observable<void> {
-    return this.http.delete<void>(`${this.path(projectId)}/${categoryId}`);
+  public delete(projectId: string, categoryId: string): Observable<unknown> {
+    return this.http.delete(`${this.path(projectId)}/${categoryId}`);
   }
 }

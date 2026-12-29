@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting, TestRequest } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideTranslateService } from '@ngx-translate/core';
-import { TranslationKeyDetails, TranslationValue } from '../defs/translation.defs';
+import { TranslationKeyDetails, TranslationValue } from '../translation';
 import { KeyTexts } from './key-texts';
 
 const OUTDATED: TranslationValue = {

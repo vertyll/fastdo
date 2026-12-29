@@ -13,7 +13,7 @@ import { UiLoading } from '@vertyll/ui/loading';
 import { finalize } from 'rxjs';
 import { KeycloakAccount } from '../core/keycloak';
 import { ImageField } from '../file/components/image-field';
-import { FileScopeEnum } from '../file/defs/file.defs';
+import { FileScopeEnum } from '../file/file';
 import { LoadFailed } from '../shared/components/load-failed';
 import { AppDatePipe } from '../shared/pipes/app-date-pipe';
 import { FieldErrorPipe } from '../shared/pipes/field-error-pipe';
@@ -21,7 +21,7 @@ import { Language } from '../shared/services/language';
 import { Messages } from '../shared/services/messages';
 import { showInvalid, showServerErrors } from '../shared/utils/form-errors';
 import { CurrentUser } from './data-access/current-user';
-import { User } from './defs/user.defs';
+import { User } from './user';
 import { referenceTo } from '../shared/utils/object-reference';
 
 type ProfileForm = FormGroup<{

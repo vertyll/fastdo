@@ -1,6 +1,6 @@
 import { computed, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { ApiPaginatedResponse } from '../defs/api-response.defs';
+import { ApiPaginatedResponse } from '../api-response';
 import { CursorPages, cursorPages, FIRST_PAGE, PagePlace } from './list-query';
 
 const LIMIT = 10;

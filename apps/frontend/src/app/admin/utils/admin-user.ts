@@ -1,4 +1,4 @@
-import { AdminUser } from '../defs/role.defs';
+import { AdminUser } from '../admin-user';
 
 /** What a person is called, or their email while they gave no name. */
 export function nameOf({ first_name, last_name, email }: AdminUser): string {

@@ -2,14 +2,9 @@ import { HttpContext, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { SHOWN_BY_CALLER } from '../../core/interceptors/error-interceptor';
-import { ApiPaginatedResponse, PageParams } from '../../shared/defs/api-response.defs';
+import { ApiPaginatedResponse, PageParams } from '../../shared/api-response';
 import { HttpApi } from '../../shared/services/http-api';
-import {
-  ImportResult,
-  TranslationKeyDetails,
-  TranslationSearchParams,
-  TranslationValue,
-} from '../defs/translation.defs';
+import { ImportResult, TranslationKeyDetails, TranslationSearchParams, TranslationValue } from '../translation';
 import { rejectionsOf } from '../utils/rejections-of';
 
 const ADMIN_TRANSLATIONS = '/admin/translations';

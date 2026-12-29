@@ -1,4 +1,4 @@
-export type TranslationValue = {
+export interface TranslationValue {
   language: string;
   /** Empty where there is none yet. */
   text: string;
@@ -9,9 +9,9 @@ export type TranslationValue = {
   overridden_default: string | null;
   updated_at: string | null;
   version: number | null;
-};
+}
 
-export type TranslationKeyDetails = {
+export interface TranslationKeyDetails {
   key: string;
   source_service: string;
   description: string | null;
@@ -21,29 +21,29 @@ export type TranslationKeyDetails = {
   translations: TranslationValue[];
   created_at: string;
   updated_at: string;
-};
+}
 
-export type ImportResult = {
+export interface ImportResult {
   updated: number;
   unchanged: number;
-};
+}
 
 /** What is wrong with a row of a spreadsheet, as a message of the catalogue. */
-export type RejectedTranslation = {
+export interface RejectedTranslation {
   row: number;
   key: string;
   /** None when it concerns the whole row. */
   language: string | null;
   code: string;
   params: Record<string, unknown>;
-};
+}
 
 /** What to look for in the catalogue; a key is found when any of its languages is so. */
 export const TRANSLATION_STATUSES = ['MISSING', 'OUTDATED', 'OVERRIDDEN'] as const;
 export type TranslationStatus = (typeof TRANSLATION_STATUSES)[number];
 
-export type TranslationSearchParams = {
+export interface TranslationSearchParams {
   q?: string;
   source_service?: string;
   status?: TranslationStatus;
-};
+}

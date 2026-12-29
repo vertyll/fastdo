@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { Observable, catchError, finalize, map, of, shareReplay, tap } from 'rxjs';
-import { Session } from './auth.defs';
+import { Session } from './session';
 import { AuthApi } from './auth-api';
 import { AuthStore } from './auth-store';
 

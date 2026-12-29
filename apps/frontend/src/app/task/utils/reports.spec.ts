@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Sprint, SprintStateEnum } from '../defs/sprint.defs';
+import { Sprint, SprintStateEnum } from '../sprint';
 import { idealLine, shares, velocityOf } from './reports';
 
 function sprint(name: string, completedAt: string | null, completedPoints = 0): Sprint {

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { EstimationUnitEnum } from '../../project/defs/project.defs';
-import { TaskPriorityEnum } from '../../shared/enums/task-priority.enum';
-import { TaskTypeEnum } from '../../shared/enums/task-type.enum';
-import { TaskListItem } from '../defs/task.defs';
+import { EstimationUnitEnum } from '../../project/project';
+import { TaskPriorityEnum } from '../../shared/task-priority';
+import { TaskTypeEnum } from '../../shared/task-type';
+import { TaskListItem } from '../task';
 import { groupTasks, placeTask, taskAfter } from './board';
 import { estimatesOf } from './estimates';
 import { fitsFilters, WITHOUT } from './task-filters';

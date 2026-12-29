@@ -3,7 +3,7 @@ import { Component, inject } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { UiButton } from '@vertyll/ui/button';
 import { UiDialog } from '@vertyll/ui/dialog';
-import { TranslationKeyDetails } from '../defs/translation.defs';
+import { TranslationKeyDetails } from '../translation';
 import { KeyTexts } from './key-texts';
 
 /** The texts of one key, or of several chosen together; each text is saved on its own. */

@@ -1,5 +1,5 @@
 import { errorParamsOf } from '../../shared/utils/api-error.utils';
-import { RejectedTranslation } from '../defs/translation.defs';
+import { RejectedTranslation } from '../translation';
 
 /** What is wrong with each row of a spreadsheet; empty when the back end refused it for another reason. */
 export function rejectionsOf(error: unknown): RejectedTranslation[] {

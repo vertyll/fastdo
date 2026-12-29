@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { ApiPaginatedResponse } from '../../shared/defs/api-response.defs';
+import { ApiPaginatedResponse } from '../../shared/api-response';
 import { HttpApi } from '../../shared/services/http-api';
 import {
   CreateProjectPayload,
@@ -8,11 +8,11 @@ import {
   Project,
   ProjectDetails,
   ProjectDraft,
-  ProjectInvitation,
   ProjectListItem,
-  ProjectMember,
   UpdateProjectPayload,
-} from '../defs/project.defs';
+} from '../project';
+import { ProjectInvitation } from '../project-invitation';
+import { ProjectMember } from '../project-member';
 import { referenceTo } from '../../shared/utils/object-reference';
 
 const PROJECTS = '/projects';
@@ -27,8 +27,8 @@ export class ProjectsApi extends HttpApi {
     });
   }
 
-  public delete(projectId: string, version: number | null): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}${PROJECTS}/${projectId}`, {
+  public delete(projectId: string, version: number | null): Observable<unknown> {
+    return this.http.delete(`${this.baseUrl}${PROJECTS}/${projectId}`, {
       headers: this.ifMatch(version),
     });
   }
@@ -65,8 +65,8 @@ export class ProjectsApi extends HttpApi {
     );
   }
 
-  public removeMember(member: ProjectMember): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}${PROJECTS}/${member.project.id}/users/${member.id}`);
+  public removeMember(member: ProjectMember): Observable<unknown> {
+    return this.http.delete(`${this.baseUrl}${PROJECTS}/${member.project.id}/users/${member.id}`);
   }
 
   public invite(projectId: string, email: string, roleId: string | null): Observable<ProjectInvitation> {
@@ -80,11 +80,11 @@ export class ProjectsApi extends HttpApi {
     return this.listOf('/project-invitations');
   }
 
-  public acceptInvitation(invitationId: string): Observable<void> {
-    return this.http.put<void>(`${this.baseUrl}/project-invitations/${invitationId}/acceptance`, {});
+  public acceptInvitation(invitationId: string): Observable<unknown> {
+    return this.http.put(`${this.baseUrl}/project-invitations/${invitationId}/acceptance`, {});
   }
 
-  public rejectInvitation(invitationId: string): Observable<void> {
-    return this.http.put<void>(`${this.baseUrl}/project-invitations/${invitationId}/rejection`, {});
+  public rejectInvitation(invitationId: string): Observable<unknown> {
+    return this.http.put(`${this.baseUrl}/project-invitations/${invitationId}/rejection`, {});
   }
 }

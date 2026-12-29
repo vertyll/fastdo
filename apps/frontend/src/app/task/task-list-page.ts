@@ -27,15 +27,16 @@ import {
 } from '@vertyll/ui/table';
 import { UiTooltip } from '@vertyll/ui/tooltip';
 import { today } from '@vertyll/ui/utilities';
+import { noop } from 'rxjs';
 import { RowsSkeleton } from '../shared/components/rows-skeleton';
 import { ProjectSpace } from '../project/project-space';
 import { ColorLabel } from '../shared/components/color-label';
 import { LoadFailed } from '../shared/components/load-failed';
 import { Paginator } from '../shared/components/paginator';
 import { SearchField } from '../shared/components/search-field';
-import { TaskPermissionEnum } from '../shared/enums/task-permission.enum';
-import { TaskPriorityEnum } from '../shared/enums/task-priority.enum';
-import { TaskTypeEnum } from '../shared/enums/task-type.enum';
+import { TaskPermissionEnum } from '../shared/task-permission';
+import { TaskPriorityEnum } from '../shared/task-priority';
+import { TaskTypeEnum } from '../shared/task-type';
 import { AppDatePipe } from '../shared/pipes/app-date-pipe';
 import { DurationPipe } from '../shared/pipes/duration-pipe';
 import { EstimatePipe } from './pipes/estimate-pipe';
@@ -50,7 +51,7 @@ import { TaskAssignees } from './components/task-assignees';
 import { TaskType } from './components/task-type';
 import { ProjectPlans } from './data-access/project-plan';
 import { TasksApi } from './data-access/tasks-api';
-import { TaskListItem, TaskSortFieldEnum } from './defs/task.defs';
+import { TaskListItem, TaskSortFieldEnum } from './task';
 import { estimateOf } from './utils/estimates';
 import { isOverdue, PRIORITY_TONES } from './utils/task-looks';
 import { WorkLogDialogs } from './work-log-dialogs';
@@ -287,7 +288,7 @@ export class TaskListPage {
         name: task.name,
       })
     ) {
-      this.api.delete(task.id, task.version).subscribe({ next: () => this.afterDeletion(1), error: () => {} });
+      this.api.delete(task.id, task.version).subscribe({ next: () => this.afterDeletion(1), error: noop });
     }
   }
 
@@ -298,7 +299,7 @@ export class TaskListPage {
         count: ids.length,
       })
     ) {
-      this.api.deleteAll(ids).subscribe({ next: () => this.afterDeletion(ids.length), error: () => {} });
+      this.api.deleteAll(ids).subscribe({ next: () => this.afterDeletion(ids.length), error: noop });
     }
   }
 

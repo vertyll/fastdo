@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { HttpApi } from '../../shared/services/http-api';
-import { DownloadTicket, RequestUploadPayload, StoredFile, UploadTicket } from '../defs/file.defs';
+import { DownloadTicket, RequestUploadPayload, StoredFile, UploadTicket } from '../file';
 
 const FILES = '/files';
 

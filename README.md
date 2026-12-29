@@ -58,8 +58,22 @@ Web application for managing projects and their tasks. The repository holds the 
 
 ## Preview Screenshots
 
-![Project View](https://raw.githubusercontent.com/vertyll/fastdo/refs/heads/main/screenshots/screenshot1.png)
-![Project View](https://raw.githubusercontent.com/vertyll/fastdo/refs/heads/main/screenshots/screenshot2.png)
-![Project View](https://raw.githubusercontent.com/vertyll/fastdo/refs/heads/main/screenshots/screenshot3.png)
-![Project View](https://raw.githubusercontent.com/vertyll/fastdo/refs/heads/main/screenshots/screenshot4.png)
-![Project View](https://raw.githubusercontent.com/vertyll/fastdo/refs/heads/main/screenshots/screenshot5.png)
+### Web view
+
+<img src="screenshots/web/dashboard.png" alt="The dashboard, with the tasks and the recent projects" width="800">
+
+<img src="screenshots/web/board.png" alt="The board of a sprint" width="800">
+
+<img src="screenshots/web/backlog.png" alt="The backlog, with the sprints and their tasks" width="800">
+
+<img src="screenshots/web/tasks.png" alt="The list of tasks" width="800">
+
+<img src="screenshots/web/task.png" alt="A task, with its comments" width="800">
+
+<img src="screenshots/web/reports.png" alt="The reports of a project" width="800">
+
+### Mobile view
+
+| Dashboard                                                                           | Board                                                                       | Task                                                                      | Reports                                                                         |
+|-------------------------------------------------------------------------------------|-----------------------------------------------------------------------------|---------------------------------------------------------------------------|---------------------------------------------------------------------------------|
+| <img src="screenshots/mobile/dashboard.png" alt="Dashboard on a phone" width="170"> | <img src="screenshots/mobile/board.png" alt="Board on a phone" width="170"> | <img src="screenshots/mobile/task.png" alt="Task on a phone" width="170"> | <img src="screenshots/mobile/reports.png" alt="Reports on a phone" width="170"> |

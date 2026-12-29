@@ -2,7 +2,7 @@ import { Component, computed, inject, input, linkedSignal, signal } from '@angul
 import { rxResource } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
-import { heroChevronDown, heroClock, heroEllipsisVertical, heroPencil } from '@ng-icons/heroicons/outline';
+import { heroChevronDown, heroClock, heroEllipsisVertical, heroPencilSquare } from '@ng-icons/heroicons/outline';
 import { TranslatePipe } from '@ngx-translate/core';
 import { UiBreadcrumb, UiBreadcrumbItem } from '@vertyll/ui/breadcrumb';
 import { UiButton } from '@vertyll/ui/button';
@@ -13,13 +13,14 @@ import { UiProgressBar } from '@vertyll/ui/progress';
 import { UiLoading } from '@vertyll/ui/loading';
 import { UiTab, UiTabs } from '@vertyll/ui/tabs';
 import { today } from '@vertyll/ui/utilities';
+import { noop } from 'rxjs';
 import { Attachment } from '../file/components/attachment';
 import { ProjectSpace } from '../project/project-space';
 import { ColorLabel } from '../shared/components/color-label';
 import { LinkedText } from '../shared/components/linked-text';
 import { LoadFailed } from '../shared/components/load-failed';
-import { TaskPermissionEnum } from '../shared/enums/task-permission.enum';
-import { TaskTypeEnum } from '../shared/enums/task-type.enum';
+import { TaskPermissionEnum } from '../shared/task-permission';
+import { TaskTypeEnum } from '../shared/task-type';
 import { AppDatePipe } from '../shared/pipes/app-date-pipe';
 import { DurationPipe } from '../shared/pipes/duration-pipe';
 import { Confirmations } from '../shared/services/confirmations';
@@ -69,7 +70,7 @@ import { WorkLogDialogs } from './work-log-dialogs';
     UiTabs,
     WorkLog,
   ],
-  viewProviders: [provideIcons({ heroChevronDown, heroClock, heroEllipsisVertical, heroPencil })],
+  viewProviders: [provideIcons({ heroChevronDown, heroClock, heroEllipsisVertical, heroPencilSquare })],
   templateUrl: './task-details-page.html',
   styleUrl: './task-details-page.css',
 })
@@ -175,7 +176,7 @@ export class TaskDetailsPage {
           this.messages.success('interface.task.deleted', { count: 1 });
           void this.router.navigate(['/projects', task.project.id]);
         },
-        error: () => {},
+        error: noop,
       });
     }
   }

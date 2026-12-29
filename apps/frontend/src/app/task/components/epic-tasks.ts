@@ -8,7 +8,7 @@ import { UiProgressBar } from '@vertyll/ui/progress';
 import { Language } from '../../shared/services/language';
 import { latest } from '../../shared/utils/latest';
 import { TasksApi } from '../data-access/tasks-api';
-import { Task, TaskSortFieldEnum } from '../defs/task.defs';
+import { Task, TaskSortFieldEnum } from '../task';
 import { TaskRow } from './task-row';
 
 const MOST_TASKS = 200;

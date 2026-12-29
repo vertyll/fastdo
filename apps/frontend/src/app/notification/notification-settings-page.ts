@@ -9,11 +9,11 @@ import { UiPageHeader } from '@vertyll/ui/layout';
 import { UiScrollArea } from '@vertyll/ui/scroll-area';
 import { UiLoading } from '@vertyll/ui/loading';
 import { UiTable } from '@vertyll/ui/table';
-import { finalize, map, startWith, switchMap } from 'rxjs';
+import { finalize, map, noop, startWith, switchMap } from 'rxjs';
 import { LoadFailed } from '../shared/components/load-failed';
 import { Messages } from '../shared/services/messages';
 import { NotificationState } from './data-access/notification-state';
-import { NotificationTypeEnum } from './defs/notification-type.enum';
+import { NotificationTypeEnum } from './notification-type';
 
 /** Where news of one type is shown. */
 type ChannelsForm = FormGroup<{ app: FormControl<boolean>; email: FormControl<boolean> }>;
@@ -103,7 +103,7 @@ export class NotificationSettingsPage {
         email_enabled_types: chosen.filter(([, { app, email }]) => app && email).map(([type]) => type),
       })
       .pipe(finalize(() => this.saving.set(false)))
-      .subscribe({ next: () => this.messages.success('interface.notifications.settingsUpdated'), error: () => {} });
+      .subscribe({ next: () => this.messages.success('interface.notifications.settingsUpdated'), error: noop });
   }
 
   // News that is off in the application is not sent by email either.

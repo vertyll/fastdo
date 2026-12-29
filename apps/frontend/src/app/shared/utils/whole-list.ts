@@ -1,5 +1,5 @@
 import { Observable, of, switchMap } from 'rxjs';
-import { ApiPaginatedResponse } from '../defs/api-response.defs';
+import { ApiPaginatedResponse } from '../api-response';
 
 /** The most entries the API gives at once. */
 export const MOST_AT_ONCE = 100;

@@ -5,7 +5,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { UiButton } from '@vertyll/ui/button';
 import { UiMenu, UiMenuItem, UiMenuTrigger } from '@vertyll/ui/menu';
 import { IcuPattern } from '../../core/i18n/icu-pattern';
-import { TranslationKeyDetails, TranslationValue } from '../defs/translation.defs';
+import { TranslationKeyDetails, TranslationValue } from '../translation';
 import { TranslationText } from './translation-text';
 
 /** What a key says, a language after another; one that has no text yet is added from those the back end serves. */

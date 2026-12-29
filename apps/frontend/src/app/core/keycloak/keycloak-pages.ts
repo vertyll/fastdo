@@ -19,6 +19,11 @@ export class KeycloakPages {
     this.open(returnTo, {});
   }
 
+  /** Opens Keycloak on its page for a new account, and brings its owner to `returnTo`. */
+  public signUp(returnTo: string): void {
+    this.open(returnTo, { register: '' });
+  }
+
   /** The sign-in, back to `returnTo`, with Keycloak's parameters for one page of a signed-in reader's account. */
   public open(returnTo: string, parameters: Record<string, string>): void {
     // A theme FastDo only follows from the system is not passed on, so Keycloak's pages follow the system too.

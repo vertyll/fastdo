@@ -1,4 +1,4 @@
-import { ObjectReference } from '../../shared/utils/object-reference';
+import { ObjectReference } from '../shared/utils/object-reference';
 
 export enum FileScopeEnum {
   USER_AVATAR = 'USER_AVATAR',
@@ -7,10 +7,10 @@ export enum FileScopeEnum {
 }
 
 /** What a file belongs to: the kind of that object, and its id where it exists already. */
-export type FileScope = {
+export interface FileScope {
   type: FileScopeEnum;
   id: string | null;
-};
+}
 
 export enum UploadStatusEnum {
   PENDING = 'PENDING',
@@ -18,23 +18,23 @@ export enum UploadStatusEnum {
   DELETED = 'DELETED',
 }
 
-export type UploadTicket = {
+export interface UploadTicket {
   file: ObjectReference;
   upload_url: string;
   expires_at: string;
   max_size_bytes: number;
-};
+}
 
-export type DownloadTicket = {
+export interface DownloadTicket {
   file: { id: string; original_name: string; content_type: string };
   download_url: string;
   expires_at: string;
-};
+}
 
 /** How far a file on its way is: the percent sent, then the stored file. */
 export type UploadStep = { readonly percent: number } | { readonly stored: StoredFile };
 
-export type StoredFile = {
+export interface StoredFile {
   id: string;
   original_name: string;
   content_type: string;
@@ -42,11 +42,11 @@ export type StoredFile = {
   status: UploadStatusEnum;
   scope: FileScope;
   created_at: string;
-};
+}
 
-export type RequestUploadPayload = {
+export interface RequestUploadPayload {
   original_name: string;
   content_type: string;
   declared_size_bytes: number;
   scope: FileScope;
-};
+}

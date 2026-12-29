@@ -14,9 +14,10 @@ import { LABEL_COLORS } from '../../shared/components/label-colors';
 import { environment } from '../../../environments/environment';
 import { FieldErrorPipe } from '../../shared/pipes/field-error-pipe';
 import { Language } from '../../shared/services/language';
-import { StatusStageEnum } from '../defs/project.defs';
+import { StatusStageEnum } from '../project-status';
 import { categoryForm, LabelForm, StatusForm, statusForm } from '../utils/project-form';
 import { translatedOptions } from '../../shared/utils/translated-options';
+import { UiTooltip } from '@vertyll/ui/tooltip';
 
 /** The statuses or the categories of a project in its form. Statuses have a stage and an order, that of the board. */
 @Component({
@@ -37,6 +38,7 @@ import { translatedOptions } from '../../shared/utils/translated-options';
     UiSortable,
     UiSortableHandle,
     UiSortableItem,
+    UiTooltip,
   ],
   viewProviders: [provideIcons({ heroPlus, heroTrash })],
   templateUrl: './label-list.html',

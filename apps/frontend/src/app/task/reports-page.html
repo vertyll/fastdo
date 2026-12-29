@@ -1,11 +1,11 @@
 @if (summary(); as report) {
   <ui-loading [active]="resource.isLoading()">
-    <ui-grid [columns]="4" minColumnWidth="12rem">
+    <ui-grid [columns]="4">
       @for (stat of stats(); track stat.key) {
         <ui-stat [label]="stat.key | translate" [value]="stat.value" />
       }
     </ui-grid>
-    <ui-grid [columns]="2" minColumnWidth="22rem">
+    <ui-grid [columns]="2">
       <ui-card [heading]="'interface.reports.byStatus' | translate">
         <ui-share-chart
           type="donut"
@@ -121,5 +121,5 @@
 } @else if (resource.error()) {
   <app-load-failed (retry)="resource.reload()" />
 } @else {
-  <ui-loading active />
+  <ui-loading active class="tab-loading" />
 }

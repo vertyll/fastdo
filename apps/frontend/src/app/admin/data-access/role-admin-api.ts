@@ -1,9 +1,10 @@
 import { HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, map } from 'rxjs';
-import { ApiPaginatedResponse, PageParams } from '../../shared/defs/api-response.defs';
+import { ApiPaginatedResponse, PageParams } from '../../shared/api-response';
 import { HttpApi } from '../../shared/services/http-api';
-import { AdminUser, CreateRolePayload, PermissionModule, Role, RoleScope, UpdateRolePayload } from '../defs/role.defs';
+import { AdminUser } from '../admin-user';
+import { CreateRolePayload, PermissionModule, Role, RoleScope, UpdateRolePayload } from '../role';
 
 @Injectable({
   providedIn: 'root',
@@ -29,7 +30,7 @@ export class RoleAdminApi extends HttpApi {
   }
 
   public deleteRole(name: string): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}/roles/${encodeURIComponent(name)}`).pipe(map(() => undefined));
+    return this.http.delete(`${this.baseUrl}/roles/${encodeURIComponent(name)}`).pipe(map(() => undefined));
   }
 
   public getUsers(page: PageParams, q?: string): Observable<ApiPaginatedResponse<AdminUser>> {
@@ -42,7 +43,7 @@ export class RoleAdminApi extends HttpApi {
 
   public assignRole(userId: string, roleName: string, version: number | null): Observable<void> {
     return this.http
-      .put<void>(
+      .put(
         `${this.baseUrl}/users/${userId}/roles/${encodeURIComponent(roleName)}`,
         {},
         { headers: this.ifMatch(version) },
@@ -52,7 +53,7 @@ export class RoleAdminApi extends HttpApi {
 
   public removeRole(userId: string, roleName: string, version: number | null): Observable<void> {
     return this.http
-      .delete<void>(`${this.baseUrl}/users/${userId}/roles/${encodeURIComponent(roleName)}`, {
+      .delete(`${this.baseUrl}/users/${userId}/roles/${encodeURIComponent(roleName)}`, {
         headers: this.ifMatch(version),
       })
       .pipe(map(() => undefined));

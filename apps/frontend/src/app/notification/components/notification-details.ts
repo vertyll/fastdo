@@ -4,7 +4,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { UiDialog } from '@vertyll/ui/dialog';
 import { UiDetails } from '@vertyll/ui/list';
 import { AppDatePipe } from '../../shared/pipes/app-date-pipe';
-import { NotificationDto } from '../defs/notification.defs';
+import { NotificationDto } from '../notification';
 
 @Component({
   selector: 'app-notification-details',

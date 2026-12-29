@@ -1,7 +1,7 @@
 <ui-page-header [heading]="'interface.admin.roles' | translate">
   {{ 'interface.admin.rolesHint' | translate }}
   <button uiButton uiPageActions type="button" [disabled]="!loaded()" (click)="edit(null)">
-    {{ 'interface.admin.newRole' | translate }}
+    <ng-icon name="heroPlus" size="18" />{{ 'interface.admin.newRole' | translate }}
   </button>
 </ui-page-header>
 <ui-filter-bar shape="field">

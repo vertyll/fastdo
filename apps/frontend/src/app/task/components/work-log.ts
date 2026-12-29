@@ -9,6 +9,7 @@ import { UiList, UiListItem } from '@vertyll/ui/list';
 import { UiMenu, UiMenuItem, UiMenuTrigger } from '@vertyll/ui/menu';
 import { UiPagination } from '@vertyll/ui/pagination';
 import { UiSegment, UiSegmented } from '@vertyll/ui/segmented';
+import { noop } from 'rxjs';
 import { AuthStore } from '../../core/auth/auth-store';
 import { LoadFailed } from '../../shared/components/load-failed';
 import { AppDatePipe } from '../../shared/pipes/app-date-pipe';
@@ -17,8 +18,8 @@ import { Confirmations } from '../../shared/services/confirmations';
 import { latest } from '../../shared/utils/latest';
 import { cursorPages, FIRST_PAGE, PagePlace } from '../../shared/utils/list-query';
 import { TasksApi } from '../data-access/tasks-api';
-import { WorkLogRules } from '../../project/defs/project.defs';
-import { WorkLogEntry, WorkLogVisibility } from '../defs/task.defs';
+import { WorkLogRules } from '../../project/project';
+import { WorkLogEntry, WorkLogVisibility } from '../work-log';
 import { WorkLogDialogs } from '../work-log-dialogs';
 
 const PAGE_SIZE = 10;
@@ -94,7 +95,7 @@ export class WorkLog {
 
   protected async remove(entry: WorkLogEntry): Promise<void> {
     if (await this.confirmations.destructive('interface.workLog.delete', 'interface.workLog.deleteText')) {
-      this.api.deleteWorkLogEntry(entry.id).subscribe({ next: () => this.reload(), error: () => {} });
+      this.api.deleteWorkLogEntry(entry.id).subscribe({ next: () => this.reload(), error: noop });
     }
   }
 

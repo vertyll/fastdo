@@ -6,12 +6,12 @@ import { UiButton } from '@vertyll/ui/button';
 import { UiDialog } from '@vertyll/ui/dialog';
 import { UiField } from '@vertyll/ui/field';
 import { UiSelect } from '@vertyll/ui/select';
-import { finalize } from 'rxjs';
-import { EstimationUnitEnum } from '../../project/defs/project.defs';
+import { finalize, noop } from 'rxjs';
+import { EstimationUnitEnum } from '../../project/project';
 import { EstimatePipe } from '../pipes/estimate-pipe';
 import { Messages } from '../../shared/services/messages';
 import { SprintApi } from '../data-access/sprint-api';
-import { Sprint } from '../defs/sprint.defs';
+import { Sprint } from '../sprint';
 
 export interface CompleteSprintData {
   readonly sprint: Sprint;
@@ -55,7 +55,7 @@ export class CompleteSprint {
           this.messages.success('interface.sprint.completed');
           this.dialog.close(true);
         },
-        error: () => {},
+        error: noop,
       });
   }
 }

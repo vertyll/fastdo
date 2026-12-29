@@ -20,13 +20,13 @@
           <app-avatar uiListStart [name]="name" [fileId]="member.user.avatar?.id ?? null" />
           {{ name }}
           <span uiListNote>{{ member.user.email }}</span>
-          @if (changes(member)) {
+          @if (changes(member) && memberRoles().get(member); as role) {
             <ng-container ngProjectAs="[uiListEnd]">
               <ui-select
                 class="role"
                 [label]="'interface.project.roleOf' | translate: { name }"
                 [options]="roleOptions()"
-                [formControl]="roleOf(member)"
+                [formControl]="role"
               />
               <button
                 uiButton
@@ -34,6 +34,7 @@
                 type="button"
                 appearance="text"
                 [attr.aria-label]="'interface.project.removeMemberOf' | translate: { name }"
+                [uiTooltip]="'interface.project.removeMemberOf' | translate: { name }"
                 (click)="remove(member)"
               >
                 <ng-icon name="heroTrash" size="18" />

@@ -1,4 +1,4 @@
-import { ObjectReference } from '../../shared/utils/object-reference';
+import { ObjectReference } from '../shared/utils/object-reference';
 
 export enum SprintStateEnum {
   PLANNED = 'PLANNED',
@@ -7,14 +7,14 @@ export enum SprintStateEnum {
 }
 
 /** What a sprint ended with. */
-export type SprintOutcome = {
+export interface SprintOutcome {
   total_tasks: number;
   completed_tasks: number;
   total_points: number;
   completed_points: number;
-};
+}
 
-export type Sprint = {
+export interface Sprint {
   id: string;
   project: ObjectReference;
   name: string;
@@ -27,25 +27,25 @@ export type Sprint = {
   outcome: SprintOutcome | null;
   completed_at: string | null;
   version: number | null;
-};
+}
 
-export type SprintPayload = {
+export interface SprintPayload {
   name: string;
   goal: string | null;
   start_date: string | null;
   end_date: string | null;
-};
+}
 
-export type BurndownDay = {
+export interface BurndownDay {
   date: string;
   /** `null` for a day still ahead. */
   remaining_points: number | null;
   remaining_tasks: number | null;
-};
+}
 
-export type Burndown = {
+export interface Burndown {
   sprint: Sprint;
   total_points: number;
   total_tasks: number;
   days: BurndownDay[];
-};
+}

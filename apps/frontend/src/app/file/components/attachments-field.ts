@@ -8,12 +8,13 @@ import { UiButton } from '@vertyll/ui/button';
 import { UiFile } from '@vertyll/ui/file';
 import { UiFileDrop } from '@vertyll/ui/file-drop';
 import { UiBytesPipe } from '@vertyll/ui/pipes';
-import { Subscription } from 'rxjs';
+import { noop, Subscription } from 'rxjs';
 import { Language } from '../../shared/services/language';
 import { Messages } from '../../shared/services/messages';
 import { FileUpload } from '../data-access/file-upload';
-import { FileScopeEnum } from '../defs/file.defs';
+import { FileScopeEnum } from '../file';
 import { Attachment } from './attachment';
+import { UiTooltip } from '@vertyll/ui/tooltip';
 
 const BYTES_PER_MEGABYTE = 1024 * 1024;
 
@@ -25,7 +26,7 @@ interface Upload {
 /** A form control for the files attached to a task or a comment: the identifiers of those stored. */
 @Component({
   selector: 'app-attachments-field',
-  imports: [Attachment, NgIconComponent, TranslatePipe, UiButton, UiBytesPipe, UiFile, UiFileDrop],
+  imports: [Attachment, NgIconComponent, TranslatePipe, UiButton, UiBytesPipe, UiFile, UiFileDrop, UiTooltip],
   viewProviders: [provideIcons({ heroXMark })],
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: AttachmentsField, multi: true },
@@ -53,9 +54,9 @@ export class AttachmentsField implements ControlValueAccessor, Validator {
 
   private readonly sending = new Map<File, Subscription>();
 
-  private changed: (ids: readonly string[]) => void = () => {};
-  private touched: () => void = () => {};
-  private validityChanged: () => void = () => {};
+  private changed: (ids: readonly string[]) => void = noop;
+  private touched: () => void = noop;
+  private validityChanged: () => void = noop;
 
   public writeValue(ids: readonly string[] | null): void {
     this.ids.set(ids ?? []);

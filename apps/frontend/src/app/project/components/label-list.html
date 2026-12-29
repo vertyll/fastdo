@@ -53,6 +53,7 @@
           type="button"
           appearance="text"
           [attr.aria-label]="'interface.project.removeLabel' | translate: { name: name }"
+          [uiTooltip]="'interface.project.removeLabel' | translate: { name: name }"
           (click)="remove(index)"
         >
           <ng-icon name="heroTrash" size="18" />

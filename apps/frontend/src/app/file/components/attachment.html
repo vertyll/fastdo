@@ -9,6 +9,7 @@
     type="button"
     appearance="text"
     [attr.aria-label]="'interface.file.open' | translate: { name: name() }"
+    [uiTooltip]="'interface.file.open' | translate: { name: name() }"
     (click)="files.open(fileId())"
   >
     <ng-icon name="heroArrowDownTray" size="18" />

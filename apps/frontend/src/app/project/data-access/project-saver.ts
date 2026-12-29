@@ -1,12 +1,8 @@
 import { inject, Injectable } from '@angular/core';
 import { concat, defaultIfEmpty, EMPTY, last, map, Observable, of, switchMap, toArray } from 'rxjs';
-import {
-  CreateProjectPayload,
-  Project,
-  ProjectCategoryDraft,
-  ProjectDraft,
-  ProjectStatusDraft,
-} from '../defs/project.defs';
+import { CreateProjectPayload, Project, ProjectDraft } from '../project';
+import { ProjectCategoryDraft } from '../project-category';
+import { ProjectStatusDraft } from '../project-status';
 import { LabelForm, ProjectForm, StatusForm, translationsOf } from '../utils/project-form';
 import { ProjectCategoryApi } from './project-category-api';
 import { ProjectStatusApi } from './project-status-api';

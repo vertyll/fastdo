@@ -7,7 +7,7 @@
 in a response. FastDo ships no text itself, so an administrator can correct every word of it.
 
 The texts under `interface.*` are declared in VEDS, by `translation-service`, in
-`catalogue/interface/pl.json` and `en.json`. A new label is therefore added there first, and VEDS is released before
+`i18n/interface/pl.json` and `en.json`. A new label is therefore added there first, and VEDS is released before
 the FastDo that uses it; until then the label renders as its key.
 
 While the catalog cannot be loaded there is nothing to render, so FastDo says so in both languages and offers to try

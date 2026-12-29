@@ -1,4 +1,4 @@
-import { RoleEnum } from '../shared/enums/role.enum';
+import { RoleEnum } from '../shared/role';
 import { moduleAt, modulesFor, NavModule } from './navigation';
 
 const MODULES: readonly NavModule[] = [

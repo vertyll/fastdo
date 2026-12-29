@@ -16,6 +16,7 @@
           type="button"
           appearance="text"
           [attr.aria-label]="'interface.task.removeLink' | translate: { name: link.task.name }"
+          [uiTooltip]="'interface.task.removeLink' | translate: { name: link.task.name }"
           (click)="remove(link)"
         >
           <ng-icon name="heroXMark" size="18" />
@@ -30,6 +31,6 @@
 </ui-list>
 @if (plans()) {
   <button uiButton type="button" appearance="outlined" (click)="add()">
-    {{ 'interface.task.addLink' | translate }}
+    <ng-icon name="heroPlus" size="18" />{{ 'interface.task.addLink' | translate }}
   </button>
 }

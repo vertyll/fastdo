@@ -25,7 +25,7 @@ exposed. `environment.apiUrl` is the single place that address appears.
 | `<feature>/*-page`      | A routed page. Owns its filters and what it loads.                         |
 | `<feature>/components`  | The parts its pages are made of                                            |
 | `<feature>/data-access` | `*-api` (HTTP only) and what takes more than one call                      |
-| `<feature>/defs`        | The types that feature exchanges with the back end                         |
+| `<feature>/<concept>`   | The types of one concept of the API, such as `task/task-link.ts`           |
 | `layout`                | The frame around every page: navigation, account, preferences, refreshing  |
 | `shared`                | What more than one feature uses and the library does not have              |
 | `core`                  | The session (`core/auth`), guards, interceptors, i18n and Keycloak's pages |

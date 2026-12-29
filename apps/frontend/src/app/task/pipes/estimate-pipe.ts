@@ -1,6 +1,6 @@
 import { inject, Injectable, Pipe, PipeTransform } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { EstimationUnitEnum } from '../../project/defs/project.defs';
+import { EstimationUnitEnum } from '../../project/project';
 import { formatDuration } from '../../shared/utils/duration';
 
 /** An estimate with its unit, such as `5 SP` or `1h 30m`. */

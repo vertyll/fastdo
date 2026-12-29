@@ -11,11 +11,12 @@ import { Language } from '../../shared/services/language';
 import { ImageSource } from '../../shared/services/image-source';
 import { latest } from '../../shared/utils/latest';
 import { StoredFiles } from '../data-access/stored-files';
+import { UiTooltip } from '@vertyll/ui/tooltip';
 
 /** A stored file with its name, size and, for an image, a small picture; what else is done with it goes inside. */
 @Component({
   selector: 'app-attachment',
-  imports: [NgIconComponent, TranslatePipe, UiButton, UiBytesPipe, UiFile],
+  imports: [NgIconComponent, TranslatePipe, UiButton, UiBytesPipe, UiFile, UiTooltip],
   viewProviders: [provideIcons({ heroArrowDownTray })],
   templateUrl: './attachment.html',
 })

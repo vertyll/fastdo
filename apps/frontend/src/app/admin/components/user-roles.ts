@@ -9,7 +9,8 @@ import { UiLoading } from '@vertyll/ui/loading';
 import { concat, finalize, toArray } from 'rxjs';
 import { LoadFailed } from '../../shared/components/load-failed';
 import { RoleAdminApi } from '../data-access/role-admin-api';
-import { AdminUser, Role } from '../defs/role.defs';
+import { AdminUser } from '../admin-user';
+import { Role } from '../role';
 import { nameOf } from '../utils/admin-user';
 import { toggled } from '../../shared/utils/toggled';
 

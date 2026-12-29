@@ -1,18 +1,19 @@
-import { ApiPaginatedResponse } from '../../shared/defs/api-response.defs';
-import { TaskPriorityEnum } from '../../shared/enums/task-priority.enum';
-import { TaskTypeEnum } from '../../shared/enums/task-type.enum';
-import { TaskReference, TaskStatusView, TaskUserView, WorkLogEntry } from './task.defs';
+import { ApiPaginatedResponse } from '../shared/api-response';
+import { TaskPriorityEnum } from '../shared/task-priority';
+import { TaskTypeEnum } from '../shared/task-type';
+import { TaskReference, TaskStatusView, TaskUserView } from './task-view';
+import { WorkLogEntry } from './work-log';
 
-export type EpicProgress = {
+export interface EpicProgress {
   epic: TaskReference;
   due_date: string | null;
   tasks: number;
   completed_tasks: number;
   points: number;
   completed_points: number;
-};
+}
 
-export type ProjectSummary = {
+export interface ProjectSummary {
   total: number;
   completed: number;
   overdue: number;
@@ -26,18 +27,18 @@ export type ProjectSummary = {
   by_assignee: { user: TaskUserView | null; open_tasks: number; open_points: number }[];
   epics: EpicProgress[];
   weeks: { start_date: string; created: number; completed: number }[];
-};
+}
 
-export type ProjectWorkLog = {
+export interface ProjectWorkLog {
   entries: ApiPaginatedResponse<{ task: TaskReference; entry: WorkLogEntry }>;
   total_duration: string;
   days: { author: TaskUserView; work_date: string; duration: string }[];
-};
+}
 
-export type ProjectWorkLogParams = {
+export interface ProjectWorkLogParams {
   from: string;
   to: string;
   author_id?: string;
   limit?: number;
   cursor?: string;
-};
+}

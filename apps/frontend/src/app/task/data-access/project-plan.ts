@@ -1,8 +1,8 @@
 import { inject, Injectable } from '@angular/core';
 import { forkJoin, map, Observable } from 'rxjs';
-import { TaskTypeEnum } from '../../shared/enums/task-type.enum';
-import { Sprint } from '../defs/sprint.defs';
-import { TaskListItem, TaskSortFieldEnum } from '../defs/task.defs';
+import { TaskTypeEnum } from '../../shared/task-type';
+import { Sprint } from '../sprint';
+import { TaskListItem, TaskSortFieldEnum } from '../task';
 import { SprintApi } from './sprint-api';
 import { TasksApi } from './tasks-api';
 

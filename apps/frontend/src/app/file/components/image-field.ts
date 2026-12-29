@@ -5,11 +5,11 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { UiAvatarPicker } from '@vertyll/ui/avatar';
 import { UiButton } from '@vertyll/ui/button';
 import { UiDialogs } from '@vertyll/ui/dialog';
-import { catchError, finalize, firstValueFrom, of } from 'rxjs';
+import { catchError, finalize, firstValueFrom, noop, of } from 'rxjs';
 import { ImageSource } from '../../shared/services/image-source';
 import { Messages } from '../../shared/services/messages';
 import { FileUpload } from '../data-access/file-upload';
-import { FileScopeEnum } from '../defs/file.defs';
+import { FileScopeEnum } from '../file';
 import { CropImage } from './crop-image';
 import { Picture } from './picture';
 
@@ -44,9 +44,9 @@ export class ImageField implements ControlValueAccessor, Validator {
     stream: ({ params }) => this.images.urlOf(params).pipe(catchError(() => of(null))),
   });
 
-  private changed: (fileId: string | null) => void = () => {};
-  private touched: () => void = () => {};
-  private validityChanged: () => void = () => {};
+  private changed: (fileId: string | null) => void = noop;
+  private touched: () => void = noop;
+  private validityChanged: () => void = noop;
 
   public writeValue(fileId: string | null): void {
     this.fileId.set(fileId);

@@ -33,8 +33,8 @@ export class KeycloakAccount {
 
   /** Turns the second factor on when there is none, and off, after Keycloak asks to confirm, when there is one. */
   public toggleSecondFactor({ two_factor }: SecuritySettings): void {
-    const credentialId = two_factor.credential_id;
-    this.start(credentialId ? `delete_credential:${credentialId}` : 'CONFIGURE_TOTP');
+    const { credential } = two_factor;
+    this.start(credential ? `delete_credential:${credential.id}` : 'CONFIGURE_TOTP');
   }
 
   // Keycloak shows a signed-in reader their account's language, so FastDo's is stored there first.

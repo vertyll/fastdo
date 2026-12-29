@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { HttpApi } from '../../shared/services/http-api';
-import { Session } from './auth.defs';
+import { Session } from './session';
 
 @Injectable({
   providedIn: 'root',
@@ -11,7 +11,7 @@ export class AuthApi extends HttpApi {
     return this.http.get<Session | null>(`${this.baseUrl}/auth/session`);
   }
 
-  public logout(): Observable<void> {
-    return this.http.post<void>(`${this.baseUrl}/auth/logout`, {});
+  public logout(): Observable<unknown> {
+    return this.http.post(`${this.baseUrl}/auth/logout`, {});
   }
 }

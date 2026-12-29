@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { HttpApi } from '../../shared/services/http-api';
-import { ProjectType } from '../defs/project.defs';
+import { ProjectType } from '../project-type';
 
 @Injectable({
   providedIn: 'root',

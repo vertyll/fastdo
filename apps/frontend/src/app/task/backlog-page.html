@@ -3,7 +3,7 @@
     {{ 'interface.backlog.hint' | translate }}
     @if (space.plans()) {
       <button uiButton uiPageActions type="button" appearance="outlined" (click)="createSprint()">
-        {{ 'interface.sprint.create' | translate }}
+        <ng-icon name="heroPlus" size="18" />{{ 'interface.sprint.create' | translate }}
       </button>
     }
   </ui-page-header>
@@ -116,5 +116,5 @@
 } @else if (backlog.error()) {
   <app-load-failed (retry)="backlog.reload()" />
 } @else {
-  <ui-loading active />
+  <ui-loading active class="tab-loading" />
 }

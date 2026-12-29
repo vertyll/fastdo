@@ -21,12 +21,13 @@ import {
   UiTableSort,
   UiTableSticky,
 } from '@vertyll/ui/table';
+import { noop } from 'rxjs';
 import { RowsSkeleton } from '../shared/components/rows-skeleton';
 import { Avatar } from '../shared/components/avatar';
 import { LoadFailed } from '../shared/components/load-failed';
 import { Paginator } from '../shared/components/paginator';
 import { SearchField } from '../shared/components/search-field';
-import { ProjectRolePermissionEnum } from '../shared/enums/project-role-permission.enum';
+import { ProjectRolePermissionEnum } from '../shared/project-role-permission';
 import { AppDatePipe } from '../shared/pipes/app-date-pipe';
 import { Confirmations } from '../shared/services/confirmations';
 import { Language } from '../shared/services/language';
@@ -36,7 +37,7 @@ import { latest } from '../shared/utils/latest';
 import { formatSort, keepFilters, pageQuery, sortQuery } from '../shared/utils/list-query';
 import { ProjectTypeApi } from './data-access/project-type-api';
 import { ProjectsApi } from './data-access/projects-api';
-import { ProjectListItem, ProjectSortFieldEnum } from './defs/project.defs';
+import { ProjectListItem, ProjectSortFieldEnum } from './project';
 
 const MINE = 'me';
 
@@ -158,7 +159,7 @@ export class ProjectListPage {
           this.messages.success('interface.project.deleteSuccess');
           this.resource.reload();
         },
-        error: () => {},
+        error: noop,
       });
     }
   }

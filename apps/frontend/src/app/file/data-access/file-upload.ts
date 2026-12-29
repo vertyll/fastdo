@@ -1,7 +1,7 @@
 import { HttpClient, HttpEvent, HttpEventType } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { EMPTY, map, Observable, of, switchMap } from 'rxjs';
-import { FileScopeEnum, UploadStep } from '../defs/file.defs';
+import { FileScopeEnum, UploadStep } from '../file';
 import { FileApi } from './file-api';
 
 @Injectable({

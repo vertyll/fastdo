@@ -1,8 +1,8 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 import { catchError, map, of } from 'rxjs';
-import { ProjectRolePermissionEnum } from '../../shared/enums/project-role-permission.enum';
-import { TaskPermissionEnum } from '../../shared/enums/task-permission.enum';
+import { ProjectRolePermissionEnum } from '../../shared/project-role-permission';
+import { TaskPermissionEnum } from '../../shared/task-permission';
 import { ProjectsApi } from '../data-access/projects-api';
 
 /** Opens a page of a project only to who holds the permission there; others go to the project's first page. */

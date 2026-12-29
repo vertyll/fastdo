@@ -22,7 +22,7 @@ import { refreshable } from '../shared/services/page-refresh';
 import { latest } from '../shared/utils/latest';
 import { ReportApi } from './data-access/report-api';
 import { SprintApi } from './data-access/sprint-api';
-import { SprintStateEnum } from './defs/sprint.defs';
+import { SprintStateEnum } from './sprint';
 import { idealLine, shares, velocityOf } from './utils/reports';
 
 /** More people than this in the chart of who has what would not be told apart. */

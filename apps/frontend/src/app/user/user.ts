@@ -1,7 +1,7 @@
-import { RoleEnum } from '../../shared/enums/role.enum';
-import { ObjectReference } from '../../shared/utils/object-reference';
+import { RoleEnum } from '../shared/role';
+import { ObjectReference } from '../shared/utils/object-reference';
 
-export type User = {
+export interface User {
   id: string;
   keycloak_id: string | null;
   first_name: string;
@@ -15,12 +15,12 @@ export type User = {
   created_at: string | null;
   updated_at: string | null;
   version: number | null;
-};
+}
 
-export type UpdateProfilePayload = {
+export interface UpdateProfilePayload {
   first_name: string;
   last_name: string;
   avatar?: ObjectReference | null;
   phone_number?: string | null;
   address?: string | null;
-};
+}

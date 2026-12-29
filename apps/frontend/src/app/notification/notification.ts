@@ -1,5 +1,5 @@
-import { NotificationTypeEnum } from './notification-type.enum';
-import { ObjectReference } from '../../shared/utils/object-reference';
+import { NotificationTypeEnum } from './notification-type';
+import { ObjectReference } from '../shared/utils/object-reference';
 
 export interface NotificationDto {
   id: string;

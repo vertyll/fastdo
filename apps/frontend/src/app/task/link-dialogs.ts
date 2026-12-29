@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { UiDialogs } from '@vertyll/ui/dialog';
 import { firstValueFrom } from 'rxjs';
 import { LinkForm, LinkFormData } from './components/link-form';
-import { TaskLink } from './defs/task.defs';
+import { TaskLink } from './task-link';
 
 /** The dialog that ties a task to another; it answers whether that was done. */
 @Injectable({ providedIn: 'root' })

@@ -15,7 +15,7 @@ import { FieldErrorPipe } from '../../shared/pipes/field-error-pipe';
 import { Messages } from '../../shared/services/messages';
 import { showInvalid, showServerErrors } from '../../shared/utils/form-errors';
 import { RoleAdminApi } from '../data-access/role-admin-api';
-import { PermissionModule, Role, RoleScope } from '../defs/role.defs';
+import { PermissionModule, Role, RoleScope } from '../role';
 import { toggled } from '../../shared/utils/toggled';
 
 export interface RoleFormData {

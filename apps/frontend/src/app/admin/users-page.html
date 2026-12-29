@@ -20,7 +20,7 @@
               <th scope="col">{{ 'interface.admin.user' | translate }}</th>
               <th scope="col">{{ 'interface.auth.email' | translate }}</th>
               <th scope="col">{{ 'interface.sessionInfo.roles' | translate }}</th>
-              <th scope="col" uiTableCell="actions">{{ 'interface.basic.actions' | translate }}</th>
+              <th scope="col" uiTableCell="actions" uiTableSticky="end">{{ 'interface.basic.actions' | translate }}</th>
             </tr>
           </thead>
           <tbody>
@@ -37,10 +37,18 @@
                     }
                   </span>
                 </td>
-                <td uiTableCell="actions">
+                <td uiTableCell="actions" uiTableSticky="end">
                   <ui-table-actions>
-                    <button uiButton type="button" appearance="text" (click)="editRoles(user)">
-                      {{ 'interface.admin.manageRoles' | translate }}
+                    <button
+                      uiButton
+                      iconOnly
+                      type="button"
+                      appearance="text"
+                      [attr.aria-label]="('interface.admin.manageRoles' | translate) + ': ' + user.email"
+                      [uiTooltip]="'interface.admin.manageRoles' | translate"
+                      (click)="editRoles(user)"
+                    >
+                      <ng-icon name="heroPencilSquare" size="18" />
                     </button>
                   </ui-table-actions>
                 </td>

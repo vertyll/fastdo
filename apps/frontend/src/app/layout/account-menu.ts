@@ -44,7 +44,7 @@ export class AccountMenu {
   protected readonly name = computed(() => {
     const user = this.user();
     const name = user ? `${user.first_name} ${user.last_name}`.trim() : '';
-    return name || (this.auth.session()?.email ?? '');
+    return name || (this.auth.session()?.user.email ?? '');
   });
 
   protected showSession(): void {

@@ -1,6 +1,6 @@
 import { Injectable, computed, signal } from '@angular/core';
-import { RoleEnum } from '../../shared/enums/role.enum';
-import { AuthState, Session } from './auth.defs';
+import { RoleEnum } from '../../shared/role';
+import { AuthState, Session } from './session';
 
 @Injectable({
   providedIn: 'root',
@@ -11,7 +11,7 @@ export class AuthStore {
   public readonly session = computed(() => this.state().session);
   public readonly isLoggedIn = computed(() => this.state().session !== null);
   public readonly roles = computed<RoleEnum[]>(() => this.state().session?.roles ?? []);
-  public readonly userId = computed(() => this.state().session?.user_id ?? null);
+  public readonly userId = computed(() => this.state().session?.user.id ?? null);
 
   public readonly resolved = computed(() => this.state().resolved);
 

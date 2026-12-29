@@ -1,5 +1,5 @@
-import { NotificationTypeEnum } from '../defs/notification-type.enum';
-import { NotificationDto } from '../defs/notification.defs';
+import { NotificationTypeEnum } from '../notification-type';
+import { NotificationDto } from '../notification';
 
 const ABOUT_TASKS: ReadonlySet<NotificationTypeEnum> = new Set([
   NotificationTypeEnum.TASK_CREATED,

@@ -1,9 +1,9 @@
 import { inject, Injectable } from '@angular/core';
 import { UiDialogs } from '@vertyll/ui/dialog';
 import { firstValueFrom } from 'rxjs';
-import { WorkLogRules } from '../project/defs/project.defs';
+import { WorkLogRules } from '../project/project';
 import { WorkLogForm, WorkLogFormData } from './components/work-log-form';
-import { WorkLogEntry } from './defs/task.defs';
+import { WorkLogEntry } from './work-log';
 
 /** The dialogs that write down time spent; each answers whether something was saved. */
 @Injectable({ providedIn: 'root' })

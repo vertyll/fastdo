@@ -25,7 +25,7 @@ import {
 } from '@vertyll/ui/table';
 import { UiTooltip } from '@vertyll/ui/tooltip';
 import { download } from '@vertyll/ui/utilities';
-import { finalize } from 'rxjs';
+import { finalize, noop } from 'rxjs';
 import { RowsSkeleton } from '../shared/components/rows-skeleton';
 import { LoadFailed } from '../shared/components/load-failed';
 import { Paginator } from '../shared/components/paginator';
@@ -39,7 +39,7 @@ import { pageQuery } from '../shared/utils/list-query';
 import { EditTranslations } from './components/edit-translations';
 import { RejectedImport } from './components/rejected-import';
 import { TranslationAdminApi } from './data-access/translation-admin-api';
-import { TRANSLATION_STATUSES, TranslationKeyDetails, TranslationStatus } from './defs/translation.defs';
+import { TRANSLATION_STATUSES, TranslationKeyDetails, TranslationStatus } from './translation';
 import { rejectionsOf } from './utils/rejections-of';
 
 const STATUS_LABELS: Record<TranslationStatus, string> = {
@@ -145,7 +145,7 @@ export class TranslationsPage {
   }
 
   protected restoreDefault(key: string, language: string): void {
-    this.api.clearOverride(key, language).subscribe({ next: () => this.showChanged(), error: () => {} });
+    this.api.clearOverride(key, language).subscribe({ next: () => this.showChanged(), error: noop });
   }
 
   protected exportSpreadsheet(): void {
@@ -153,7 +153,7 @@ export class TranslationsPage {
     this.api
       .exportSpreadsheet()
       .pipe(finalize(() => this.exporting.set(false)))
-      .subscribe({ next: file => download(file, 'translations.xlsx'), error: () => {} });
+      .subscribe({ next: file => download(file, 'translations.xlsx'), error: noop });
   }
 
   protected importSpreadsheet(event: Event): void {

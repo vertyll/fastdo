@@ -1,4 +1,4 @@
-import { TaskListItem } from '../defs/task.defs';
+import { TaskListItem } from '../task';
 
 /** The list of tasks without a status, or without a sprint, by the name its place in the page has. */
 export const NONE = '';

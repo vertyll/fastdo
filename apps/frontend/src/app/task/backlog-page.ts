@@ -1,7 +1,7 @@
 import { Component, computed, inject, linkedSignal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
-import { heroEllipsisVertical } from '@ng-icons/heroicons/outline';
+import { heroEllipsisVertical, heroPlus } from '@ng-icons/heroicons/outline';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { UiBadge } from '@vertyll/ui/badge';
 import { UiButton } from '@vertyll/ui/button';
@@ -17,11 +17,11 @@ import {
   UiSortMove,
   UiSortPlace,
 } from '@vertyll/ui/sortable';
-import { forkJoin, map, Observable, switchMap } from 'rxjs';
+import { forkJoin, map, noop, Observable, switchMap } from 'rxjs';
 import { ProjectSpace } from '../project/project-space';
 import { LoadFailed } from '../shared/components/load-failed';
-import { TaskPriorityEnum } from '../shared/enums/task-priority.enum';
-import { TaskTypeEnum } from '../shared/enums/task-type.enum';
+import { TaskPriorityEnum } from '../shared/task-priority';
+import { TaskTypeEnum } from '../shared/task-type';
 import { AppDatePipe } from '../shared/pipes/app-date-pipe';
 import { EstimatePipe } from './pipes/estimate-pipe';
 import { Confirmations } from '../shared/services/confirmations';
@@ -34,8 +34,8 @@ import { TaskFilterBar } from './components/task-filter-bar';
 import { TaskRow } from './components/task-row';
 import { SprintApi } from './data-access/sprint-api';
 import { TasksApi } from './data-access/tasks-api';
-import { Sprint, SprintStateEnum } from './defs/sprint.defs';
-import { GetAllTasksSearchParams, TaskListItem, TaskSortFieldEnum } from './defs/task.defs';
+import { Sprint, SprintStateEnum } from './sprint';
+import { GetAllTasksSearchParams, TaskListItem, TaskSortFieldEnum } from './task';
 import { SprintDialogs } from './sprint-dialogs';
 import { groupTasks, NONE, placeTask, taskAfter, TaskGroup } from './utils/board';
 import { estimatesOf } from './utils/estimates';
@@ -77,7 +77,7 @@ interface BacklogList extends TaskGroup {
     UiSortableHandle,
     UiSortableItem,
   ],
-  viewProviders: [provideIcons({ heroEllipsisVertical })],
+  viewProviders: [provideIcons({ heroEllipsisVertical, heroPlus })],
   templateUrl: './backlog-page.html',
   styleUrl: './backlog-page.css',
 })
@@ -182,7 +182,7 @@ export class BacklogPage {
         sprint: referenceTo(sprint?.id ?? null),
         status: referenceTo(this.space.statuses()[0]?.id ?? null),
       })
-      .subscribe({ next: () => this.backlog.reload(), error: () => {} });
+      .subscribe({ next: () => this.backlog.reload(), error: noop });
   }
 
   protected async createSprint(): Promise<void> {
@@ -212,7 +212,7 @@ export class BacklogPage {
           this.messages.success('interface.sprint.deleted');
           this.backlog.reload();
         },
-        error: () => {},
+        error: noop,
       });
     }
   }

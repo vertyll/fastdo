@@ -10,10 +10,11 @@ import { UiScrollArea } from '@vertyll/ui/scroll-area';
 import { ProjectSpace } from '../../project/project-space';
 import { ColorLabel } from '../../shared/components/color-label';
 import { SearchField } from '../../shared/components/search-field';
-import { TaskPriorityEnum } from '../../shared/enums/task-priority.enum';
-import { TaskTypeEnum } from '../../shared/enums/task-type.enum';
+import { TaskPriorityEnum } from '../../shared/task-priority';
+import { TaskTypeEnum } from '../../shared/task-type';
 import { TasksApi } from '../data-access/tasks-api';
-import { Task, TaskCategoryView, UpdateTaskPayload } from '../defs/task.defs';
+import { Task, UpdateTaskPayload } from '../task';
+import { TaskCategoryView } from '../task-view';
 import { PRIORITY_TONES, WORK_TYPES } from '../utils/task-looks';
 import { payloadOf } from '../utils/task-payload';
 import { TaskType } from './task-type';
@@ -56,7 +57,7 @@ export class TaskLabels {
   public readonly task = input.required<Task>();
   public readonly categories = input.required<readonly TaskCategoryView[]>();
   public readonly plans = input.required<boolean>();
-  public readonly changed = output<void>();
+  public readonly changed = output();
 
   protected readonly tones = PRIORITY_TONES;
   protected readonly priorities = Object.values(TaskPriorityEnum);

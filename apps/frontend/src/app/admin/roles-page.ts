@@ -1,7 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
-import { heroEllipsisVertical } from '@ng-icons/heroicons/outline';
+import { heroEllipsisVertical, heroPlus } from '@ng-icons/heroicons/outline';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { UiBadge } from '@vertyll/ui/badge';
 import { UiButton } from '@vertyll/ui/button';
@@ -15,7 +15,7 @@ import { querySignal } from '@vertyll/ui/router';
 import { UiScrollArea } from '@vertyll/ui/scroll-area';
 import { UiTable, UiTableActions, UiTableBar, UiTableCell, UiTableSticky } from '@vertyll/ui/table';
 import { UiTooltip } from '@vertyll/ui/tooltip';
-import { forkJoin } from 'rxjs';
+import { forkJoin, noop } from 'rxjs';
 import { RowsSkeleton } from '../shared/components/rows-skeleton';
 import { LoadFailed } from '../shared/components/load-failed';
 import { Paginator } from '../shared/components/paginator';
@@ -27,7 +27,7 @@ import { latest } from '../shared/utils/latest';
 import { wholeListPaging } from '../shared/utils/list-query';
 import { RoleForm, RoleFormData } from './components/role-form';
 import { RoleAdminApi } from './data-access/role-admin-api';
-import { Role, RoleScope } from './defs/role.defs';
+import { Role, RoleScope } from './role';
 
 const SCOPES: readonly { readonly value: RoleScope; readonly key: string }[] = [
   { value: 'GLOBAL', key: 'interface.admin.scopeGlobal' },
@@ -64,7 +64,7 @@ const MOST_PERMISSIONS = 3;
     UiTableSticky,
     UiTooltip,
   ],
-  viewProviders: [provideIcons({ heroEllipsisVertical })],
+  viewProviders: [provideIcons({ heroEllipsisVertical, heroPlus })],
   templateUrl: './roles-page.html',
   styleUrl: './admin-page.css',
 })
@@ -143,7 +143,7 @@ export class RolesPage {
           this.messages.success('interface.admin.roleDeleted');
           this.resource.reload();
         },
-        error: () => {},
+        error: noop,
       });
     }
   }

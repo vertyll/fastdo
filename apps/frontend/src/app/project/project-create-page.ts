@@ -11,7 +11,8 @@ import { Messages } from '../shared/services/messages';
 import { showInvalid, showServerErrors } from '../shared/utils/form-errors';
 import { ProjectFields } from './components/project-fields';
 import { ProjectSaver } from './data-access/project-saver';
-import { Project, StatusStageEnum } from './defs/project.defs';
+import { Project } from './project';
+import { StatusStageEnum } from './project-status';
 import { projectForm, statusForm } from './utils/project-form';
 
 /** The dictionary of only one language is loaded at a time, so the first names are here in all of them. */

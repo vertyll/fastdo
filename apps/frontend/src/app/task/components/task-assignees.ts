@@ -10,7 +10,8 @@ import { Avatar } from '../../shared/components/avatar';
 import { People, Person } from '../../shared/components/people';
 import { SearchField } from '../../shared/components/search-field';
 import { TasksApi } from '../data-access/tasks-api';
-import { TaskListItem, TaskUserView } from '../defs/task.defs';
+import { TaskListItem } from '../task';
+import { TaskUserView } from '../task-view';
 import { toggled } from '../../shared/utils/toggled';
 
 /** What this needs of a task. */

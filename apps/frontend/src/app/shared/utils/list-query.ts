@@ -4,7 +4,7 @@ import { ActivatedRoute, ActivatedRouteSnapshot, CanActivateFn, Params, Router }
 import { querySignal } from '@vertyll/ui/router';
 import { UiSort } from '@vertyll/ui/table';
 import { storedSignal } from '@vertyll/ui/utilities';
-import { ApiPaginatedResponse, PageParams } from '../defs/api-response.defs';
+import { ApiPaginatedResponse, PageParams } from '../api-response';
 import { LocalStorage } from '../services/local-storage';
 
 const PREFIX = 'filters:';
@@ -30,7 +30,7 @@ export function keepFilters(name: string): void {
   const storage = inject(LocalStorage);
   const route = inject(ActivatedRoute);
   route.queryParams.pipe(takeUntilDestroyed(inject(DestroyRef))).subscribe(params => {
-    const { page: _page, cursor: _cursor, ...kept } = params;
+    const kept = Object.fromEntries(Object.entries(params).filter(([name]) => name !== 'page' && name !== 'cursor'));
     storage.set(storageKey(name, route.snapshot), kept);
   });
 }

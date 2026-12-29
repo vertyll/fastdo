@@ -2,13 +2,13 @@ import { inject, Injectable } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { UiDialogs } from '@vertyll/ui/dialog';
 import { firstValueFrom } from 'rxjs';
-import { EstimationUnitEnum } from '../project/defs/project.defs';
+import { EstimationUnitEnum } from '../project/project';
 import { EstimatePipe } from './pipes/estimate-pipe';
 import { Confirmations } from '../shared/services/confirmations';
 import { CompleteSprint, CompleteSprintData } from './components/complete-sprint';
 import { SprintForm, SprintFormData } from './components/sprint-form';
-import { Sprint, SprintStateEnum } from './defs/sprint.defs';
-import { TaskListItem } from './defs/task.defs';
+import { Sprint, SprintStateEnum } from './sprint';
+import { TaskListItem } from './task';
 import { estimateOf, estimatesOf } from './utils/estimates';
 
 /** The dialogs that change a sprint; each answers whether it was changed. */

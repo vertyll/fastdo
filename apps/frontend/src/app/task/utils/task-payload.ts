@@ -1,4 +1,4 @@
-import { Task, UpdateTaskPayload } from '../defs/task.defs';
+import { Task, UpdateTaskPayload } from '../task';
 
 /** All of a task as the API takes it back: a change of one value sends the others as they are. */
 export function payloadOf(task: Task): UpdateTaskPayload {

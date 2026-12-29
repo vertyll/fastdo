@@ -14,14 +14,16 @@ export class TranslatedTitleStrategy extends TitleStrategy {
 
   constructor() {
     super();
-    effect(() => {
-      if (this.title()) {
-        this.document.setTitle(this.title());
-      }
-    });
+    effect(() => this.show(this.title()));
   }
 
   public override updateTitle(snapshot: RouterStateSnapshot): void {
     this.key.set(this.buildTitle(snapshot) ?? '');
+  }
+
+  private show(title: string): void {
+    if (title) {
+      this.document.setTitle(title);
+    }
   }
 }

@@ -1,7 +1,7 @@
 import { computed, Signal, WritableSignal } from '@angular/core';
 import { queryListSignal, querySignal } from '@vertyll/ui/router';
 import { today } from '@vertyll/ui/utilities';
-import { TaskListItem } from '../defs/task.defs';
+import { TaskListItem } from '../task';
 import { isOverdue } from './task-looks';
 
 /** The value that stands for tasks nobody has, or without an epic. */

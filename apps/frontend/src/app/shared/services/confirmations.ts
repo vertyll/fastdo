@@ -30,7 +30,7 @@ export class Confirmations {
     headingKey: string,
     textKey: string,
     params: Record<string, unknown> = {},
-    confirmKey: string = 'interface.basic.delete',
+    confirmKey = 'interface.basic.delete',
   ): Promise<boolean> {
     return this.dialogs.confirm({ ...this.question(headingKey, textKey, params, confirmKey), tone: 'danger' });
   }

@@ -1,4 +1,4 @@
-import { StatusStageEnum } from '../defs/project.defs';
+import { StatusStageEnum } from '../project-status';
 import { categoryForm, projectForm, statusForm, translationsOf } from './project-form';
 
 describe('projectForm', () => {

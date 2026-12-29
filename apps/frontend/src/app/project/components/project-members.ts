@@ -19,11 +19,11 @@ import { UiList, UiListItem } from '@vertyll/ui/list';
 import { UiLoadMore } from '@vertyll/ui/load-more';
 import { UiScrollArea } from '@vertyll/ui/scroll-area';
 import { UiSelect } from '@vertyll/ui/select';
-import { finalize, map, merge, switchMap } from 'rxjs';
+import { finalize, map, merge, noop, switchMap } from 'rxjs';
 import { AuthStore } from '../../core/auth/auth-store';
 import { Avatar } from '../../shared/components/avatar';
 import { SearchField } from '../../shared/components/search-field';
-import { ProjectRolePermissionEnum } from '../../shared/enums/project-role-permission.enum';
+import { ProjectRolePermissionEnum } from '../../shared/project-role-permission';
 import { FieldErrorPipe } from '../../shared/pipes/field-error-pipe';
 import { Confirmations } from '../../shared/services/confirmations';
 import { Language } from '../../shared/services/language';
@@ -31,8 +31,9 @@ import { Messages } from '../../shared/services/messages';
 import { showInvalid, showServerErrors } from '../../shared/utils/form-errors';
 import { ProjectRoleApi } from '../data-access/project-role-api';
 import { ProjectsApi } from '../data-access/projects-api';
-import { ProjectMember } from '../defs/project.defs';
+import { ProjectMember } from '../project-member';
 import { ProjectSpace } from '../project-space';
+import { UiTooltip } from '@vertyll/ui/tooltip';
 
 /** So many people are seen at a glance, without a search. */
 const FEW = 10;
@@ -58,6 +59,7 @@ const PART = 20;
     UiLoadMore,
     UiScrollArea,
     UiSelect,
+    UiTooltip,
   ],
   viewProviders: [provideIcons({ heroTrash })],
   templateUrl: './project-members.html',
@@ -103,7 +105,7 @@ export class ProjectMembers {
   );
 
   /** The role of each member as it is chosen: made anew with the members, so a refused change goes back. */
-  private readonly memberRoles = computed(
+  protected readonly memberRoles = computed(
     () => new Map(this.space.members().map(member => [member, new FormControl(member.role.id, { nonNullable: true })])),
   );
 
@@ -141,10 +143,6 @@ export class ProjectMembers {
     return this.manages() && member.user.id !== this.auth.userId() && member.user.id !== this.space.project()?.owner.id;
   }
 
-  protected roleOf(member: ProjectMember): FormControl<string> {
-    return this.memberRoles().get(member)!;
-  }
-
   protected async remove(member: ProjectMember): Promise<void> {
     const name = member.user.display_name || member.user.email;
     if (
@@ -158,7 +156,7 @@ export class ProjectMembers {
       this.api
         .removeMember(member)
         .pipe(finalize(() => this.space.reload()))
-        .subscribe({ next: () => this.messages.success('interface.project.memberRemoved'), error: () => {} });
+        .subscribe({ next: () => this.messages.success('interface.project.memberRemoved'), error: noop });
     }
   }
 
@@ -189,7 +187,7 @@ export class ProjectMembers {
       this.api
         .changeMemberRole(member, roleId)
         .pipe(finalize(() => this.space.reload()))
-        .subscribe({ next: () => this.messages.success('interface.project.roleChanged'), error: () => {} });
+        .subscribe({ next: () => this.messages.success('interface.project.roleChanged'), error: noop });
     }
   }
 

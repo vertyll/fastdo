@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { NotificationTypeEnum } from '../defs/notification-type.enum';
-import { NotificationDto } from '../defs/notification.defs';
+import { NotificationTypeEnum } from '../notification-type';
+import { NotificationDto } from '../notification';
 import { answerableInvitations, routeOf } from './notification-route';
 
 function notification(changes: Partial<NotificationDto>): NotificationDto {

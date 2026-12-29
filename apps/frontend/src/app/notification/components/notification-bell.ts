@@ -13,12 +13,13 @@ import { UiPopover, UiPopoverTrigger } from '@vertyll/ui/popover';
 import { UiStatus } from '@vertyll/ui/status';
 import { UiTooltip } from '@vertyll/ui/tooltip';
 import { UiTopBarAction } from '@vertyll/ui/top-bar';
+import { noop } from 'rxjs';
 import { InvitationAnswers } from '../../project/data-access/invitation-answers';
 import { Answer } from '../../shared/components/answer';
 import { Confirmations } from '../../shared/services/confirmations';
 import { Language } from '../../shared/services/language';
 import { NotificationState } from '../data-access/notification-state';
-import { NotificationDto } from '../defs/notification.defs';
+import { NotificationDto } from '../notification';
 import { answerableInvitations, routeOf } from '../utils/notification-route';
 import { NotificationDetails } from './notification-details';
 
@@ -127,7 +128,7 @@ export class NotificationBell {
         this.state.refreshNotifications();
         this.open.set(false);
       },
-      error: () => {},
+      error: noop,
     });
   }
 }

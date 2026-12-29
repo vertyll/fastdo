@@ -1,12 +1,14 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { UiOption } from '@vertyll/ui/select';
-import { ProjectRolePermissionEnum } from '../shared/enums/project-role-permission.enum';
-import { TaskPermissionEnum } from '../shared/enums/task-permission.enum';
+import { ProjectRolePermissionEnum } from '../shared/project-role-permission';
+import { TaskPermissionEnum } from '../shared/task-permission';
 import { Language } from '../shared/services/language';
 import { latest } from '../shared/utils/latest';
 import { ProjectsApi } from './data-access/projects-api';
-import { EstimationUnitEnum, ProjectCategory, ProjectStatus, WorkLogRules } from './defs/project.defs';
+import { EstimationUnitEnum, WorkLogRules } from './project';
+import { ProjectCategory } from './project-category';
+import { ProjectStatus } from './project-status';
 
 /**
  * The project whose pages are open, with its members, statuses and categories: loaded once by the space around the

@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { HttpApi } from '../../shared/services/http-api';
-import { UpdateProfilePayload, User } from '../defs/user.defs';
+import { UpdateProfilePayload, User } from '../user';
 
 @Injectable({
   providedIn: 'root',

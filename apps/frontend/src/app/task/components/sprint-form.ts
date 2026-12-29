@@ -20,7 +20,7 @@ import { FieldErrorPipe } from '../../shared/pipes/field-error-pipe';
 import { Messages } from '../../shared/services/messages';
 import { showInvalid, showServerErrors } from '../../shared/utils/form-errors';
 import { SprintApi } from '../data-access/sprint-api';
-import { Sprint, SprintPayload } from '../defs/sprint.defs';
+import { Sprint, SprintPayload } from '../sprint';
 
 export interface SprintFormData {
   readonly projectId: string;

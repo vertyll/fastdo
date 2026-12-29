@@ -135,5 +135,5 @@
 } @else if (resource.error()) {
   <app-load-failed (retry)="resource.reload()" />
 } @else {
-  <ui-loading active />
+  <ui-loading active class="page-loading" />
 }

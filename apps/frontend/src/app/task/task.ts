@@ -1,28 +1,20 @@
-import { ApiPaginatedResponse } from '../../shared/defs/api-response.defs';
-import { CommentVisibilityEnum } from '../../shared/enums/comment-visibility.enum';
-import { TaskPriorityEnum } from '../../shared/enums/task-priority.enum';
-import { TaskTypeEnum } from '../../shared/enums/task-type.enum';
-import { Sprint } from './sprint.defs';
-import { ObjectReference } from '../../shared/utils/object-reference';
+import { TaskPriorityEnum } from '../shared/task-priority';
+import { TaskTypeEnum } from '../shared/task-type';
+import { ObjectReference } from '../shared/utils/object-reference';
+import { Sprint } from './sprint';
+import { TaskComment } from './task-comment';
+import { TaskLink } from './task-link';
+import { TaskCategoryView, TaskReference, TaskStatusView, TaskUserView } from './task-view';
 
 /** How a task stands in the plan of its project; `null` where it was not planned. An epic has no epic or sprint. */
-export type TaskPlan = {
+export interface TaskPlan {
   type: TaskTypeEnum;
   epic: ObjectReference | null;
   sprint: ObjectReference | null;
   story_points: number | null;
   estimated_duration: string | null;
   due_date: string | null;
-};
-
-/** Another task, where only its name is shown. */
-export type TaskReference = {
-  id: string;
-  number: number;
-  name: string;
-  type: TaskTypeEnum;
-  completed: boolean;
-};
+}
 
 export type Task = TaskPlan & {
   id: string;
@@ -45,29 +37,7 @@ export type Task = TaskPlan & {
   version: number | null;
 };
 
-export type TaskUserView = {
-  id: string;
-  display_name: string;
-  avatar: ObjectReference | null;
-};
-
-export type TaskCategoryView = {
-  id: string;
-  name: string;
-  /** The language the name is in, which is another one than the page's where nobody wrote it in that. */
-  language: string;
-  color: string;
-};
-
-export type TaskStatusView = {
-  id: string;
-  name: string;
-  /** The language the name is in, as in `TaskCategoryView`. */
-  language: string;
-  color: string;
-};
-
-export type TaskListItem = {
+export interface TaskListItem {
   id: string;
   project: ObjectReference;
   number: number;
@@ -88,32 +58,18 @@ export type TaskListItem = {
   created_at: string;
   updated_at: string;
   version: number | null;
-};
+}
 
 /** A task of the signed-in person, from any project. */
-export type AssignedTask = {
+export interface AssignedTask {
   task: TaskReference;
   project: { id: string; name: string };
   priority: TaskPriorityEnum;
   due_date: string | null;
   status: TaskStatusView | null;
-};
-
-export enum TaskLinkTypeEnum {
-  BLOCKS = 'BLOCKS',
-  DUPLICATES = 'DUPLICATES',
-  RELATES_TO = 'RELATES_TO',
 }
 
-export type TaskLink = {
-  id: string;
-  type: TaskLinkTypeEnum;
-  /** Whether the task shown is the one that blocks or duplicates, rather than the other. */
-  outward: boolean;
-  task: TaskReference;
-};
-
-export type TaskDetails = {
+export interface TaskDetails {
   task: Task;
   status: TaskStatusView | null;
   epic: TaskReference | null;
@@ -125,41 +81,7 @@ export type TaskDetails = {
   comments: TaskComment[];
   permissions: string[];
   hidden_work_log_enabled: boolean;
-};
-
-export type WorkLogEntry = {
-  id: string;
-  task: ObjectReference;
-  author: TaskUserView;
-  /** Of ISO 8601, such as `PT1H30M`. */
-  duration: string;
-  work_date: string;
-  description: string | null;
-  hidden: boolean;
-  created_at: string;
-  updated_at: string;
-  version: number | null;
-};
-
-export type WorkLogPayload = {
-  /** Of ISO 8601, such as `PT1H30M`. */
-  duration: string;
-  work_date: string;
-  description: string | null;
-  hidden: boolean;
-};
-
-export type TaskComment = {
-  id: string;
-  task: ObjectReference;
-  author: TaskUserView;
-  content: string;
-  attachments: ObjectReference[];
-  visibility: CommentVisibilityEnum;
-  created_at: string;
-  updated_at: string;
-  version: number | null;
-};
+}
 
 export type CreateTaskPayload = Partial<TaskPlan> & {
   name: string;
@@ -175,12 +97,6 @@ export type CreateTaskPayload = Partial<TaskPlan> & {
 // Mirrors the back-end, which models UpdateTaskRequest separately from CreateTaskRequest.
 export type UpdateTaskPayload = CreateTaskPayload; // NOSONAR
 
-export type CommentPayload = {
-  content: string;
-  attachments: ObjectReference[];
-  visibility: CommentVisibilityEnum;
-};
-
 export enum TaskSortFieldEnum {
   CREATED_AT = 'created_at',
   UPDATED_AT = 'updated_at',
@@ -190,7 +106,7 @@ export enum TaskSortFieldEnum {
   DUE_DATE = 'due_date',
 }
 
-export type GetAllTasksSearchParams = {
+export interface GetAllTasksSearchParams {
   q?: string;
   status_id?: string;
   category_id?: string;
@@ -208,18 +124,11 @@ export type GetAllTasksSearchParams = {
   sort?: string;
   cursor?: string;
   limit?: number;
-};
-
-export type WorkLogVisibility = 'ALL' | 'HIDDEN' | 'VISIBLE';
-
-export type WorkLogPage = {
-  entries: ApiPaginatedResponse<WorkLogEntry>;
-  total_duration: string;
-};
+}
 
 /** Where a task was put: its status and sprint, and the task it stands before, or `null` at the end. */
-export type TaskPlacement = {
+export interface TaskPlacement {
   status: ObjectReference | null;
   sprint: ObjectReference | null;
   before: ObjectReference | null;
-};
+}

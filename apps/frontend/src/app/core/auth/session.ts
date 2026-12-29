@@ -1,8 +1,7 @@
-import { RoleEnum } from '../../shared/enums/role.enum';
+import { RoleEnum } from '../../shared/role';
 
 export interface Session {
-  user_id: string;
-  email: string;
+  user: { id: string; email: string };
   roles: RoleEnum[];
 }
 

@@ -22,7 +22,7 @@ What follows from that, and is worth knowing before changing anything in `src/ap
   another origin, whose cookies this page cannot read.
 - **Registration and password changes happen on Keycloak's pages**, reached through `/auth/authorize?kc_action=…`.
   The gateway only relays actions it recognizes.
-- The signed-in user is whatever `GET /auth/session` returns — `{ userId, email, roles }`.
+- The signed-in user is whatever `GET /auth/session` returns — `{ user: { id, email }, roles }`.
 
 ## Losing the session is a gateway concern
 

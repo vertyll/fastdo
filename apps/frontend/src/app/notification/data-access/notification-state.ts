@@ -7,7 +7,7 @@ import {
   NotificationSettingsDto,
   NotificationWsEvent,
   UpdateNotificationSettingsDto,
-} from '../defs/notification.defs';
+} from '../notification';
 import { NotificationApi } from './notification-api';
 import { NotificationWebSocket } from './notification-websocket';
 
@@ -51,7 +51,7 @@ export class NotificationState {
       .subscribe(event => this.handleWsEvent(event));
   }
 
-  public markAsRead(id: string): Observable<void | null> {
+  public markAsRead(id: string): Observable<unknown> {
     return this.notificationApiService.markAsRead([id]).pipe(
       tap(() => {
         this.updateNotifications(n => (n.id === id ? { ...n, is_read: true } : n));
@@ -61,7 +61,7 @@ export class NotificationState {
     );
   }
 
-  public markAllAsRead(): Observable<void | null> {
+  public markAllAsRead(): Observable<unknown> {
     return this.notificationApiService.markAllAsRead().pipe(
       tap(() => {
         this.updateNotifications(n => ({ ...n, is_read: true }));
@@ -71,7 +71,7 @@ export class NotificationState {
     );
   }
 
-  public dismiss(id: string): Observable<void | null> {
+  public dismiss(id: string): Observable<unknown> {
     return this.notificationApiService.dismiss([id]).pipe(
       tap(() => {
         this._notifications.update(current => current.filter(n => n.id !== id));
@@ -81,7 +81,7 @@ export class NotificationState {
     );
   }
 
-  public dismissAll(): Observable<void | null> {
+  public dismissAll(): Observable<unknown> {
     return this.notificationApiService.dismissAll().pipe(
       tap(() => {
         this._notifications.set([]);

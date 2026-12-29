@@ -1,14 +1,8 @@
-<div class="lead">
-  <h1 uiHeading size="display">{{ 'interface.home.title' | translate }}</h1>
-  <p uiText size="lead" tone="muted">{{ 'interface.home.lead' | translate }}</p>
+<h1 uiHeading size="large">{{ 'interface.home.title' | translate }}</h1>
+<p>{{ 'interface.home.lead' | translate }}</p>
+<div class="ways">
   <button uiButton type="button" (click)="signIn()">{{ 'interface.auth.signInWithKeycloak' | translate }}</button>
+  <button uiButton type="button" appearance="outlined" (click)="signUp()">
+    {{ 'interface.auth.signUp' | translate }}
+  </button>
 </div>
-<ui-grid [columns]="4" minColumnWidth="14rem">
-  @for (feature of features; track feature.key) {
-    <ui-card>
-      <ng-icon size="24" [name]="feature.icon" />
-      <h2 uiHeading size="small">{{ 'interface.home.' + feature.key + '.title' | translate }}</h2>
-      <p uiText tone="muted">{{ 'interface.home.' + feature.key + '.text' | translate }}</p>
-    </ui-card>
-  }
-</ui-grid>

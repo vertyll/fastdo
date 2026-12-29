@@ -18,7 +18,7 @@ export class InvitationAnswers {
   /** How many were answered so far, for a list of them to load anew. */
   public readonly given = this._given.asReadonly();
 
-  public answer(invitationId: string, projectId: string | null, accept: boolean): Observable<void> {
+  public answer(invitationId: string, projectId: string | null, accept: boolean): Observable<unknown> {
     this._answering.set(invitationId);
     const answer$ = accept ? this.api.acceptInvitation(invitationId) : this.api.rejectInvitation(invitationId);
     return answer$.pipe(

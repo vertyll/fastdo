@@ -17,13 +17,13 @@ import { UiField, UiInput } from '@vertyll/ui/field';
 import { UiFormGrid, UiFormWide } from '@vertyll/ui/form-layout';
 import { today } from '@vertyll/ui/utilities';
 import { finalize } from 'rxjs';
-import { WorkLogRules } from '../../project/defs/project.defs';
+import { WorkLogRules } from '../../project/project';
 import { FieldErrorPipe } from '../../shared/pipes/field-error-pipe';
 import { Messages } from '../../shared/services/messages';
 import { durationValidator, formatDuration, minutesOf, parseDuration, toDuration } from '../../shared/utils/duration';
 import { showInvalid, showServerErrors } from '../../shared/utils/form-errors';
 import { TasksApi } from '../data-access/tasks-api';
-import { WorkLogEntry, WorkLogPayload } from '../defs/task.defs';
+import { WorkLogEntry, WorkLogPayload } from '../work-log';
 
 export interface WorkLogFormData {
   readonly taskId: string;

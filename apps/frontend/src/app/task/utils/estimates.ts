@@ -1,6 +1,6 @@
-import { EstimationUnitEnum } from '../../project/defs/project.defs';
+import { EstimationUnitEnum } from '../../project/project';
 import { minutesOf } from '../../shared/utils/duration';
-import { TaskListItem } from '../defs/task.defs';
+import { TaskListItem } from '../task';
 
 /** How much a task is thought to take, in points or in minutes as its project estimates; `null` where nobody said. */
 export function estimateOf(

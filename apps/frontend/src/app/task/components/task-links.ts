@@ -1,21 +1,23 @@
 import { Component, inject, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
-import { heroXMark } from '@ng-icons/heroicons/outline';
+import { heroPlus, heroXMark } from '@ng-icons/heroicons/outline';
 import { TranslatePipe } from '@ngx-translate/core';
 import { UiButton } from '@vertyll/ui/button';
 import { UiList, UiListItem } from '@vertyll/ui/list';
 import { ProjectSpace } from '../../project/project-space';
 import { TasksApi } from '../data-access/tasks-api';
-import { TaskLink } from '../defs/task.defs';
+import { TaskLink } from '../task-link';
 import { LinkDialogs } from '../link-dialogs';
 import { TaskType } from './task-type';
+import { UiTooltip } from '@vertyll/ui/tooltip';
+import { noop } from 'rxjs';
 
 /** How a task is tied to others: what it blocks, what blocks it, and what it is like. */
 @Component({
   selector: 'app-task-links',
-  imports: [NgIconComponent, RouterLink, TaskType, TranslatePipe, UiButton, UiList, UiListItem],
-  viewProviders: [provideIcons({ heroXMark })],
+  imports: [NgIconComponent, RouterLink, TaskType, TranslatePipe, UiButton, UiList, UiListItem, UiTooltip],
+  viewProviders: [provideIcons({ heroPlus, heroXMark })],
   templateUrl: './task-links.html',
   styleUrl: './task-items.css',
 })
@@ -37,6 +39,6 @@ export class TaskLinks {
   }
 
   protected remove(link: TaskLink): void {
-    this.api.unlink(link.id).subscribe({ next: () => this.changed.emit(), error: () => {} });
+    this.api.unlink(link.id).subscribe({ next: () => this.changed.emit(), error: noop });
   }
 }

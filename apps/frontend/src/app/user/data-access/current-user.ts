@@ -1,7 +1,7 @@
 import { effect, inject, Injectable, signal } from '@angular/core';
 import { Observable, tap } from 'rxjs';
 import { AuthStore } from '../../core/auth/auth-store';
-import { UpdateProfilePayload, User } from '../defs/user.defs';
+import { UpdateProfilePayload, User } from '../user';
 import { UserApi } from './user-api';
 
 /** The signed-in person's profile, shared by the top bar and the profile page. */

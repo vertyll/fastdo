@@ -1,7 +1,7 @@
 import { addDays } from '@vertyll/ui/utilities';
 import { minutesOf } from '../../shared/utils/duration';
-import { ProjectWorkLog } from '../defs/report.defs';
-import { TaskUserView } from '../defs/task.defs';
+import { ProjectWorkLog } from '../report';
+import { TaskUserView } from '../task-view';
 
 type WorkedDays = ProjectWorkLog['days'];
 

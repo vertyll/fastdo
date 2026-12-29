@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
-import { catchError, Observable, shareReplay, throwError } from 'rxjs';
-import { StoredFile } from '../defs/file.defs';
+import { catchError, noop, Observable, shareReplay, throwError } from 'rxjs';
+import { StoredFile } from '../file';
 import { FileApi } from './file-api';
 
 /** What is known of the files that are stored. A file never changes, so each is asked about once. */
@@ -28,7 +28,7 @@ export class StoredFiles {
   public open(fileId: string): void {
     this.api.requestDownload(fileId).subscribe({
       next: ({ download_url }) => window.open(download_url, '_blank', 'noopener'),
-      error: () => {},
+      error: noop,
     });
   }
 }

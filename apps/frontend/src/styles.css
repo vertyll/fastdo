@@ -16,6 +16,15 @@ body {
   color: var(--ui-color-primary);
 }
 
+/* What stands in for a whole page, or for the page of a project's tab, is in the middle of the room it has. */
+.page-loading {
+  margin-block: max(0rem, (100dvh - 24rem) / 2);
+}
+
+.tab-loading {
+  margin-block: max(0rem, (100dvh - 34rem) / 2);
+}
+
 #unavailable {
   margin: 0;
   padding: 4rem 1.5rem;

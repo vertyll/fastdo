@@ -1,12 +1,12 @@
 import { Injectable } from '@angular/core';
 import { Observable, map } from 'rxjs';
-import { ApiPaginatedResponse } from '../../shared/defs/api-response.defs';
+import { ApiPaginatedResponse } from '../../shared/api-response';
 import {
   NotificationDto,
   NotificationSettingsDto,
   UnreadCountDto,
   UpdateNotificationSettingsDto,
-} from '../defs/notification.defs';
+} from '../notification';
 import { HttpApi } from '../../shared/services/http-api';
 
 const NOTIFICATIONS = '/notifications';
@@ -30,20 +30,20 @@ export class NotificationApi extends HttpApi {
       .pipe(map(response => response.unread));
   }
 
-  public markAsRead(ids: string[]): Observable<void> {
-    return this.http.post<void>(`${this.baseUrl}${NOTIFICATIONS}/readings`, { notification_ids: ids });
+  public markAsRead(ids: string[]): Observable<unknown> {
+    return this.http.post(`${this.baseUrl}${NOTIFICATIONS}/readings`, { notification_ids: ids });
   }
 
-  public markAllAsRead(): Observable<void> {
-    return this.http.post<void>(`${this.baseUrl}${NOTIFICATIONS}/readings`, { all: true });
+  public markAllAsRead(): Observable<unknown> {
+    return this.http.post(`${this.baseUrl}${NOTIFICATIONS}/readings`, { all: true });
   }
 
-  public dismiss(ids: string[]): Observable<void> {
-    return this.http.post<void>(`${this.baseUrl}${NOTIFICATIONS}/dismissals`, { notification_ids: ids });
+  public dismiss(ids: string[]): Observable<unknown> {
+    return this.http.post(`${this.baseUrl}${NOTIFICATIONS}/dismissals`, { notification_ids: ids });
   }
 
-  public dismissAll(): Observable<void> {
-    return this.http.post<void>(`${this.baseUrl}${NOTIFICATIONS}/dismissals`, { all: true });
+  public dismissAll(): Observable<unknown> {
+    return this.http.post(`${this.baseUrl}${NOTIFICATIONS}/dismissals`, { all: true });
   }
 
   public getSettings(): Observable<NotificationSettingsDto> {

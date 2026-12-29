@@ -15,7 +15,7 @@ import { ProjectSpace } from './project-space';
     } @else if (space.failed()) {
       <app-load-failed (retry)="space.reload()" />
     } @else {
-      <ui-loading active />
+      <ui-loading active class="page-loading" />
     }
   `,
 })

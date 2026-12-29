@@ -9,7 +9,7 @@ import { ProjectSpace } from '../../project/project-space';
 import { ColorLabel } from '../../shared/components/color-label';
 import { AppDatePipe } from '../../shared/pipes/app-date-pipe';
 import { EstimatePipe } from '../pipes/estimate-pipe';
-import { TaskListItem } from '../defs/task.defs';
+import { TaskListItem } from '../task';
 import { estimateOf } from '../utils/estimates';
 import { isOverdue, PRIORITY_TONES } from '../utils/task-looks';
 import { AssigneesChange, TaskAssignees } from './task-assignees';

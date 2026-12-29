@@ -1,7 +1,7 @@
 import { HttpEventType, provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { FileScopeEnum, UploadStep } from '../defs/file.defs';
+import { FileScopeEnum, UploadStep } from '../file';
 import { FileUpload } from './file-upload';
 
 describe('FileUpload', () => {

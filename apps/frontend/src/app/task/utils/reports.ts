@@ -1,4 +1,4 @@
-import { Sprint } from '../defs/sprint.defs';
+import { Sprint } from '../sprint';
 
 export interface Share {
   readonly name: string;

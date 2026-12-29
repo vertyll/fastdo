@@ -19,6 +19,7 @@
       appearance="text"
       [disabled]="disabled()"
       [attr.aria-label]="'interface.file.remove' | translate"
+      [uiTooltip]="'interface.file.remove' | translate"
       (click)="remove(id)"
     >
       <ng-icon name="heroXMark" size="18" />
@@ -39,6 +40,7 @@
       type="button"
       appearance="text"
       [attr.aria-label]="'interface.file.cancel' | translate: { name: upload.file.name }"
+      [uiTooltip]="'interface.file.cancel' | translate: { name: upload.file.name }"
       (click)="cancel(upload.file)"
     >
       <ng-icon name="heroXMark" size="18" />

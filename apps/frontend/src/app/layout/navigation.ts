@@ -1,4 +1,4 @@
-import { RoleEnum } from '../shared/enums/role.enum';
+import { RoleEnum } from '../shared/role';
 
 /** A place of the application, or something that can be begun there. */
 export interface Place {

@@ -3,7 +3,7 @@ import { CanActivateFn, Router, UrlTree } from '@angular/router';
 import { map } from 'rxjs';
 import { Auth } from '../auth/auth';
 import { AuthStore } from '../auth/auth-store';
-import { RoleEnum } from '../../shared/enums/role.enum';
+import { RoleEnum } from '../../shared/role';
 
 export const adminGuard: CanActivateFn = () => {
   const router = inject(Router);

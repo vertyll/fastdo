@@ -6,8 +6,8 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { UiButton } from '@vertyll/ui/button';
 import { UiFormActions, UiFormSection } from '@vertyll/ui/form-layout';
 import { UiLoading } from '@vertyll/ui/loading';
-import { finalize, switchMap } from 'rxjs';
-import { ProjectRolePermissionEnum } from '../shared/enums/project-role-permission.enum';
+import { finalize, noop, switchMap } from 'rxjs';
+import { ProjectRolePermissionEnum } from '../shared/project-role-permission';
 import { Confirmations } from '../shared/services/confirmations';
 import { Messages } from '../shared/services/messages';
 import { showInvalid, showServerErrors } from '../shared/utils/form-errors';
@@ -99,7 +99,7 @@ export class ProjectSettingsPage {
           this.messages.success('interface.project.deleteSuccess');
           void this.router.navigate(['/projects']);
         },
-        error: () => {},
+        error: noop,
       });
     }
   }

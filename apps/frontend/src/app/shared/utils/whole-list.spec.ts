@@ -1,5 +1,5 @@
 import { Observable, of } from 'rxjs';
-import { ApiPaginatedResponse } from '../defs/api-response.defs';
+import { ApiPaginatedResponse } from '../api-response';
 import { wholeList } from './whole-list';
 
 const LIMIT = 100;

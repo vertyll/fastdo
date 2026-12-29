@@ -1,13 +1,14 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { HttpApi } from '../../shared/services/http-api';
-import { ProjectStatusDraft, StatusStageEnum, Translation } from '../defs/project.defs';
+import { ProjectStatusDraft, StatusStageEnum } from '../project-status';
+import { Translation } from '../project-translation';
 
-export type StatusPayload = {
+export interface StatusPayload {
   color: string;
   stage: StatusStageEnum;
   translations: Translation[];
-};
+}
 
 export type UpdateStatusPayload = StatusPayload & {
   is_active: boolean;
@@ -36,12 +37,12 @@ export class ProjectStatusApi extends HttpApi {
     });
   }
 
-  public delete(projectId: string, statusId: string): Observable<void> {
-    return this.http.delete<void>(`${this.path(projectId)}/${statusId}`);
+  public delete(projectId: string, statusId: string): Observable<unknown> {
+    return this.http.delete(`${this.path(projectId)}/${statusId}`);
   }
 
   /** Puts all the statuses of the project in an order, which is that of the columns of its board. */
-  public reorder(projectId: string, statusIds: string[]): Observable<void> {
-    return this.http.put<void>(`${this.path(projectId)}/order`, { status_ids: statusIds });
+  public reorder(projectId: string, statusIds: string[]): Observable<unknown> {
+    return this.http.put(`${this.path(projectId)}/order`, { status_ids: statusIds });
   }
 }

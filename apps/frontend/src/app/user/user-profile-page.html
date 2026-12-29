@@ -62,7 +62,7 @@
       @if (security.hasValue() && security.value(); as settings) {
         <button uiButton type="button" appearance="outlined" (click)="account.toggleSecondFactor(settings)">
           {{
-            (settings.two_factor.credential_id ? 'interface.auth.turnOffTwoFactor' : 'interface.auth.turnOnTwoFactor')
+            (settings.two_factor.credential ? 'interface.auth.turnOffTwoFactor' : 'interface.auth.turnOnTwoFactor')
               | translate
           }}
         </button>
@@ -75,5 +75,5 @@
 } @else if (users.failed()) {
   <app-load-failed (retry)="users.load()" />
 } @else {
-  <ui-loading active />
+  <ui-loading active class="page-loading" />
 }

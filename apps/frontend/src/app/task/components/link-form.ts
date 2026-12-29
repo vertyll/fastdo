@@ -9,12 +9,13 @@ import { UiFormGrid } from '@vertyll/ui/form-layout';
 import { UiLoadMore } from '@vertyll/ui/load-more';
 import { UiCombobox, UiSelect } from '@vertyll/ui/select';
 import { debouncedSignal } from '@vertyll/ui/utilities';
-import { finalize } from 'rxjs';
+import { finalize, noop } from 'rxjs';
 import { FieldErrorPipe } from '../../shared/pipes/field-error-pipe';
 import { endlessList } from '../../shared/utils/endless-list';
 import { showInvalid } from '../../shared/utils/form-errors';
 import { TasksApi } from '../data-access/tasks-api';
-import { TaskLinkTypeEnum, TaskSortFieldEnum } from '../defs/task.defs';
+import { TaskSortFieldEnum } from '../task';
+import { TaskLinkTypeEnum } from '../task-link';
 
 export interface LinkFormData {
   readonly projectId: string;
@@ -102,6 +103,6 @@ export class LinkForm {
     this.api
       .link(from, to, chosen.type)
       .pipe(finalize(() => this.saving.set(false)))
-      .subscribe({ next: () => this.dialog.close(true), error: () => {} });
+      .subscribe({ next: () => this.dialog.close(true), error: noop });
   }
 }

@@ -20,8 +20,9 @@ end where a page needs all at once, such as the board. A cursor holds only for t
 with, so changing them starts from the first page. `sort` takes
 the names of fields, with `-` before one to go from the last to the first.
 
-Fields and parameters are in `snake_case`, and the types in `defs/` name them as the API does, so nothing is translated
-between the two. The controls of a form carry the same names, which is how a refusal finds its field.
+Fields and parameters are in `snake_case`, and the types of each feature, such as those in `task/task.ts`, name them
+as the API does, so nothing is translated between the two. The controls of a form carry the same names, which is how a
+refusal finds its field.
 
 ## A refusal is an RFC 9457 problem document
 

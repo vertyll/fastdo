@@ -2,6 +2,7 @@ import { HttpClient, provideHttpClient, withInterceptors } from '@angular/common
 import { HttpTestingController, TestRequest, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { noop } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { Messages } from '../../shared/services/messages';
 import { AuthStore } from '../auth/auth-store';
@@ -26,9 +27,7 @@ describe('errorInterceptor', () => {
   });
 
   function refuse(body: object | null, status: number): void {
-    TestBed.inject(HttpClient)
-      .post('/tasks', {})
-      .subscribe({ error: () => {} });
+    TestBed.inject(HttpClient).post('/tasks', {}).subscribe({ error: noop });
     TestBed.inject(HttpTestingController).expectOne('/tasks').flush(body, { status, statusText: 'Refused' });
   }
 
@@ -52,7 +51,7 @@ describe('errorInterceptor', () => {
   });
 
   describe('for a signed-in reader refused with 401', () => {
-    const session = { user_id: '1', email: 'reader@test.local', roles: [] };
+    const session = { user: { id: '1', email: 'reader@test.local' }, roles: [] };
 
     beforeEach(() => TestBed.inject(AuthStore).setSession(session));
 
@@ -79,8 +78,8 @@ describe('errorInterceptor', () => {
 
     it('asks once for calls refused together, and signs in once', () => {
       const http = TestBed.inject(HttpClient);
-      http.get('/tasks').subscribe({ error: () => {} });
-      http.get('/projects').subscribe({ error: () => {} });
+      http.get('/tasks').subscribe({ error: noop });
+      http.get('/projects').subscribe({ error: noop });
       const backend = TestBed.inject(HttpTestingController);
       backend.expectOne('/tasks').flush(null, { status: 401, statusText: 'Unauthorized' });
       backend.expectOne('/projects').flush(null, { status: 401, statusText: 'Unauthorized' });

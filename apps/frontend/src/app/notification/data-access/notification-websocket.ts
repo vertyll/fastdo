@@ -3,7 +3,7 @@ import { Client, IMessage } from '@stomp/stompjs';
 import { Subject } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { AuthStore } from '../../core/auth/auth-store';
-import { NotificationDto, NotificationWsEvent } from '../defs/notification.defs';
+import { NotificationDto, NotificationWsEvent } from '../notification';
 
 type ConnectionStatus = 'disconnected' | 'connecting' | 'connected';
 

@@ -1,26 +1,22 @@
 import { HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { ApiPaginatedResponse, PageParams } from '../../shared/defs/api-response.defs';
+import { ApiPaginatedResponse, PageParams } from '../../shared/api-response';
 import { HttpApi } from '../../shared/services/http-api';
 import { MOST_AT_ONCE, WholeList, wholeList } from '../../shared/utils/whole-list';
 import {
   AssignedTask,
-  CommentPayload,
   CreateTaskPayload,
   GetAllTasksSearchParams,
   Task,
-  TaskComment,
   TaskDetails,
-  TaskLinkTypeEnum,
   TaskListItem,
   TaskPlacement,
   UpdateTaskPayload,
-  WorkLogEntry,
-  WorkLogPage,
-  WorkLogPayload,
-  WorkLogVisibility,
-} from '../defs/task.defs';
+} from '../task';
+import { CommentPayload, TaskComment } from '../task-comment';
+import { TaskLinkTypeEnum } from '../task-link';
+import { WorkLogEntry, WorkLogPage, WorkLogPayload, WorkLogVisibility } from '../work-log';
 import { referencesTo, referenceTo } from '../../shared/utils/object-reference';
 
 const TASKS = '/tasks';
@@ -63,12 +59,12 @@ export class TasksApi extends HttpApi {
     });
   }
 
-  public delete(taskId: string, version: number | null): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}${TASKS}/${taskId}`, { headers: this.ifMatch(version) });
+  public delete(taskId: string, version: number | null): Observable<unknown> {
+    return this.http.delete(`${this.baseUrl}${TASKS}/${taskId}`, { headers: this.ifMatch(version) });
   }
 
-  public deleteAll(taskIds: string[]): Observable<void> {
-    return this.http.post<void>(`${this.baseUrl}${TASKS}/archivals`, { task_ids: taskIds });
+  public deleteAll(taskIds: string[]): Observable<unknown> {
+    return this.http.post(`${this.baseUrl}${TASKS}/archivals`, { task_ids: taskIds });
   }
 
   public createComment(taskId: string, payload: CommentPayload): Observable<TaskComment> {
@@ -100,12 +96,12 @@ export class TasksApi extends HttpApi {
     });
   }
 
-  public deleteWorkLogEntry(entryId: string): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}/work-log-entries/${entryId}`);
+  public deleteWorkLogEntry(entryId: string): Observable<unknown> {
+    return this.http.delete(`${this.baseUrl}/work-log-entries/${entryId}`);
   }
 
-  public deleteComment(commentId: string): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}/task-comments/${commentId}`);
+  public deleteComment(commentId: string): Observable<unknown> {
+    return this.http.delete(`${this.baseUrl}/task-comments/${commentId}`);
   }
 
   public changeStatus(taskId: string, statusId: string | null, version: number | null): Observable<Task> {
@@ -140,7 +136,7 @@ export class TasksApi extends HttpApi {
     return this.http.post(`${this.baseUrl}${TASKS}/${taskId}/links`, { target: { id: targetTaskId }, type });
   }
 
-  public unlink(linkId: string): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}/task-links/${linkId}`);
+  public unlink(linkId: string): Observable<unknown> {
+    return this.http.delete(`${this.baseUrl}/task-links/${linkId}`);
   }
 }

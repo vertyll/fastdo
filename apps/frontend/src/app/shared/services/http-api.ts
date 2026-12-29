@@ -2,7 +2,7 @@ import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { ApiListResponse } from '../defs/api-response.defs';
+import { ApiListResponse } from '../api-response';
 
 /** What every service that calls the gateway shares: its address, and the header that guards against lost updates. */
 export abstract class HttpApi {

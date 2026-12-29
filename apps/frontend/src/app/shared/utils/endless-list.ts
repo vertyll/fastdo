@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { computed, inject, linkedSignal, Signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { Observable } from 'rxjs';
-import { ApiPaginatedResponse } from '../defs/api-response.defs';
+import { ApiPaginatedResponse } from '../api-response';
 
 /** A list that is loaded page by page, as a person comes to its end. */
 export interface EndlessList<T> {

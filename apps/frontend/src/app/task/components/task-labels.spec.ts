@@ -4,9 +4,9 @@ import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 import { ProjectSpace } from '../../project/project-space';
-import { TaskPriorityEnum } from '../../shared/enums/task-priority.enum';
-import { TaskTypeEnum } from '../../shared/enums/task-type.enum';
-import { Task } from '../defs/task.defs';
+import { TaskPriorityEnum } from '../../shared/task-priority';
+import { TaskTypeEnum } from '../../shared/task-type';
+import { Task } from '../task';
 import { TaskLabels } from './task-labels';
 
 const DESIGN = { id: 'c1', name: 'Design', language: 'en', color: '#3b82f6' };

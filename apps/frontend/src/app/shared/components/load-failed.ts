@@ -17,5 +17,5 @@ import { UiEmptyState } from '@vertyll/ui/empty-state';
   `,
 })
 export class LoadFailed {
-  public readonly retry = output<void>();
+  public readonly retry = output();
 }

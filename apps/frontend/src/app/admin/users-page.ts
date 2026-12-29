@@ -1,4 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
+import { NgIconComponent, provideIcons } from '@ng-icons/core';
+import { heroPencilSquare } from '@ng-icons/heroicons/outline';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { TranslatePipe } from '@ngx-translate/core';
 import { UiFilterBar } from '@vertyll/ui/filter';
@@ -10,7 +12,7 @@ import { UiPageHeader } from '@vertyll/ui/layout';
 import { UiLoading } from '@vertyll/ui/loading';
 import { querySignal } from '@vertyll/ui/router';
 import { UiScrollArea } from '@vertyll/ui/scroll-area';
-import { UiTable, UiTableActions, UiTableBar, UiTableCell } from '@vertyll/ui/table';
+import { UiTable, UiTableActions, UiTableBar, UiTableCell, UiTableSticky } from '@vertyll/ui/table';
 import { RowsSkeleton } from '../shared/components/rows-skeleton';
 import { LoadFailed } from '../shared/components/load-failed';
 import { Paginator } from '../shared/components/paginator';
@@ -20,12 +22,14 @@ import { latest } from '../shared/utils/latest';
 import { pageQuery } from '../shared/utils/list-query';
 import { UserRoles } from './components/user-roles';
 import { RoleAdminApi } from './data-access/role-admin-api';
-import { AdminUser } from './defs/role.defs';
+import { AdminUser } from './admin-user';
 import { nameOf } from './utils/admin-user';
+import { UiTooltip } from '@vertyll/ui/tooltip';
 
 @Component({
   selector: 'app-users-page',
   imports: [
+    NgIconComponent,
     RowsSkeleton,
     UiFilterBar,
     LoadFailed,
@@ -42,7 +46,10 @@ import { nameOf } from './utils/admin-user';
     UiTableActions,
     UiTableBar,
     UiTableCell,
+    UiTableSticky,
+    UiTooltip,
   ],
+  viewProviders: [provideIcons({ heroPencilSquare })],
   templateUrl: './users-page.html',
   styleUrl: './admin-page.css',
 })

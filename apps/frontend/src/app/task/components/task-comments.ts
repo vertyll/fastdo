@@ -5,15 +5,16 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { UiBadge } from '@vertyll/ui/badge';
 import { UiButton } from '@vertyll/ui/button';
 import { UiMenu, UiMenuItem, UiMenuTrigger } from '@vertyll/ui/menu';
+import { noop } from 'rxjs';
 import { AuthStore } from '../../core/auth/auth-store';
 import { Attachment } from '../../file/components/attachment';
 import { LinkedText } from '../../shared/components/linked-text';
 import { Avatar } from '../../shared/components/avatar';
-import { CommentVisibilityEnum } from '../../shared/enums/comment-visibility.enum';
+import { CommentVisibilityEnum } from '../../shared/comment-visibility';
 import { AppDatePipe } from '../../shared/pipes/app-date-pipe';
 import { Confirmations } from '../../shared/services/confirmations';
 import { TasksApi } from '../data-access/tasks-api';
-import { TaskComment } from '../defs/task.defs';
+import { TaskComment } from '../task-comment';
 import { CommentForm } from './comment-form';
 
 @Component({
@@ -61,7 +62,7 @@ export class TaskComments {
 
   protected async delete(comment: TaskComment): Promise<void> {
     if (await this.confirmations.destructive('interface.task.deleteComment', 'interface.task.deleteCommentText')) {
-      this.api.deleteComment(comment.id).subscribe({ next: () => this.changed.emit(), error: () => {} });
+      this.api.deleteComment(comment.id).subscribe({ next: () => this.changed.emit(), error: noop });
     }
   }
 }

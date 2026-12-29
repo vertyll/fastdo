@@ -9,8 +9,8 @@ import { UiEmptyState } from '@vertyll/ui/empty-state';
 import { UiPageHeader } from '@vertyll/ui/layout';
 import { UiNavBar, UiNavBarItem } from '@vertyll/ui/nav';
 import { Avatar } from '../shared/components/avatar';
-import { ProjectRolePermissionEnum } from '../shared/enums/project-role-permission.enum';
-import { TaskPermissionEnum } from '../shared/enums/task-permission.enum';
+import { ProjectRolePermissionEnum } from '../shared/project-role-permission';
+import { TaskPermissionEnum } from '../shared/task-permission';
 import { ProjectSpace } from './project-space';
 
 const TASK_PAGES = ['backlog', 'board', 'tasks', 'reports', 'time'];
