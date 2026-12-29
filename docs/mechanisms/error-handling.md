@@ -27,7 +27,8 @@ second message for the same failure: the interceptor's is the service's own key,
 written at the call site.
 
 It stays quiet for two failures on purpose — a validation refusal, because the form renders `fields` next to the
-inputs the person has to fix, and `401`, because it is answered by signing the person out.
+inputs the person has to fix, and `401` once the session has ended, because it is answered by
+[signing in again](../authentication.md#losing-the-session-is-a-gateway-concern).
 
 What a component still owns is the **state**: a list that failed to load renders a distinct failed state rather than
 an empty one, because "nothing here" and "we could not ask" are different answers to the reader.

@@ -30,6 +30,10 @@ Access tokens are short-lived and the gateway refreshes them behind the cookie. 
 Keycloak revokes the whole session if a spent one is replayed, so the gateway runs one refresh per refresh token,
 across its replicas too.
 
-Nothing in the front end participates in that, and nothing should try to: a 401 means the session is gone, and the
-only correct response is to clear local auth state and let the user sign in again. Retrying the request, or refreshing
-anything from here, cannot help.
+Nothing in the front end participates in that, and nothing should try to: retrying the request, or refreshing anything
+from here, cannot help. After a `401`, `errorInterceptor` asks `GET /auth/session` whether the session still stands,
+once for the calls refused together:
+
+- It is gone: the local state is cleared and the reader signs in again, back to the page they were on.
+- It stands: a service refused a valid session's token, such as after Keycloak's keys changed. Signing in would bring
+  the same token and the same refusal, over and over, so the failure is shown like any other.
