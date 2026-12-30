@@ -5,8 +5,8 @@ What the VEDS API answers when it refuses a call, and where the front-end turns 
 Every service answers a failed call the same way, as `application/problem+json`:
 
 ```json
-{ "type": "urn:veds:error:project.invitation.expired", "title": "Gone", "status": 410,
-  "instance": "/projects/0193…/invitations/0194…", "code": "project.invitation.expired", "params": {} }
+{ "type": "https://github.com/vertyll/veds/blob/main/docs/problems.md#project-invitation-expired",
+  "title": "Project invitation expired", "status": 410, "code": "project.invitation.expired" }
 ```
 
 | Member   | What to do with it                                                                   |
