@@ -2,7 +2,7 @@
 
 ## One catalog, from the back end
 
-`CatalogueLoader` (`src/app/core/i18n/catalogue-loader.ts`) loads every text the interface shows with one request,
+`CatalogLoader` (`src/app/core/i18n/catalog-loader.ts`) loads every text the interface shows with one request,
 `GET /translations/{language}`: its own labels, titles and hints under `interface.*`, and every key a service can put
 in a response. FastDo ships no text itself, so an administrator can correct every word of it.
 

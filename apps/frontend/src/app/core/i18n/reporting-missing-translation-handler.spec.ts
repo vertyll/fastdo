@@ -34,6 +34,6 @@ describe('ReportingMissingTranslationHandler', () => {
     translate.instant('interface.task.title');
     translate.instant('interface.task.title');
     expect(warn).toHaveBeenCalledTimes(1);
-    expect(warn).toHaveBeenCalledWith('The pl catalogue has no translation for "interface.task.title"');
+    expect(warn).toHaveBeenCalledWith('The pl catalog has no translation for "interface.task.title"');
   });
 });

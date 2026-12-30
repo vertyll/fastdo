@@ -4,17 +4,17 @@ import { TestBed } from '@angular/core/testing';
 import { firstValueFrom } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { environment } from '../../../environments/environment';
-import { CatalogueLoader } from './catalogue-loader';
+import { CatalogLoader } from './catalog-loader';
 
-describe('CatalogueLoader', () => {
-  let loader: CatalogueLoader;
+describe('CatalogLoader', () => {
+  let loader: CatalogLoader;
   let http: HttpTestingController;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting(), CatalogueLoader],
+      providers: [provideHttpClient(), provideHttpClientTesting(), CatalogLoader],
     });
-    loader = TestBed.inject(CatalogueLoader);
+    loader = TestBed.inject(CatalogLoader);
     http = TestBed.inject(HttpTestingController);
   });
 

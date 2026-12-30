@@ -25,7 +25,7 @@ import { forkJoin } from 'rxjs';
 import { routes } from './app.routes';
 import { Auth } from './core/auth/auth';
 import { AuthStore } from './core/auth/auth-store';
-import { CatalogueLoader } from './core/i18n/catalogue-loader';
+import { CatalogLoader } from './core/i18n/catalog-loader';
 import { IcuMessageCompiler } from './core/i18n/icu-message-compiler';
 import { initializeLanguage } from './core/i18n/language-initializer';
 import { ReportingMissingTranslationHandler } from './core/i18n/reporting-missing-translation-handler';
@@ -57,7 +57,7 @@ export const appConfig: ApplicationConfig = {
     ),
     { provide: TitleStrategy, useExisting: TranslatedTitleStrategy },
     provideTranslateService(),
-    provideTranslateLoader(CatalogueLoader),
+    provideTranslateLoader(CatalogLoader),
     provideTranslateCompiler(IcuMessageCompiler),
     provideMissingTranslationHandler(ReportingMissingTranslationHandler),
     // The texts and who is signed in, before the first page shows.

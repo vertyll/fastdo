@@ -7,7 +7,7 @@ export const languageInterceptor: HttpInterceptorFn = (req, next) => {
   if (!req.url.startsWith(environment.apiUrl)) {
     return next(req);
   }
-  // The language is set at start-up, before the first call to the API; the catalogue loads without interceptors.
+  // The language is set at start-up, before the first call to the API; the catalog loads without interceptors.
   const lang = inject(Language).current();
 
   return next(

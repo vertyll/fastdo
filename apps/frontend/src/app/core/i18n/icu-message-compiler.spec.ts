@@ -4,7 +4,7 @@ import { provideTranslateCompiler, provideTranslateService, TranslateService } f
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { IcuMessageCompiler } from './icu-message-compiler';
 
-// Messages as the catalogues hold them; the expected texts are what the earlier messageformat compiler rendered.
+// Messages as the catalogs hold them; the expected texts are what the earlier messageformat compiler rendered.
 const POLISH = {
   Basic: {
     maxFiles: 'Maksymalnie {count, plural, one{# plik} few{# pliki} many{# plików} other{# pliku}}',
