@@ -1,7 +1,7 @@
 .banner {
   position: fixed;
   z-index: 3;
-  inset-block-end: 1rem;
+  inset-block-end: var(--app-cookie-banner-offset, 1rem);
   inset-inline: 1rem;
   display: flex;
   flex-wrap: wrap;

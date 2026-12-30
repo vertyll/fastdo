@@ -80,6 +80,15 @@ ui-tab-bar-levels {
   .page {
     padding: 1rem;
   }
+
+  /* Over the tab bar, of one level or of both, which stays in reach. */
+  .app:has(ui-tab-bar-levels) + app-cookie-banner {
+    --app-cookie-banner-offset: 5rem;
+  }
+
+  .app:has(ui-tab-bar-levels [uiNavBar]) + app-cookie-banner {
+    --app-cookie-banner-offset: 8rem;
+  }
 }
 
 @media (width >= 48rem) {
