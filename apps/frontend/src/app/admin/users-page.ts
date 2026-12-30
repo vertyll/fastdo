@@ -1,7 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
 import { heroPencilSquare } from '@ng-icons/heroicons/outline';
-import { rxResource } from '@angular/core/rxjs-interop';
 import { TranslatePipe } from '@ngx-translate/core';
 import { UiFilterBar } from '@vertyll/ui/filter';
 import { UiBadge } from '@vertyll/ui/badge';
@@ -13,6 +13,7 @@ import { UiLoading } from '@vertyll/ui/loading';
 import { querySignal } from '@vertyll/ui/router';
 import { UiScrollArea } from '@vertyll/ui/scroll-area';
 import { UiTable, UiTableActions, UiTableBar, UiTableCell, UiTableSticky } from '@vertyll/ui/table';
+import { UiTooltip } from '@vertyll/ui/tooltip';
 import { RowsSkeleton } from '../shared/components/rows-skeleton';
 import { LoadFailed } from '../shared/components/load-failed';
 import { Paginator } from '../shared/components/paginator';
@@ -24,7 +25,6 @@ import { UserRoles } from './components/user-roles';
 import { RoleAdminApi } from './data-access/role-admin-api';
 import { AdminUser } from './admin-user';
 import { nameOf } from './utils/admin-user';
-import { UiTooltip } from '@vertyll/ui/tooltip';
 
 @Component({
   selector: 'app-users-page',

@@ -3,7 +3,7 @@ import { getCookie } from '../../shared/utils/cookies';
 
 /**
  * A choice the reader shares with Keycloak's pages, kept in a cookie both read and write: a shared record rather than a
- * message, so the two agree however the reader moves between them, through a sign-in, a cancelled account action, the
+ * message, so the two agree however the reader moves between them, through a sign-in, a canceled account action, the
  * browser's history or another tab.
  */
 export const SHARED_THEME_COOKIE = 'ui_theme_veds';

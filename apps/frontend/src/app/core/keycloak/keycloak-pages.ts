@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
+import { UiTheme } from '@vertyll/ui/utilities';
 import { environment } from '../../../environments/environment';
 import { Language } from '../../shared/services/language';
-import { UiTheme } from '@vertyll/ui/utilities';
 
 /**
  * Keycloak's sign-in, reached through the back-end, in FastDo's language and the theme the reader chose, which

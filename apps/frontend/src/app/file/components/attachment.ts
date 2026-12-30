@@ -6,12 +6,12 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { UiButton } from '@vertyll/ui/button';
 import { UiFile } from '@vertyll/ui/file';
 import { UiBytesPipe } from '@vertyll/ui/pipes';
+import { UiTooltip } from '@vertyll/ui/tooltip';
 import { catchError, map, of } from 'rxjs';
 import { Language } from '../../shared/services/language';
 import { ImageSource } from '../../shared/services/image-source';
 import { latest } from '../../shared/utils/latest';
 import { StoredFiles } from '../data-access/stored-files';
-import { UiTooltip } from '@vertyll/ui/tooltip';
 
 /** A stored file with its name, size and, for an image, a small picture; what else is done with it goes inside. */
 @Component({

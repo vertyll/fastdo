@@ -5,13 +5,13 @@ import { heroPlus, heroXMark } from '@ng-icons/heroicons/outline';
 import { TranslatePipe } from '@ngx-translate/core';
 import { UiButton } from '@vertyll/ui/button';
 import { UiList, UiListItem } from '@vertyll/ui/list';
+import { UiTooltip } from '@vertyll/ui/tooltip';
+import { noop } from 'rxjs';
 import { ProjectSpace } from '../../project/project-space';
 import { TasksApi } from '../data-access/tasks-api';
 import { TaskLink } from '../task-link';
 import { LinkDialogs } from '../link-dialogs';
 import { TaskType } from './task-type';
-import { UiTooltip } from '@vertyll/ui/tooltip';
-import { noop } from 'rxjs';
 
 /** How a task is tied to others: what it blocks, what blocks it, and what it is like. */
 @Component({

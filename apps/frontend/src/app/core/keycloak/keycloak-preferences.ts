@@ -1,8 +1,8 @@
 import { DOCUMENT } from '@angular/common';
 import { DestroyRef, Injectable, InjectionToken, Signal, effect, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Language } from '../../shared/services/language';
 import { UiTheme } from '@vertyll/ui/utilities';
+import { Language } from '../../shared/services/language';
 import { KeycloakAccountApi } from './keycloak-account-api';
 import { SHARED_LANGUAGE_COOKIE, SHARED_THEME_COOKIE, readShared, sharedTheme, writeShared } from './shared-cookies';
 

@@ -19,6 +19,7 @@ import { UiList, UiListItem } from '@vertyll/ui/list';
 import { UiLoadMore } from '@vertyll/ui/load-more';
 import { UiScrollArea } from '@vertyll/ui/scroll-area';
 import { UiSelect } from '@vertyll/ui/select';
+import { UiTooltip } from '@vertyll/ui/tooltip';
 import { finalize, map, merge, noop, switchMap } from 'rxjs';
 import { AuthStore } from '../../core/auth/auth-store';
 import { Avatar } from '../../shared/components/avatar';
@@ -33,7 +34,6 @@ import { ProjectRoleApi } from '../data-access/project-role-api';
 import { ProjectsApi } from '../data-access/projects-api';
 import { ProjectMember } from '../project-member';
 import { ProjectSpace } from '../project-space';
-import { UiTooltip } from '@vertyll/ui/tooltip';
 
 /** So many people are seen at a glance, without a search. */
 const FEW = 10;

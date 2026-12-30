@@ -10,6 +10,7 @@ import { UiList, UiListItem } from '@vertyll/ui/list';
 import { UiScrollArea } from '@vertyll/ui/scroll-area';
 import { UiSelect } from '@vertyll/ui/select';
 import { UiSortable, UiSortableHandle, UiSortableItem, UiSortMove, UiSortPlace } from '@vertyll/ui/sortable';
+import { UiTooltip } from '@vertyll/ui/tooltip';
 import { LABEL_COLORS } from '../../shared/components/label-colors';
 import { environment } from '../../../environments/environment';
 import { FieldErrorPipe } from '../../shared/pipes/field-error-pipe';
@@ -17,7 +18,6 @@ import { Language } from '../../shared/services/language';
 import { StatusStageEnum } from '../project-status';
 import { categoryForm, LabelForm, StatusForm, statusForm } from '../utils/project-form';
 import { translatedOptions } from '../../shared/utils/translated-options';
-import { UiTooltip } from '@vertyll/ui/tooltip';
 
 /** The statuses or the categories of a project in its form. Statuses have a stage and an order, that of the board. */
 @Component({

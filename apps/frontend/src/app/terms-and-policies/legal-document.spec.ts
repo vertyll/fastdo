@@ -1,8 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { provideTranslateCompiler, provideTranslateService, TranslateService } from '@ngx-translate/core';
-import { IcuMessageCompiler } from '../core/i18n/icu-message-compiler';
 import { describe, expect, it, beforeEach } from 'vitest';
+import { IcuMessageCompiler } from '../core/i18n/icu-message-compiler';
 import { LegalDocument } from './legal-document';
 
 describe('LegalDocument', () => {

@@ -8,13 +8,13 @@ import { UiButton } from '@vertyll/ui/button';
 import { UiFile } from '@vertyll/ui/file';
 import { UiFileDrop } from '@vertyll/ui/file-drop';
 import { UiBytesPipe } from '@vertyll/ui/pipes';
+import { UiTooltip } from '@vertyll/ui/tooltip';
 import { noop, Subscription } from 'rxjs';
 import { Language } from '../../shared/services/language';
 import { Messages } from '../../shared/services/messages';
 import { FileUpload } from '../data-access/file-upload';
 import { FileScopeEnum } from '../file';
 import { Attachment } from './attachment';
-import { UiTooltip } from '@vertyll/ui/tooltip';
 
 const BYTES_PER_MEGABYTE = 1024 * 1024;
 
