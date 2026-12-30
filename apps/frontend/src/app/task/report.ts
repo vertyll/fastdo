@@ -1,4 +1,4 @@
-import { ApiPaginatedResponse } from '../shared/api-response';
+import { ApiCountedResponse } from '../shared/api-response';
 import { TaskPriorityEnum } from '../shared/task-priority';
 import { TaskTypeEnum } from '../shared/task-type';
 import { TaskReference, TaskStatusView, TaskUserView } from './task-view';
@@ -30,7 +30,7 @@ export interface ProjectSummary {
 }
 
 export interface ProjectWorkLog {
-  entries: ApiPaginatedResponse<{ task: TaskReference; entry: WorkLogEntry }>;
+  entries: ApiCountedResponse<{ task: TaskReference; entry: WorkLogEntry }>;
   total_duration: string;
   days: { author: TaskUserView; work_date: string; duration: string }[];
 }

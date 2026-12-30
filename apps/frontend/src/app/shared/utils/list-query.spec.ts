@@ -1,19 +1,19 @@
 import { computed, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { ApiPaginatedResponse } from '../api-response';
+import { ApiCountedResponse } from '../api-response';
 import { CursorPages, cursorPages, FIRST_PAGE, PagePlace } from './list-query';
 
 const LIMIT = 10;
 const LIST = 'https://api.example/people?limit=10';
 
-function pageOf(links: { prev?: string; next?: string }, items = [1], total = 25): ApiPaginatedResponse<number> {
+function pageOf(links: { prev?: string; next?: string }, items = [1], total = 25): ApiCountedResponse<number> {
   const link = (cursor?: string): string | undefined => cursor && `${LIST}&cursor=${cursor}`;
   return { items, total, self: LIST, first: LIST, prev: link(links.prev), next: link(links.next), last: link('end')! };
 }
 
 describe('cursorPages', () => {
   const place = signal<PagePlace>(FIRST_PAGE);
-  const shown = signal<ApiPaginatedResponse<number> | undefined>(undefined);
+  const shown = signal<ApiCountedResponse<number> | undefined>(undefined);
   let pages: CursorPages;
 
   beforeEach(() => {

@@ -4,7 +4,7 @@ import { ActivatedRoute, ActivatedRouteSnapshot, CanActivateFn, Params, Router }
 import { querySignal } from '@vertyll/ui/router';
 import { UiSort } from '@vertyll/ui/table';
 import { storedSignal } from '@vertyll/ui/utilities';
-import { ApiPaginatedResponse, PageParams } from '../api-response';
+import { ApiCountedResponse, PageParams } from '../api-response';
 import { LocalStorage } from '../services/local-storage';
 
 const PREFIX = 'filters:';
@@ -103,7 +103,7 @@ export const FIRST_PAGE: PagePlace = { page: 1, cursor: '' };
  *
  * @param shown - the page that is loaded, whose links lead to the others
  */
-export function pageQuery(shown: () => ApiPaginatedResponse<unknown> | undefined): PageQuery {
+export function pageQuery(shown: () => ApiCountedResponse<unknown> | undefined): PageQuery {
   const { page, set, size } = numbered();
   const cursor = querySignal('cursor');
   const place = computed(() => ({ page: page(), cursor: cursor() }));
@@ -131,7 +131,7 @@ function numbered(): Paging {
 
 /** The pages of a list one can go to from the one shown, by its links: the first, the ones next to it and the last. */
 export function cursorPages(
-  shown: () => ApiPaginatedResponse<unknown> | undefined,
+  shown: () => ApiCountedResponse<unknown> | undefined,
   size: () => number,
   place: Signal<PagePlace>,
   go: (place: PagePlace) => void,
@@ -140,7 +140,7 @@ export function cursorPages(
   const number = computed(() => place().page);
   // The number belongs to the links: while another page loads, both stay those of the page shown, and lead from it. The
   // list may have changed since the number was counted, but its first and its last page are known by having no link.
-  const numberOfShown = linkedSignal<ApiPaginatedResponse<unknown> | undefined, number | undefined>({
+  const numberOfShown = linkedSignal<ApiCountedResponse<unknown> | undefined, number | undefined>({
     source: shown,
     computation: links => {
       if (!links) {

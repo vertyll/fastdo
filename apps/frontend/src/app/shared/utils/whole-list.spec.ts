@@ -8,7 +8,7 @@ function pageOf(total: number, link: string): ApiPaginatedResponse<number> {
   const start = Number(link);
   const end = Math.min(total, start + LIMIT);
   const items = Array.from({ length: end - start }, (_, index) => start + index);
-  return { items, total, self: link, first: '0', next: end < total ? String(end) : undefined, last: '' };
+  return { items, self: link, first: '0', next: end < total ? String(end) : undefined, last: '' };
 }
 
 describe('wholeList', () => {

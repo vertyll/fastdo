@@ -34,10 +34,7 @@ describe('csrfInterceptor', () => {
   }
 
   function refuse(request: TestRequest, code: string): void {
-    request.flush(
-      { type: `urn:veds:error:${code}`, title: 'Forbidden', status: 403, code },
-      { status: 403, statusText: 'Forbidden' },
-    );
+    request.flush({ title: 'Forbidden', status: 403, code }, { status: 403, statusText: 'Forbidden' });
   }
 
   function outcomeOf(write: Observable<unknown>): { value?: unknown; error?: HttpErrorResponse } {

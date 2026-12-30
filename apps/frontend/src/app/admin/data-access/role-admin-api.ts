@@ -1,7 +1,7 @@
 import { HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, map } from 'rxjs';
-import { ApiPaginatedResponse, PageParams } from '../../shared/api-response';
+import { ApiCountedResponse, PageParams, WITH_TOTAL } from '../../shared/api-response';
 import { HttpApi } from '../../shared/services/http-api';
 import { AdminUser } from '../admin-user';
 import { CreateRolePayload, PermissionModule, Role, RoleScope, UpdateRolePayload } from '../role';
@@ -33,12 +33,12 @@ export class RoleAdminApi extends HttpApi {
     return this.http.delete(`${this.baseUrl}/roles/${encodeURIComponent(name)}`).pipe(map(() => undefined));
   }
 
-  public getUsers(page: PageParams, q?: string): Observable<ApiPaginatedResponse<AdminUser>> {
+  public getUsers(page: PageParams, q?: string): Observable<ApiCountedResponse<AdminUser>> {
     let params = new HttpParams({ fromObject: { ...page } });
     if (q) {
       params = params.set('q', q);
     }
-    return this.http.get<ApiPaginatedResponse<AdminUser>>(`${this.baseUrl}/users`, { params });
+    return this.http.get<ApiCountedResponse<AdminUser>>(`${this.baseUrl}/users`, { headers: WITH_TOTAL, params });
   }
 
   public assignRole(userId: string, roleName: string, version: number | null): Observable<void> {

@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { ApiPaginatedResponse } from '../../shared/api-response';
+import { ApiCountedResponse, ApiPaginatedResponse, WITH_TOTAL } from '../../shared/api-response';
 import { HttpApi } from '../../shared/services/http-api';
 import {
   CreateProjectPayload,
@@ -21,7 +21,15 @@ const PROJECTS = '/projects';
   providedIn: 'root',
 })
 export class ProjectsApi extends HttpApi {
-  public getAll(searchParams?: GetAllProjectsSearchParams): Observable<ApiPaginatedResponse<ProjectListItem>> {
+  public getAll(searchParams?: GetAllProjectsSearchParams): Observable<ApiCountedResponse<ProjectListItem>> {
+    return this.http.get<ApiCountedResponse<ProjectListItem>>(`${this.baseUrl}${PROJECTS}`, {
+      headers: WITH_TOTAL,
+      params: { ...searchParams },
+    });
+  }
+
+  /** The first of the projects, where nobody asks how many there are. */
+  public getFirst(searchParams: GetAllProjectsSearchParams): Observable<ApiPaginatedResponse<ProjectListItem>> {
     return this.http.get<ApiPaginatedResponse<ProjectListItem>>(`${this.baseUrl}${PROJECTS}`, {
       params: { ...searchParams },
     });

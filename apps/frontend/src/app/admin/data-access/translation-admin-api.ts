@@ -2,7 +2,7 @@ import { HttpContext, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { SHOWN_BY_CALLER } from '../../core/interceptors/error-interceptor';
-import { ApiPaginatedResponse, PageParams } from '../../shared/api-response';
+import { ApiCountedResponse, PageParams, WITH_TOTAL } from '../../shared/api-response';
 import { HttpApi } from '../../shared/services/http-api';
 import { ImportResult, TranslationKeyDetails, TranslationSearchParams, TranslationValue } from '../translation';
 import { rejectionsOf } from '../utils/rejections-of';
@@ -16,7 +16,7 @@ export class TranslationAdminApi extends HttpApi {
   public searchKeys(
     search: TranslationSearchParams,
     page: PageParams,
-  ): Observable<ApiPaginatedResponse<TranslationKeyDetails>> {
+  ): Observable<ApiCountedResponse<TranslationKeyDetails>> {
     let params = new HttpParams({ fromObject: { ...page } });
     if (search.q) {
       params = params.set('q', search.q);
@@ -28,7 +28,8 @@ export class TranslationAdminApi extends HttpApi {
       params = params.set('status', search.status);
     }
 
-    return this.http.get<ApiPaginatedResponse<TranslationKeyDetails>>(`${this.baseUrl}${ADMIN_TRANSLATIONS}/keys`, {
+    return this.http.get<ApiCountedResponse<TranslationKeyDetails>>(`${this.baseUrl}${ADMIN_TRANSLATIONS}/keys`, {
+      headers: WITH_TOTAL,
       params,
     });
   }

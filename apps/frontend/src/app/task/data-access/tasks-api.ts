@@ -1,7 +1,7 @@
 import { HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { ApiPaginatedResponse, PageParams } from '../../shared/api-response';
+import { ApiCountedResponse, ApiPaginatedResponse, PageParams, WITH_TOTAL } from '../../shared/api-response';
 import { HttpApi } from '../../shared/services/http-api';
 import { MOST_AT_ONCE, WholeList, wholeList } from '../../shared/utils/whole-list';
 import {
@@ -28,8 +28,9 @@ export class TasksApi extends HttpApi {
   public getAllByProjectId(
     projectId: string,
     searchParams: GetAllTasksSearchParams,
-  ): Observable<ApiPaginatedResponse<TaskListItem>> {
-    return this.http.get<ApiPaginatedResponse<TaskListItem>>(`${this.baseUrl}/projects/${projectId}/tasks`, {
+  ): Observable<ApiCountedResponse<TaskListItem>> {
+    return this.http.get<ApiCountedResponse<TaskListItem>>(`${this.baseUrl}/projects/${projectId}/tasks`, {
+      headers: WITH_TOTAL,
       params: { ...searchParams },
     });
   }
@@ -40,9 +41,10 @@ export class TasksApi extends HttpApi {
     searchParams: Omit<GetAllTasksSearchParams, 'limit' | 'cursor'>,
     most: number,
   ): Observable<WholeList<TaskListItem>> {
-    return wholeList(most, this.getAllByProjectId(projectId, { ...searchParams, limit: MOST_AT_ONCE }), link =>
-      this.http.get<ApiPaginatedResponse<TaskListItem>>(link),
-    );
+    const first = this.http.get<ApiPaginatedResponse<TaskListItem>>(`${this.baseUrl}/projects/${projectId}/tasks`, {
+      params: { ...searchParams, limit: MOST_AT_ONCE },
+    });
+    return wholeList(most, first, link => this.http.get<ApiPaginatedResponse<TaskListItem>>(link));
   }
 
   public getOne(taskId: string): Observable<TaskDetails> {
@@ -79,7 +81,10 @@ export class TasksApi extends HttpApi {
 
   public getWorkLog(taskId: string, page: PageParams, visibility: WorkLogVisibility): Observable<WorkLogPage> {
     const params = new HttpParams({ fromObject: { ...page, visibility } });
-    return this.http.get<WorkLogPage>(`${this.baseUrl}${TASKS}/${taskId}/work-log-entries`, { params });
+    return this.http.get<WorkLogPage>(`${this.baseUrl}${TASKS}/${taskId}/work-log-entries`, {
+      headers: WITH_TOTAL,
+      params,
+    });
   }
 
   public logWork(taskId: string, payload: WorkLogPayload): Observable<WorkLogEntry> {

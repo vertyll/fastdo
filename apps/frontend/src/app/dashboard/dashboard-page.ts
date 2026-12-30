@@ -74,7 +74,7 @@ export class DashboardPage {
     () => this.language.current(),
   );
   protected readonly projects = endlessList(() =>
-    this.projectsApi.getAll({
+    this.projectsApi.getFirst({
       only_active: true,
       sort: `-${ProjectSortFieldEnum.UPDATED_AT}`,
       limit: PART,

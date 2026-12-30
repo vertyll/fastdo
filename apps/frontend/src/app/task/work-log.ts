@@ -1,4 +1,4 @@
-import { ApiPaginatedResponse } from '../shared/api-response';
+import { ApiCountedResponse } from '../shared/api-response';
 import { ObjectReference } from '../shared/utils/object-reference';
 import { TaskUserView } from './task-view';
 
@@ -27,6 +27,6 @@ export interface WorkLogPayload {
 export type WorkLogVisibility = 'ALL' | 'HIDDEN' | 'VISIBLE';
 
 export interface WorkLogPage {
-  entries: ApiPaginatedResponse<WorkLogEntry>;
+  entries: ApiCountedResponse<WorkLogEntry>;
   total_duration: string;
 }
